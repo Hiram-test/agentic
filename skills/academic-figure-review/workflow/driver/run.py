@@ -22,20 +22,31 @@ INPUT=ROOT/'input'
 MODEL = os.getenv('FIGURE_MODEL', 'gpt-6.2-sol')
 TIER = os.getenv('FIGURE_SERVICE_TIER', 'ultrafast')
 REFERENCE_DIR = INPUT/'references'
-MANIFEST = REFERENCE_DIR/'selected.txt'
-if MANIFEST.is_file():
-    paths = [line.strip() for line in MANIFEST.read_text().splitlines()
-             if line.strip() and not line.lstrip().startswith('#')]
-    REFS = [(REFERENCE_DIR/name).resolve() for name in paths]
-    if any(not path.is_relative_to(REFERENCE_DIR) or not path.is_file() for path in REFS):
-        raise ValueError('Invalid path in references/selected.txt')
-else:
-    REFS = sorted((REFERENCE_DIR/'参考图').glob('*.png'))
-if len({p.name for p in REFS}) != len(REFS):
-    raise ValueError('Reference image basenames must be distinct')
+def reference_files(directory, required=False):
+    manifest = directory / 'selected.txt'
+    if manifest.is_file():
+        names = [line.strip() for line in manifest.read_text().splitlines()
+                 if line.strip() and not line.lstrip().startswith('#')]
+        files = [(directory/name).resolve() for name in names]
+        if any(not path.is_relative_to(directory) or not path.is_file() for path in files):
+            raise ValueError(f'Invalid reference image path in {manifest}')
+    else:
+        files = sorted((directory/'参考图').glob('*.png'))
+    if len({p.name for p in files}) != len(files):
+        raise ValueError('Reference image basenames must be distinct')
+    if required and len(files) < 2:
+        raise ValueError('At least two distinct reference images are required')
+    for file in files:
+        with Image.open(file) as opened:
+            opened.verify()
+    return files
+
+
+REFS = reference_files(REFERENCE_DIR)
 TEXT=(INPUT/'manuscript.txt').read_text()
 SKILL=(INPUT/'SKILL.md').read_text()
 GUIDE=SKILL+'\n\n'+(INPUT/'references'/'样式说明.md').read_text()
+REFERENCE_SOURCE_SECTION = '参照库入口'
 REFERENCE_DESIGN_SECTION = '按样图设计整图'
 REFERENCE_DESIGN_STAGES = {'draw', 'whole-style-plan', 'revise'}
 STAGE_SKILL_SECTIONS={'draw':'作图前','revise':'作图前','review':'交付前验收','visual-map':'交付前验收','visual-review':'交付前验收','whole-style-review':'交付前验收','whole-style-plan':'作图前'}
@@ -165,6 +176,10 @@ def app_server(cwd, developer_instructions, env, login):
 
         def turn(stage,prompt,images=()):
             excerpts = []
+            if stage in {'theme', 'reference-discovery'}:
+                sources = skill_section(REFERENCE_SOURCE_SECTION, optional=True)
+                if sources:
+                    excerpts.append((REFERENCE_SOURCE_SECTION, sources))
             if stage in REFERENCE_DESIGN_STAGES:
                 design = skill_section(REFERENCE_DESIGN_SECTION, optional=True)
                 if design:
@@ -265,15 +280,69 @@ def input_hashes():
     return {str(path.relative_to(INPUT)): digest(path) for path in INPUT.rglob('*') if path.is_file()}
 
 
+def discover_references(library, reuse):
+    destination = ROOT/'reference-discovery'
+    if not reuse:
+        start_directory(destination)
+        brief = INPUT/'figure-brief.txt'
+        direction = brief.read_text().strip() if brief.is_file() else ''
+        with session(destination) as turn:
+            turn('reference-discovery',
+                 '从正文辨认主要部分的职责、串行步骤、并行支路、实际汇合、分流和反馈。'
+                 '在用户挂载的知识库与随 Skill 提供的作图库里搜索匹配的原图。可用论文搜索时也可补充。'
+                 '打开实际图像，按结构比较候选。把至少两张可读的原图保存在当前目录下，并写 selected.txt，'
+                 '每行写一张相对于当前目录的图片路径。写 sources.json（数组，每项含 file、source、structural_match、'
+                 'use），记录图号与来源、串并行匹配、主样图或辅助用途，另写 search-notes.md 说明查过的来源和不足。'
+                 '只有图像实际可读取且来源可说明时才加入。本阶段交付原图和选图记录，绘制由后续会话完成。只在当前目录写文件。'
+                 f'\n【已挂载知识库】\n{library}\n【图件任务】\n{direction}\n【科研作图 Skill】\n{SKILL}\n【正文】\n{TEXT}')
+    require(destination/'selected.txt')
+    files = reference_files(destination, required=True)
+    require(destination/'search-notes.md')
+    sources = json.loads((destination/'sources.json').read_text())
+    if not isinstance(sources, list) or len(sources) != len(files):
+        raise ValueError('Expected one provenance entry per selected reference')
+    names = set()
+    for item in sources:
+        if not isinstance(item, dict) or not all(isinstance(item.get(key), str) and item[key].strip()
+                                                for key in ('file', 'source', 'structural_match', 'use')):
+            raise ValueError('Incomplete reference provenance')
+        names.add((destination/item['file']).resolve())
+    if names != set(files):
+        raise ValueError('Reference provenance must cover exactly the selected images')
+    note(stage='reference-discovery', references=[file.name for file in files], reused=reuse)
+    return files
+
+
 def task_material(recommendation):
     brief = INPUT/'figure-brief.txt'
     direction = brief.read_text().strip() if brief.is_file() else ''
     refs='；'.join(p.name for p in REFS)
-    material=f'【用户要求】\n{direction or "遵循全稿图件规划与正文依据。"}\n【科研作图 Skill 与样图索引】\n{GUIDE}\n【带段号正文】\n{TEXT}\n样图顺序：{refs}。{recommendation}'
+    if REFS and REFS[0].is_relative_to(ROOT/'reference-discovery'):
+        refs += '\n【自主选图来源与用途】\n' + (ROOT/'reference-discovery'/'sources.json').read_text()
+    material=f'【用户要求】\n{direction or "遵循全稿图件规划与正文依据。"}\n【科研作图 Skill 与样图索引】\n{GUIDE}\n【带段号正文】\n{TEXT}\n候选样图索引：{refs}。{recommendation}'
     return material
 
 
-def first_draft(available):
+def ordered_references(theme):
+    primary = theme.get('primary_reference')
+    return sorted(REFS, key=lambda ref: ref.name != primary)
+
+
+def read_theme(path, available):
+    theme = json.loads(path.read_text())
+    if not isinstance(theme, dict):
+        raise ValueError('Theme report must be a JSON object')
+    if not theme.get('title') or not theme.get('claim') or len(theme.get('alternatives',[]))<2 or not set(theme.get('paragraphs',[])) or not set(theme['paragraphs'])<=available or not theme.get('caption'):
+        raise RuntimeError('Theme lacks manuscript evidence or alternatives')
+    match = theme.get('reference_match')
+    if (theme.get('primary_reference') not in {ref.name for ref in REFS}
+            or not isinstance(match, (str, dict)) or not match
+            or (isinstance(match, str) and not match.strip())):
+        raise RuntimeError('Theme must identify a supplied primary reference and explain its structural match.')
+    return theme
+
+
+def first_draft(available, resume=False):
     if len(REFS)<2:
         raise RuntimeError('Missing reference images')
     brief = INPUT/'figure-brief.txt'
@@ -292,25 +361,41 @@ def first_draft(available):
             recommendation = f'\n【{heading}】\n'+json.dumps(selected,ensure_ascii=False)
     material = task_material(recommendation)
     concept=ROOT/'concept'
-    start_directory(concept)
-    with session(concept) as turn:
-        turn('theme','你负责从正文定义首张图的主题，优先遵循收到的首图职责和本次图件要求。对比至少两个真正不同的主线，选择最有解释力且正文支持的一条，给出英文主题、对应正文段号、建议布局及图注。旧图和旧图注仅反映已有安排，布局与主题均可重定。不可把四种方法自动画成虚构的一条工程流水线。将结果写为 theme.json，包含 title、claim、paragraphs（正文段号整数数组）、alternatives、layout、caption。只写当前目录。\n'+material,REFS)
-    theme=json.loads((concept/'theme.json').read_text())
-    if not theme.get('title') or not theme.get('claim') or len(theme.get('alternatives',[]))<2 or not set(theme.get('paragraphs',[])) or not set(theme['paragraphs'])<=available or not theme.get('caption'):
-        raise RuntimeError('Theme lacks manuscript evidence or alternatives')
-    note(stage='theme',title=theme['title'],paragraphs=theme['paragraphs'])
+    theme = None
+    if resume and (concept/'theme.json').is_file():
+        try:
+            theme = read_theme(concept/'theme.json', available)
+        except (ValueError, TypeError, KeyError, RuntimeError):
+            pass
+    if theme is None:
+        start_directory(concept)
+        with session(concept) as turn:
+            turn('theme','你负责从正文定义首张图的主题，优先遵循收到的首图职责和本次图件要求。对比至少两个真正不同的主线，选择最有解释力且正文支持的一条，给出英文主题、对应正文段号、建议布局及图注。旧图和旧图注仅反映已有安排，布局与主题均可重定。不可把四种方法自动画成虚构的一条工程流水线。先从正文写清框架部分的数量及职责、串行步骤、并行支路与真实的汇合或分流。对照候选实图，按结构选择主样图，用户明定的主样图优先。将结果写为 theme.json，包含 title、claim、paragraphs（正文段号整数数组）、alternatives、layout、caption、primary_reference（主样图附件的原文件名）、reference_match（文本或对象，按图上部位解释哪些结构对应，哪些关系由正文重排）。只写当前目录。\n'+material,REFS)
+        theme = read_theme(concept/'theme.json', available)
+    refs = ordered_references(theme)
+    note(stage='theme', title=theme['title'], paragraphs=theme['paragraphs'],
+         primary_reference=theme['primary_reference'])
     version=ROOT/'draft-00'
     start_directory(version)
     with session(version, developer_instructions=STYLE_STANCE) as turn:
-        turn('draw','从空白画布实现下述选题。英文科研主图，单页约 150 mm 宽，交付本目录的 draw.py，独立运行时输出 figure.pptx。只用 python-pptx 原生可编辑对象画工程示意。先从附带的主样图建立整图构图和视觉方案，按正文关系做布局小样，确认读序、主体占位和端口，再完成正式源件。图内只保留必要英文标签。正文与样图如下。只写当前目录。\n【本轮主题】\n'+json.dumps(theme,ensure_ascii=False)+'\n'+material,REFS)
+        turn('draw','从空白画布实现下述选题。英文科研主图，单页约 150 mm 宽，交付本目录的 draw.py，独立运行时输出 figure.pptx。只用 python-pptx 原生可编辑对象画工程示意。先用主题中指定的主样图（第一张附件）建立整图构图和视觉方案，按正文关系做布局小样，确认读序、主体占位和端口，再完成正式源件。图内只保留必要英文标签。正文与样图如下。只写当前目录。\n【本轮主题】\n'+json.dumps(theme,ensure_ascii=False)+'\n'+material,refs)
     build(version)
     return version, theme, recommendation
+
+
+def reference_hashes():
+    files = list(REFS)
+    discovery = ROOT/'reference-discovery'
+    if any(ref.is_relative_to(discovery) for ref in REFS):
+        files.extend(discovery/name for name in ('selected.txt', 'sources.json', 'search-notes.md'))
+    return {str(path.relative_to(ROOT)): digest(path) for path in files}
 
 
 def checkpoint(path, hashes, settings, version, theme, recommendation, plan):
     verified = {name: digest(version/name) for name in ('draw.py', 'figure.pptx', 'figure.pdf', 'figure.png')}
     write_json(path, {'inputs': hashes, 'settings': settings, 'version': version.name,
-                      'rendered': verified, 'theme': theme, 'recommendation': recommendation, 'plan': plan})
+                      'rendered': verified, 'theme': theme, 'recommendation': recommendation, 'plan': plan,
+                      'references': reference_hashes()})
 
 
 def main():
@@ -324,9 +409,22 @@ def main():
     max_revisions = int(os.getenv('FIGURE_MAX_REVISIONS', '2'))
     if max_revisions < 0:
         raise ValueError('FIGURE_MAX_REVISIONS must be nonnegative')
+    checkpoint_path = ROOT/'checkpoint.json'
+    if library := os.getenv('FIGURE_REFERENCE_LIBRARY'):
+        library = Path(library).expanduser().resolve()
+        if not library.is_dir():
+            raise ValueError('FIGURE_REFERENCE_LIBRARY must be a readable directory')
+        reuse_discovery = resume and (ROOT/'reference-discovery'/'sources.json').is_file()
+        try:
+            REFS[:] = discover_references(library, reuse=reuse_discovery)
+        except (OSError, ValueError, RuntimeError):
+            if not reuse_discovery or checkpoint_path.is_file():
+                raise
+            REFS[:] = discover_references(library, reuse=False)
     settings = {'model': MODEL, 'tier': TIER, 'scan': os.getenv('FIGURE_SCAN'),
                 'max_revisions': max_revisions}
-    checkpoint_path = ROOT/'checkpoint.json'
+    if library:
+        settings['reference_library'] = str(library)
     prior_plan = None
     if resume and checkpoint_path.is_file():
         state = json.loads(checkpoint_path.read_text())
@@ -336,29 +434,35 @@ def main():
         version = ROOT/f'draft-{revision_start:02d}'
         if any(digest(version/name) != checksum for name, checksum in state['rendered'].items()):
             raise RuntimeError('Last completed render was modified after the checkpoint.')
+        if state.get('references', reference_hashes()) != reference_hashes():
+            raise RuntimeError('Selected reference images changed after the checkpoint.')
         theme, recommendation, prior_plan = state['theme'], state['recommendation'], state['plan']
         note(stage='resume', version=version.name)
     else:
         revision_start = 0
-        first = first_draft(available)
+        first = first_draft(available, resume=resume)
         if first is None:
             return
         version, theme, recommendation = first
         checkpoint(checkpoint_path, hashes, settings, version, theme, recommendation, prior_plan)
     material = task_material(recommendation)
+    refs = ordered_references(theme)
+    style_refs = refs[:1] if theme.get('primary_reference') else refs
+    if primary := theme.get('primary_reference'):
+        material += f'\n本次主样图：{primary}。结构匹配依据：' + json.dumps(theme["reference_match"], ensure_ascii=False)
     for revision in range(revision_start, max_revisions+1):
         audit=ROOT/f'audit-{revision:02d}'
         start_directory(audit)
         with session(audit, developer_instructions=STYLE_STANCE) as turn:
             try:
-                visual=review_visual(turn, version/'figure.png', REFS, audit, skill_section('交付前验收'))
+                visual=review_visual(turn, version/'figure.png', refs, audit, skill_section('交付前验收'))
             except (ValueError, TypeError, FileNotFoundError) as error:
                 note(stage='visual-gate',version=version.name,accepted=False,error=str(error))
                 visual=[{'id':key,'status':'unverified','reason':str(error)} for key in VISUAL_CHECKS]
             note(stage='visual-gate',version=version.name,checks=[(row['id'],row['status']) for row in visual])
-            turn('review','第一幅是当前渲染成品，其余是库内样图。按布局、样式、内容的顺序执行本轮 Skill 验收。按约150 mm实际尺寸。判定主题是否服务正文列出的关键主张，并须验证是否满足本次图件要求和首图职责；若职责为通用架构，查明是否误将工程案例当主框架。写 review.json，形如 {"theme":"pass或revise","theme_evidence":"明确段号和依据","checks":[{"stage":"layout","status":"pass、revise 或 unverified","evidence":"成品部位与表现","reference":"实际样图特征","test":"改动对象及如何确认完成"},{"stage":"style", ...},{"stage":"content", ...}]}。根据问题给出整图重排或局部修改方案及前后验证。只写当前审阅目录。\n【主题】\n'+json.dumps(theme,ensure_ascii=False)+'\n【独立视觉验收】\n'+json.dumps(visual,ensure_ascii=False)+'\n'+material,[version/'figure.png',*REFS])
+            turn('review','第一幅是当前渲染成品，其余是库内样图。按布局、样式、内容的顺序执行本轮 Skill 验收。按约150 mm实际尺寸。判定主题是否服务正文列出的关键主张，并须验证是否满足本次图件要求和首图职责；若职责为通用架构，查明是否误将工程案例当主框架。写 review.json，形如 {"theme":"pass或revise","theme_evidence":"明确段号和依据","checks":[{"stage":"layout","status":"pass、revise 或 unverified","evidence":"成品部位与表现","reference":"实际样图特征","test":"改动对象及如何确认完成"},{"stage":"style", ...},{"stage":"content", ...}]}。根据问题给出整图重排或局部修改方案及前后验证。只写当前审阅目录。\n【主题】\n'+json.dumps(theme,ensure_ascii=False)+'\n【独立视觉验收】\n'+json.dumps(visual,ensure_ascii=False)+'\n'+material,[version/'figure.png',*refs])
             try:
-                whole_style = assess_style(turn, version/'figure.png', REFS, audit, material, prior_plan)
+                whole_style = assess_style(turn, version/'figure.png', style_refs, audit, material, prior_plan)
             except (ValueError, TypeError, KeyError, FileNotFoundError) as error:
                 note(stage='whole-style-gate', version=version.name, error=str(error))
                 whole_style = {'verdict':'unverified', 'overall':str(error)}
@@ -368,7 +472,7 @@ def main():
                 break
             next_version=audit/'revision'
             next_version.mkdir()
-            plan = prepare_revision(turn, whole_style, version/'figure.png', REFS, audit, material)
+            plan = prepare_revision(turn, whole_style, version/'figure.png', refs, audit, material)
             if plan is None or plan['route'] != 'redesign':
                 shutil.copyfile(version/'draw.py',next_version/'draw.py')
             note(stage='revision-route', version=version.name, route=plan['route'] if plan else 'revision')
@@ -381,7 +485,7 @@ def main():
             turn('revise', priorities.get(overall, '')+
                  '在同一审改会话中只改一轮。'+task+
                  f'保留已核实的技术内容。必要时修正已经查明的主题偏移和图注，并写 {next_version}/theme-update.json，含 title、claim、paragraphs、caption。只写指定版本。\n'+
-                 json.dumps(result,ensure_ascii=False)+'\n'+material,[version/'figure.png',*REFS])
+                 json.dumps(result,ensure_ascii=False)+'\n'+material,[version/'figure.png',*refs])
         destination=ROOT/f'draft-{revision+1:02d}'
         archive_incomplete(destination)
         next_version.rename(destination)
@@ -391,7 +495,7 @@ def main():
             merged=theme | json.loads(update.read_text())
             if not merged.get('title') or not merged.get('claim') or not merged.get('caption') or not set(merged.get('paragraphs',[])) or not set(merged['paragraphs'])<=available:
                 raise RuntimeError('Theme revision lacks valid manuscript evidence')
-            theme=merged
+            theme = {**theme, **{key: merged[key] for key in ('title', 'claim', 'paragraphs', 'caption')}}
         build(next_version)
         version=next_version
         prior_plan = plan or prior_plan
@@ -404,6 +508,9 @@ def main():
     for suffix in ('pptx','pdf','png'):
         shutil.copyfile(version/f'figure.{suffix}',package/f'{title}.{suffix}')
     shutil.copyfile(version/'draw.py',package/'draw.py')
+    if library:
+        shutil.copyfile(ROOT/'reference-discovery'/'sources.json', package/'reference-sources.json')
+        shutil.copyfile(ROOT/'reference-discovery'/'search-notes.md', package/'reference-search.md')
     (package/'theme.json').write_text(json.dumps(theme,ensure_ascii=False,indent=2)+'\n')
     if (audit/'comparisons.json').exists():
         proof=package/'visual-comparisons'

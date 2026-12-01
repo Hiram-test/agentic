@@ -32,6 +32,9 @@ fi
 if [[ -n ${DSH_HOME:-} ]]; then
     export DSH_HOME="$(cd -- "$DSH_HOME" && pwd)"
 fi
+if [[ -n ${FIGURE_REFERENCE_LIBRARY:-} ]]; then
+    export FIGURE_REFERENCE_LIBRARY="$(cd -- "$FIGURE_REFERENCE_LIBRARY" && pwd)"
+fi
 if [[ "$FIGURE_RESUME" == 0 ]]; then
     mkdir -m 700 -- "$run_dir"
     cp -R -- "$input_dir" "$run_dir/input"
