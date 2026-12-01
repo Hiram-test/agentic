@@ -1,0 +1,152 @@
+{
+  "fullness": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "candidate_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "module_alignment": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "candidate_box": [
+      0.032377,
+      0.255061,
+      0.893304,
+      0.695344
+    ],
+    "reference_box": [
+      0.012727,
+      0.102871,
+      0.961818,
+      0.504785
+    ]
+  },
+  "inside_alignment": {
+    "reference": "v4-p58-b37-fig1.png",
+    "candidate_box": [
+      0.03532,
+      0.302632,
+      0.890361,
+      0.518219
+    ],
+    "reference_box": [
+      0.255676,
+      0.263241,
+      0.771892,
+      0.662451
+    ]
+  },
+  "spacing": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "candidate_box": [
+      0.0,
+      0.176113,
+      0.335541,
+      0.55668
+    ],
+    "reference_box": [
+      0.0,
+      0.052632,
+      0.365455,
+      0.30622
+    ]
+  },
+  "module_connections": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "candidate_box": [
+      0.287712,
+      0.022267,
+      0.637233,
+      0.593117
+    ],
+    "reference_box": [
+      0.338182,
+      0.0,
+      0.652727,
+      0.507177
+    ]
+  },
+  "arrow_flow": {
+    "reference": "v4-p80-c05-fig5.png",
+    "candidate_box": [
+      0.621781,
+      0.578947,
+      0.983812,
+      0.995951
+    ],
+    "reference_box": [
+      0.019274,
+      0.143531,
+      0.677539,
+      0.486118
+    ]
+  },
+  "color": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "candidate_box": [
+      0.328918,
+      0.263158,
+      0.891096,
+      0.593117
+    ],
+    "reference_box": [
+      0.16,
+      0.162679,
+      0.950909,
+      0.717703
+    ]
+  },
+  "style": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "candidate_box": [
+      0.287712,
+      0.125506,
+      0.637233,
+      0.243927
+    ],
+    "reference_box": [
+      0.42,
+      0.0,
+      0.574545,
+      0.105263
+    ]
+  },
+  "text_economy": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "candidate_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "fill_hierarchy": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "candidate_box": [
+      0.013981,
+      0.121457,
+      0.912436,
+      0.551619
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      0.301435
+    ]
+  }
+}

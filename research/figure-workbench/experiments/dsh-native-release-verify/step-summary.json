@@ -1,0 +1,23 @@
+{
+  "native": {
+    "turns": [
+      1
+    ],
+    "steps": [
+      1
+    ],
+    "text_events": 1,
+    "final_events": 1
+  },
+  "patched": {
+    "turns": [
+      1
+    ],
+    "steps": [
+      1,
+      2
+    ],
+    "text_events": 2,
+    "final_events": 1
+  }
+}

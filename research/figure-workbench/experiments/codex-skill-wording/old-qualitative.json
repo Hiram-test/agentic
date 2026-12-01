@@ -1,0 +1,42 @@
+{
+  "kind": "old",
+  "mode": "qualitative",
+  "status": "completed",
+  "error": null,
+  "service_tier_setting": "ultrafast",
+  "measurements": {
+    "candidate": {
+      "white_pct": 11.805006512944182,
+      "dominant_light_gray_pct": 40.000434511141904,
+      "dominant_light_gray_rgb": [
+        246,
+        248,
+        250
+      ]
+    },
+    "reference": {
+      "white_pct": 60.523065219437214,
+      "dominant_light_gray_pct": 0.037350597609561755,
+      "dominant_light_gray_rgb": [
+        240,
+        240,
+        240
+      ]
+    }
+  },
+  "answer": "{\n  \"verdict\": \"revise\",\n  \"hard_violations\": [\"large_gray_background\"],\n  \"layout\": \"候选图采用 2×2 布局，四个面板均有标题、示意图和流程箭头，未触发 blank_canvas。样图在白底上用较宽的留白分隔三个面板。候选图的 (b) 和 (d) 将多条流程集中在同一面板内，其中 (d) 的红色修订回路沿面板底边和右边绕行，读者需要跨区追踪。\",\n  \"style\": \"四块浅灰底覆盖画布大部分区域，且与其上的浅蓝输入框和浅绿结果框明度接近，尤其在 (b) 和 (d) 中削弱了输入与结果的辨识度。样图用白底保留面板间留白，并用彩色填充和描边突出关键模块。候选图触发 large_gray_background。\",\n  \"content\": \"四类模型各有可追踪的实例，例如 (a) 从桥梁靶标测量到挠度超限告警，(c) 从骨料图像经掩膜提取到三维网格，(d) 从规范校核到几何修订。WIM、GAN 以及 W、W₁、W₂ 的含义在图内未展开。图注是否补充定义、流程是否与正文一致，待核。\"\n}",
+  "operations": [
+    {
+      "command": "/bin/bash -lc 'cat .agents/skills/figure-review/SKILL.md'",
+      "status": "completed",
+      "exitCode": 0
+    }
+  ],
+  "validation": {
+    "expected_codes": [
+      "large_gray_background"
+    ],
+    "hard_checks_match": true,
+    "release_allowed_by_hard_checks": false
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "fullness": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "module_alignment": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.337748,
+      0.187793,
+      0.980132,
+      0.882629
+    ],
+    "reference_box": [
+      0.01127,
+      0.016393,
+      0.98873,
+      0.784836
+    ]
+  },
+  "inside_alignment": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.361295,
+      0.396714,
+      0.710817,
+      0.880282
+    ],
+    "reference_box": [
+      0.298156,
+      0.223361,
+      0.756148,
+      0.752049
+    ]
+  },
+  "spacing": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.0,
+      0.050469,
+      0.320088,
+      0.901408
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      0.311475,
+      0.786885
+    ]
+  },
+  "module_connections": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.666667,
+      0.462441,
+      0.884474,
+      0.661972
+    ],
+    "reference_box": [
+      0.682377,
+      0.381148,
+      0.827869,
+      0.57582
+    ]
+  },
+  "arrow_flow": {
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "candidate_box": [
+      0.127299,
+      0.65493,
+      0.959529,
+      0.984742
+    ],
+    "reference_box": [
+      0.667331,
+      0.03937,
+      0.988546,
+      0.883858
+    ]
+  },
+  "color": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.33922,
+      0.187793,
+      0.979397,
+      0.705399
+    ],
+    "reference_box": [
+      0.171107,
+      0.022541,
+      0.984631,
+      0.766393
+    ]
+  },
+  "style": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.752759,
+      0.192488,
+      0.977925,
+      0.815728
+    ],
+    "reference_box": [
+      0.809426,
+      0.020492,
+      0.984631,
+      0.956967
+    ]
+  },
+  "inset_fill": {
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "candidate_box": [
+      0.361295,
+      0.39554,
+      0.710817,
+      0.880282
+    ],
+    "reference_box": [
+      0.342131,
+      0.104331,
+      0.622012,
+      0.799213
+    ]
+  }
+}

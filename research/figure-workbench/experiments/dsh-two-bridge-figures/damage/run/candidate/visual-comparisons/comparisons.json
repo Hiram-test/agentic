@@ -1,0 +1,173 @@
+[
+  {
+    "id": "fullness",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "fullness.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "module_alignment",
+    "reference": "Bridge-VQA-Fig1.png",
+    "comparison_file": "module_alignment.png",
+    "candidate_box": [
+      0.013981,
+      0.136273,
+      0.338484,
+      0.937876
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      0.292043,
+      1.0
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "3c036e7b7ea17fa072f1caa118db813c3c1835964079b31a103315fb0a3025d7"
+  },
+  {
+    "id": "inside_alignment",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "inside_alignment.png",
+    "candidate_box": [
+      0.792494,
+      0.130261,
+      0.984547,
+      0.773547
+    ],
+    "reference_box": [
+      0.698705,
+      0.444882,
+      0.942729,
+      0.879921
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "spacing",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "spacing.png",
+    "candidate_box": [
+      0.0,
+      0.116232,
+      0.341428,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.320866,
+      0.300299,
+      0.889764
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "module_connections",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "module_connections.png",
+    "candidate_box": [
+      0.181015,
+      0.134269,
+      0.428992,
+      0.817635
+    ],
+    "reference_box": [
+      0.341633,
+      0.145669,
+      0.623008,
+      0.824803
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "arrow_flow",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "arrow_flow.png",
+    "candidate_box": [
+      0.654893,
+      0.352705,
+      0.840324,
+      0.951904
+    ],
+    "reference_box": [
+      0.668825,
+      0.035433,
+      0.967131,
+      0.409449
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "color",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "color.png",
+    "candidate_box": [
+      0.361295,
+      0.128257,
+      0.701987,
+      0.861723
+    ],
+    "reference_box": [
+      0.342131,
+      0.106299,
+      0.62251,
+      0.799213
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "style",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "style.png",
+    "candidate_box": [
+      0.79323,
+      0.038076,
+      0.984547,
+      0.773547
+    ],
+    "reference_box": [
+      0.698705,
+      0.444882,
+      0.978088,
+      0.978346
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "fill_hierarchy",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "fill_hierarchy.png",
+    "candidate_box": [
+      0.361295,
+      0.128257,
+      0.701987,
+      0.861723
+    ],
+    "reference_box": [
+      0.342131,
+      0.106299,
+      0.62251,
+      0.799213
+    ],
+    "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  }
+]

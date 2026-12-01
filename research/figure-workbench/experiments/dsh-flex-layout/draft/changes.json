@@ -1,0 +1,153 @@
+{
+  "status": "可交付",
+  "slide_mm": [
+    150,
+    77
+  ],
+  "module_bounds_order": [
+    "x",
+    "y",
+    "width",
+    "height"
+  ],
+  "modules": {
+    "Bridge Inputs": {
+      "previous_bounds_mm": [
+        4,
+        16,
+        25,
+        34
+      ],
+      "bounds_mm": [
+        4.0,
+        24.0,
+        26.0,
+        33.0
+      ],
+      "changes": "桥梁测量示意横跨 21 mm，另设带尺寸基准刻线的图纸示意。两组分别居中，利用等高框的纵深显示两类工程输入。"
+    },
+    "Representations": {
+      "previous_bounds_mm": [
+        35,
+        25,
+        32,
+        25
+      ],
+      "bounds_mm": [
+        35.0,
+        24.0,
+        33.0,
+        33.0
+      ],
+      "changes": "将信号迹线、结构几何与关联节点放入统一的 9.2 × 4.7 mm 图示列。三行文字起点对齐，分配空间给可辨认的图形与长标签。"
+    },
+    "Models & Computation": {
+      "previous_bounds_mm": [
+        73,
+        25,
+        35,
+        25
+      ],
+      "bounds_mm": [
+        73.0,
+        24.0,
+        37.0,
+        33.0
+      ],
+      "changes": "采用最宽的主框，展开网格、预测曲线和候选形态。与表征共享三行基准，保持三种能力并列。"
+    },
+    "Engineering Checks": {
+      "previous_bounds_mm": [
+        114,
+        25,
+        32,
+        25
+      ],
+      "bounds_mm": [
+        115.0,
+        24.0,
+        31.0,
+        33.0
+      ],
+      "changes": "以同一比较基线上的证据点和限值刻线替换两条色条，留出校核状态所在的独立一行。点和刻线的相对位置为概念示意。"
+    },
+    "Objectives & Requirements": {
+      "previous_bounds_mm": [
+        76,
+        12,
+        59,
+        8
+      ],
+      "bounds_mm": [
+        64.0,
+        11.1,
+        69.0,
+        8.1
+      ],
+      "changes": "上移并向中部加宽要求框。模型设置和判据沿两条独立竖线进入各自顶边，让校核右侧入口服务于直接指标。"
+    },
+    "Decision Support": {
+      "previous_bounds_mm": [
+        114,
+        62,
+        32,
+        11
+      ],
+      "bounds_mm": [
+        119.0,
+        64.0,
+        27.0,
+        9.0
+      ],
+      "changes": "收为独立的浅蓝结果框，右缘沿版心，粗箭头进入结果框中轴。左侧留出模型修订路径的回转空间。"
+    }
+  },
+  "layout": {
+    "main_top_mm": 24,
+    "main_bottom_mm": 57,
+    "main_port_axis_y_mm": 40.5,
+    "main_gaps_mm": [
+      5,
+      5,
+      5
+    ],
+    "outer_margin_mm": 4,
+    "check_top_ports_x_mm": {
+      "criteria": 121.5,
+      "direct_indicators": 141
+    },
+    "changes": "图例移到左上，与中右侧要求框配重。主排增高，将空间给工程图示。下方专供候选回送、两条条件反馈及决策。长反馈在决策左侧折返，靠近决策上边时有 1.25 mm 名义间隔。"
+  },
+  "references": [
+    {
+      "figure": "Segment Anything, ICCV 2023, Fig. 1(b–c)",
+      "source": "https://arxiv.org/html/2304.02643",
+      "observed": "(b) 编码器从独立竖线接入解码器，(c) 以独立通道区分往返，数据框内有对齐的文字列和图示。",
+      "applied": "模型设置与校核判据各接各的端口。按路径分配反馈通道。表征和计算采用对齐的图文列，决策结果独立着色。"
+    },
+    {
+      "figure": "High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Fig. 3",
+      "source": "https://arxiv.org/html/2112.10752",
+      "observed": "像素、潜空间和条件域共用上沿。中央机制获得较宽范围，区域浅底划分角色，边缘空带容纳走线与图例。",
+      "applied": "四主框共享上下沿，计算框最宽。主线接在同一水平轴，旁路和反馈在主排之外，左上空带承接图例。"
+    },
+    {
+      "figure": "Depth Anything, CVPR 2024, Fig. 1",
+      "source": "https://arxiv.org/html/2401.10891",
+      "observed": "上下排共用列边界，图像和深度图靠位置形成配对。",
+      "applied": "借用共同基准与成对图文的对应方式，贯穿表征和计算的三行图示。其余布局以两张架构图为准。"
+    }
+  ],
+  "verification": {
+    "preview": "LibreOffice 导出单页 PDF，按 230 dpi 渲染，并将改前稿、本稿和三张样图以相同显示宽度对照。复查整体重心、框缘和长标签、独立入口及十条模块间连接的方向和净空。",
+    "paper_review": "已阅读本地参照库样式说明、查看三张实图并核对作者版中的图注和相关正文。",
+    "elements": {
+      "grpSp": 28,
+      "sp": 62,
+      "cxnSp": 26,
+      "pic": 0
+    },
+    "note": "连接由原生对象构成，框移动后的自动随动未验收。"
+  },
+  "manuscript_followup": "第 12 段指图句及第 14 段旧图注仍描述四范式演进与四个分图。建议同步改为通用架构，在图注中明确设计、施工、养护及 Evidence / Limit 的示意性质。"
+}

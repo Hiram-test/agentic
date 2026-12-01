@@ -1,0 +1,20 @@
+[
+  {
+    "file": "v4-p39-b10-fig1.jpeg",
+    "source": "V4 PDF 第 39 页，B10。An Integrated Data-Driven System for Digital Bridge Management，Buildings 14(1), 253 (2024)，Fig. 1。https://doi.org/10.3390/buildings14010253 。已核对期刊原图注，内容是从数据来源到数字孪生的桥梁管理方法。",
+    "structural_match": "顶部共同起点扇出到同排三类来源，中部沿中轴串接 RDB、SQL、BIM 和数字孪生。数字测绘与结构监测的虚线在 BIM 下游接入主线。图中存在分支和汇入，但三类来源没有各自以独立箭头进入同一个校核框，GIS 为数据库侧向输出。",
+    "use": "主样图。借鉴上部居中入口、三路同排、中央主轴以及浅色圆角矩形和居中的近黑无衬线标签。按正文增设独立的 Joint review，接收三路证据，再从其下游引出同级的三个处置出口。"
+  },
+  {
+    "file": "v4-p80-c05-fig5.png",
+    "source": "V4 PDF 第 80 页，C05。Paolo S. Valvo、Erika Davini、Fabio Ricci，The European Project SUREBridge: Analysis of a Case Study Bridge，International CAE Conference and Exhibition (2017)，Fig. 5。项目原论文 PDF 第 5 页图注为 Flowchart of structural analysis according to the SOP。https://surebridge.eu/wp-content/uploads/sites/4/2022/05/2017-CAE-Valvo_Davini_Ricci-paper2.pdf#page=5",
+    "structural_match": "纵向处理进入判定节点，带条件标签的出口分别继续主链或侧向进入更新与复算支路。原图采用两次二元判定，巡检报告是上游输入。",
+    "use": "辅助样图。借鉴判定节点出口的条件标签与正交走线。在同一个 Joint review 后表达三类处置。"
+  },
+  {
+    "file": "v4-p58-b37-fig1.png",
+    "source": "V4 PDF 第 58 页，B37。Matteo Torzoni 等，A digital twin framework for civil engineering structures，Computer Methods in Applied Mechanics and Engineering 418, 116584 (2024)，Fig. 1。已核对米兰理工大学保存的期刊 PDF 第 2 页图注，描述预测性数字孪生的端到端信息流。https://doi.org/10.1016/j.cma.2023.116584",
+    "structural_match": "外侧有从实桥到感测、再到状态推断、决策和实桥的循环。内部概率图表达时序依赖。回路回到物理对象，本图的回路终点是按桥墩编号保存的证据档案。",
+    "use": "辅助样图。借鉴外围方向箭头、紧邻箭头的文字及响应曲线的紧凑排布。现场发现沿外侧回写同墩档案，档案供下次共同校核。"
+  }
+]

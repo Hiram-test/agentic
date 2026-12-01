@@ -1,0 +1,6 @@
+{
+  "title": "Framework for Component-Level Bridge Defect Localization",
+  "claim": "A suspected defect can be linked to a bridge component by checking spatial overlap between a defect mask and candidate component regions in a shared view or reference frame. Verified associations retain the component ID, defect location and source image. Ambiguous associations go to manual review.",
+  "paragraphs": [1, 2, 3],
+  "caption": "Conceptual framework for component-level bridge defect localization. The image branch generates a defect mask while preserving its location in the source image. The contextual branch identifies candidate components for the same view using a registered component model or component regions. A spatial overlap check in a shared view or reference frame supports the association. Verified associations are recorded with the component ID, defect location and source image, and ambiguous associations are routed to manual review. All views, masks and records are schematic illustrations."
+}

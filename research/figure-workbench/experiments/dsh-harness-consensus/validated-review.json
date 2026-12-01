@@ -1,0 +1,68 @@
+{
+  "overall": "需改",
+  "decision": "withhold_figure",
+  "checks": [
+    {
+      "name": "布局丰满度",
+      "status": "有分歧",
+      "first": "需改",
+      "second": "达标"
+    },
+    {
+      "name": "布局合理性",
+      "status": "达标",
+      "first": "达标",
+      "second": "达标"
+    },
+    {
+      "name": "边距与间距",
+      "status": "需改",
+      "first": "需改",
+      "second": "需改"
+    },
+    {
+      "name": "配色",
+      "status": "达标",
+      "first": "达标",
+      "second": "达标"
+    },
+    {
+      "name": "框样式",
+      "status": "达标",
+      "first": "达标",
+      "second": "达标"
+    },
+    {
+      "name": "字体与标签",
+      "status": "需改",
+      "first": "需改",
+      "second": "需改"
+    },
+    {
+      "name": "内容完整性",
+      "status": "达标",
+      "first": "达标",
+      "second": "达标"
+    },
+    {
+      "name": "箭头与技术逻辑",
+      "status": "需改",
+      "first": "需改",
+      "second": "需改"
+    }
+  ],
+  "input_hashes": {
+    "skill": "43a05565f6b6c76a706e097fe022855c948c5630127ad07bb0f441513481031f",
+    "rules": "8d4873b4f0377fa27051c26a831928da083157807c2001e673feadc43bfaa28d",
+    "manuscript": "831d0c25c0170ebc1c53cc74968c225eed97a0b1d7e7f16c7915d4b6430b470d",
+    "index": "f17a257d5c7772e1a1174c3dcc4f68692938a8d212f1b35a5c5897e4eedd9ffc",
+    "candidate": "2031f3f7acd585140d087373c067c3cc96518897c237ff6c979a53cdded4854d",
+    "primary": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be",
+    "secondary": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984",
+    "criteria": "3abf8baa26d40ed70e5dbb22ccc1db037b578d695ebf39432ad3c312a48163d1"
+  },
+  "threads": [
+    "01a22fde-4cb4-71c0-9421-2433a2bdf8b1",
+    "01a22fde-4ca5-7e41-9a1f-7c0ce2b0acec"
+  ]
+}

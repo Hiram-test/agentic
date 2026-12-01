@@ -1,0 +1,15 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      openai-codex:
+        models:
+          - id: gpt-6.2-sol
+            input: [text, image]
+- id: agent-default-model
+  config:
+    provider: openai-codex
+    model: gpt-6.2-sol
+- id: credentials
+  disabled: false
+  config:
+    watch: false

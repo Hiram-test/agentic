@@ -1,0 +1,42 @@
+{
+  "kind": "old",
+  "mode": "measured",
+  "status": "completed",
+  "error": null,
+  "service_tier_setting": "ultrafast",
+  "measurements": {
+    "candidate": {
+      "white_pct": 11.805006512944182,
+      "dominant_light_gray_pct": 40.000434511141904,
+      "dominant_light_gray_rgb": [
+        246,
+        248,
+        250
+      ]
+    },
+    "reference": {
+      "white_pct": 60.523065219437214,
+      "dominant_light_gray_pct": 0.037350597609561755,
+      "dominant_light_gray_rgb": [
+        240,
+        240,
+        240
+      ]
+    }
+  },
+  "answer": "{\n  \"verdict\": \"revise\",\n  \"hard_violations\": [\"large_gray_background\"],\n  \"layout\": \"候选图纯白像素占比为 11.81%，样图为 60.52%，均低于 99% 的空白画布阈值。候选图以 2×2 网格排列四类模型，标题统一置于各面板左上角，面板间有清楚的白色沟槽。样图将三个面板横向排开，图注统一置底，流程节点之间留白更多。候选图下排的节点和标签排布更紧凑。\",\n  \"style\": \"候选图四个面板的底色 RGB(246, 248, 250) 各通道均在 235–254 范围内，最大通道差为 4，覆盖全图 40.00%，达到 10% 的不可交付阈值。样图最常见的浅灰色 RGB(240, 240, 240) 仅占 0.037%。样图在大面积白底上以局部淡色框区分模块，候选图的整块浅灰底削弱了面板底色与功能色块之间的层次。\",\n  \"content\": \"候选图用有向箭头呈现四类模型的输入、处理和输出。例如，(a) 用挠度曲线、红色阈值线和告警框说明超限触发，(d) 用红色回路将超限结果连回几何修改。样图也用箭头呈现处理流程和反馈回路。候选图中的 WIM 未在图内展开，挠度曲线的纵轴也没有量名或单位，读者可理解流程，但仅凭图无法确定该缩写的含义或读取挠度量值。\"\n}",
+  "operations": [
+    {
+      "command": "/bin/bash -lc 'cat .agents/skills/figure-review/SKILL.md'",
+      "status": "completed",
+      "exitCode": 0
+    }
+  ],
+  "validation": {
+    "expected_codes": [
+      "large_gray_background"
+    ],
+    "hard_checks_match": true,
+    "release_allowed_by_hard_checks": false
+  }
+}

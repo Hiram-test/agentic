@@ -1,0 +1,173 @@
+[
+  {
+    "id": "fullness",
+    "reference": "Bridge-VQA-Fig1.png",
+    "comparison_file": "fullness.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "3c036e7b7ea17fa072f1caa118db813c3c1835964079b31a103315fb0a3025d7"
+  },
+  {
+    "id": "module_alignment",
+    "reference": "Bridge-VQA-Fig1.png",
+    "comparison_file": "module_alignment.png",
+    "candidate_box": [
+      0.013245,
+      0.0301,
+      0.697572,
+      0.9699
+    ],
+    "reference_box": [
+      0.155474,
+      0.0,
+      0.592551,
+      1.0
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "3c036e7b7ea17fa072f1caa118db813c3c1835964079b31a103315fb0a3025d7"
+  },
+  {
+    "id": "inside_alignment",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "inside_alignment.png",
+    "candidate_box": [
+      0.015453,
+      0.035117,
+      0.384106,
+      0.479933
+    ],
+    "reference_box": [
+      0.008964,
+      0.545276,
+      0.295817,
+      0.88189
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "spacing",
+    "reference": "Bridge-VQA-Fig1.png",
+    "comparison_file": "spacing.png",
+    "candidate_box": [
+      0.0,
+      0.0,
+      0.699779,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      0.571106,
+      1.0
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "3c036e7b7ea17fa072f1caa118db813c3c1835964079b31a103315fb0a3025d7"
+  },
+  {
+    "id": "module_connections",
+    "reference": "Bridge-VQA-Fig1.png",
+    "comparison_file": "module_connections.png",
+    "candidate_box": [
+      0.164091,
+      0.145485,
+      0.449595,
+      0.854515
+    ],
+    "reference_box": [
+      0.247178,
+      0.097389,
+      0.573646,
+      0.825688
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "3c036e7b7ea17fa072f1caa118db813c3c1835964079b31a103315fb0a3025d7"
+  },
+  {
+    "id": "arrow_flow",
+    "reference": "Bridge-VQA-Fig1.png",
+    "comparison_file": "arrow_flow.png",
+    "candidate_box": [
+      0.671818,
+      0.399666,
+      0.986019,
+      0.9699
+    ],
+    "reference_box": [
+      0.637698,
+      0.119972,
+      1.0,
+      0.854622
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "3c036e7b7ea17fa072f1caa118db813c3c1835964079b31a103315fb0a3025d7"
+  },
+  {
+    "id": "color",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "color.png",
+    "candidate_box": [
+      0.217807,
+      0.319398,
+      0.676968,
+      0.856187
+    ],
+    "reference_box": [
+      0.339143,
+      0.106299,
+      0.623008,
+      0.80315
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "style",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "style.png",
+    "candidate_box": [
+      0.40103,
+      0.031773,
+      0.697572,
+      0.966555
+    ],
+    "reference_box": [
+      0.331673,
+      0.031496,
+      0.630976,
+      0.982283
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "fill_hierarchy",
+    "reference": "SAM-Fig1.png",
+    "comparison_file": "fill_hierarchy.png",
+    "candidate_box": [
+      0.40103,
+      0.031773,
+      0.697572,
+      0.966555
+    ],
+    "reference_box": [
+      0.339641,
+      0.102362,
+      0.623506,
+      0.807087
+    ],
+    "candidate_sha256": "66658691e62e1aad5a265f91ff97a1eedc1258bd56acc63e6147e108d37cae01",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "structure": {
+    "label": "结构",
+    "stroke": "#31536D",
+    "fill": "#DCE8F2"
+  },
+  "monitoring": {
+    "label": "监测与数据",
+    "stroke": "#1E6E61",
+    "fill": "#DDEEE8"
+  },
+  "damage": {
+    "label": "病害",
+    "stroke": "#9B3A34",
+    "fill": "#F5E2DB"
+  },
+  "processing": {
+    "label": "算法与处理",
+    "stroke": "#584886",
+    "fill": "#EAE3F4"
+  },
+  "output": {
+    "label": "结果与阈值",
+    "stroke": "#835016",
+    "fill": "#F7ECD3"
+  },
+  "neutral": {
+    "label": "中性辅助",
+    "stroke": "#495E6E",
+    "fill": "#EDF2F5"
+  },
+  "text": "#233447"
+}

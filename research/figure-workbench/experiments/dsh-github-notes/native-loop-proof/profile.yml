@@ -1,0 +1,13 @@
+- id: agent-default-model
+  config:
+    provider: loop-test
+    model: fixed-stop
+- id: llm-pi-ai
+  disabled: true
+- id: credentials
+  disabled: true
+- insert:
+    - id: local-loop-probe-model
+      name: ./fixed-model.mjs
+- id: session-title-llm
+  disabled: true

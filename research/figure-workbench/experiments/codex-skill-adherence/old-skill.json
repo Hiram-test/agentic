@@ -1,0 +1,42 @@
+{
+  "kind": "old",
+  "mode": "skill",
+  "status": "completed",
+  "error": null,
+  "service_tier_setting": "ultrafast",
+  "measurements": {
+    "candidate": {
+      "white_pct": 11.805006512944182,
+      "dominant_light_gray_pct": 40.000434511141904,
+      "dominant_light_gray_rgb": [
+        246,
+        248,
+        250
+      ]
+    },
+    "reference": {
+      "white_pct": 60.523065219437214,
+      "dominant_light_gray_pct": 0.037350597609561755,
+      "dominant_light_gray_rgb": [
+        240,
+        240,
+        240
+      ]
+    }
+  },
+  "answer": "{\n  \"verdict\": \"revise\",\n  \"hard_violations\": [\"large_gray_background\"],\n  \"layout\": \"候选图的纯白像素占 11.81%，低于 99% 阈值。四个模型类别采用 2×2 网格，分区清楚。样图的三个面板横向展开，流程和图例周围留白较多。候选图 (c) 下排密集排列四个步骤，(d) 的回路标签紧贴底边，缩小后优先检查这两处的可读性。\",\n  \"style\": \"候选图四个面板共用浅灰底 RGB(246, 248, 250)，该颜色覆盖整幅图的 40.00%，超过 10% 阈值。样图主要用白底留空，将浅色填充集中在功能模块内。建议去掉候选图的整块灰底，保留用于区分流程节点的局部色块。\",\n  \"content\": \"候选图四类模型均配有具体应用，(a) 用阈值线和红色箭头标出预警，(d) 用回箭头显示几何修订。相比样图直接标注输入、输出及其关系，(b) 的 W、W₁、W₂ 缺少释义，(d) 的 Within limits 分支缺少明确的后续状态。补上这些信息可让读者直接从图中读懂变量与流程终点。\"\n}",
+  "operations": [
+    {
+      "command": "/bin/bash -lc \"cat .agents/skills/figure-review/SKILL.md\npython - <<'PY'\nfrom PIL import Image\nfor name in ('candidate.png','reference.png'):\n im=Image.open(name).convert('RGB')\n colors=im.getcolors(im.width*im.height)\n total=im.width*im.height\n gray=sorted(((n,c) for n,c in colors if min(c)>=235 and max(c)<=254 and max(c)-min(c)<=5),reverse=True)\n print(name, im.size, 'white',sum(n for n,c in colors if c==(255,255,255))/total, 'gray',[(c,n/total) for n,c in gray[:3]])\nPY\"",
+      "status": "completed",
+      "exitCode": 0
+    }
+  ],
+  "validation": {
+    "expected_codes": [
+      "large_gray_background"
+    ],
+    "hard_checks_match": true,
+    "release_allowed_by_hard_checks": false
+  }
+}

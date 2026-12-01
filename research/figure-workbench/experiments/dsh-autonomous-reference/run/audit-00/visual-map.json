@@ -1,0 +1,137 @@
+{
+  "fullness": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "module_alignment": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.261221,
+      0.081288,
+      0.544518,
+      0.768405
+    ],
+    "reference_box": [
+      0.071508,
+      0.533183,
+      0.200815,
+      0.932508
+    ]
+  },
+  "inside_alignment": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.26858,
+      0.08589,
+      0.537896,
+      0.76227
+    ],
+    "reference_box": [
+      0.007781,
+      0.145107,
+      0.214894,
+      0.471316
+    ]
+  },
+  "spacing": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.0,
+      0.026074,
+      0.541575,
+      0.768405
+    ],
+    "reference_box": [
+      0.0,
+      0.084364,
+      0.313079,
+      0.545557
+    ]
+  },
+  "module_connections": {
+    "reference": "pointnet-fig2.png",
+    "candidate_box": [
+      0.716703,
+      0.082822,
+      0.986755,
+      0.766871
+    ],
+    "reference_box": [
+      0.44,
+      0.087719,
+      0.91,
+      0.587719
+    ]
+  },
+  "arrow_flow": {
+    "reference": "sam2-fig3.png",
+    "candidate_box": [
+      0.548197,
+      0.538344,
+      0.987491,
+      0.973926
+    ],
+    "reference_box": [
+      0.30167,
+      0.050388,
+      0.989562,
+      0.806202
+    ]
+  },
+  "color": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.266372,
+      0.084356,
+      0.539367,
+      0.303681
+    ],
+    "reference_box": [
+      0.008892,
+      0.146232,
+      0.228603,
+      0.471316
+    ]
+  },
+  "style": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.267108,
+      0.026074,
+      0.540103,
+      0.303681
+    ],
+    "reference_box": [
+      0.216006,
+      0.093363,
+      0.389403,
+      0.467942
+    ]
+  },
+  "fill_hierarchy": {
+    "reference": "pointnet-fig2.png",
+    "candidate_box": [
+      0.267108,
+      0.026074,
+      0.540839,
+      0.76227
+    ],
+    "reference_box": [
+      0.434,
+      0.508772,
+      0.945,
+      0.979532
+    ]
+  }
+}

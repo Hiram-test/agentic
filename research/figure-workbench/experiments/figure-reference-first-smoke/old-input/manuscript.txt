@@ -1,0 +1,2 @@
+1. This synthetic example describes a two-branch pipeline for finding bridge surface defects. One branch extracts features from a bridge image. Another encodes an inspector's point prompts. A decoder combines the two to generate an overlay. The inspector can refine prompts without reacquiring the image.
+2. The figure should make the branch merge and the prompt-only feedback explicit. Use original vector sketches and no numerical performance claims.

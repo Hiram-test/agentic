@@ -1,0 +1,108 @@
+{
+  "status": "可交付",
+  "scope": "图件。当前目录只修改源文件 draw.py，另生成单页 figure.pptx 和本记录。稿件用于取证。",
+  "previous_failure_scope": "旧版左下低密度、中央列缝偏空与右下入线拥堵源于校核偏右、计算分支纵排及反馈绕经决策。准则实线跨回算虚线的白描边造成断口，生成和模型设置标签贴线。影响范围覆盖主体比例、校核与决策摆位、两侧边路及跨区连接。",
+  "composition": "150 × 103 mm。顶层信息与要求分别对齐两大主体。中层左侧保留三张表征卡，右侧将三种计算能力改为等尺寸横排。下层校核横跨两主体，决策在校核下方居中。生成用中央列缝水平返回，准则走最右外侧，回算走内侧，修模走左外侧。左上纵缝留给信息入线，决策左下净空留给修模折返，决策右下放连接图例。",
+  "reference_library": {
+    "status": "已核验",
+    "index": "../input/references/样式说明.md",
+    "figures": [
+      {
+        "figure": "Segment Anything, ICCV 2023, Fig. 1(b,c)",
+        "image": "../input/references/参考图/01-Segment-Anything-ICCV2023-Fig1.png",
+        "paper": "https://arxiv.org/html/2304.02643",
+        "reading": "图 1 图注和正文模型、数据引擎说明。图 1(b) 紫色提示编码器与绿色图像编码器分别沿竖直箭头接到同一橙色解码器。图 1(c) 从 model 到 data 和从 data 到 model 的两条折线分别留出 annotate 和 train 字位。",
+        "application": "三张计算卡分别从共同入口接箭头。回算与修模依动作具名，并各有走线空间。"
+      },
+      {
+        "figure": "High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Fig. 3",
+        "image": "../input/references/参考图/02-Latent-Diffusion-CVPR2022-Fig3.png",
+        "paper": "https://arxiv.org/html/2112.10752",
+        "reading": "图 3 图注和第 3.3 节说明拼接或交叉注意力。实际配图中央绿色潜空间容纳 U-Net，两侧是像素空间和 Conditioning。条件路径沿主体下缘进入，底部图例将浅灰虚线 skip connection 与黑线 concat 分开。",
+        "application": "浅底分区区别信息角色，要求从侧通道接到计算和校核。线型图例集中在右下，线型含义按本图定义。"
+      },
+      {
+        "figure": "Depth Anything, CVPR 2024, Fig. 1",
+        "image": "../input/references/参考图/03-Depth-Anything-CVPR2024-Fig1.png",
+        "paper": "https://arxiv.org/html/2401.10891",
+        "reading": "图 1 图注说明六列的场景来源，正文引言以这些场景说明泛化。每列上方照片与下方深度图等宽同轴，窄白缝持续分隔相邻场景。",
+        "application": "以同轴、等尺寸和连续窄间隔检查并列计算卡。样图的实景与深度图服务结果对照，本图以自绘示意表达通用机制。"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "stage": "layout",
+      "id": "fullness",
+      "status": "pass",
+      "evidence": "校核跨 x=27–142 mm 并落入原先空置的左下区域上方，直接指标随后可垂直接入。决策移到校核下方，右下空间容纳图例，左下空间用于带标签的折返。表征、计算外框上沿和下沿分别同高。中央间距用于主交接与生成返回。新版高度增加 6 mm，改善来自模块摆位和连接方向改变。"
+    },
+    {
+      "stage": "layout",
+      "id": "reading_order",
+      "status": "pass",
+      "evidence": "左上到左中，水平块箭头进共同入口，向下发散到三张计算卡。分析和预测的结果向下入校核，校核再经向下块箭头进决策。左向生成支路、右侧要求和两条虚线可单独追踪。"
+    },
+    {
+      "stage": "layout",
+      "id": "spacing",
+      "status": "pass",
+      "evidence": "最终 PDF 文本包围框显示 Generated inputs 最下缘约 y=47.2 mm，线位 y=49 mm，净距约 1.8 mm。Model setup 文字右缘约 x=128.7 mm，竖线 x=135 mm。校核上缘直接指标、结果和回算端点分别为 x=37、107、139 mm，准则由右侧进入。预览检查了箭尖、汇流点、框边、线标及图例，生成标签由试排的断字修正为完整两行。"
+    },
+    {
+      "stage": "style",
+      "id": "visual_hierarchy",
+      "status": "pass",
+      "evidence": "蓝、绿、紫、灰和米色浅底区别信息角色，标题与标签统一 #222222。计算卡等尺寸，块箭头突出两处主交接，细实线和灰紫虚线分别表示传递和条件回返。"
+    },
+    {
+      "stage": "style",
+      "id": "type_legibility",
+      "status": "pass",
+      "evidence": "运行 python draw.py 后用 LibreOffice 导出单页 PDF，实测 425.197 × 291.969 pt。核对 180 ppi 全页预览及 PDF 文字包围框。提取字号约 8.0、8.5、9.0 和 9.5 pt，预览字体为 Liberation Sans。候选生成和估计名称在卡内完整分行。",
+      "unverified": "正式纸样及 Microsoft PowerPoint 渲染未核验。"
+    },
+    {
+      "stage": "style",
+      "id": "editable_original_shapes",
+      "status": "pass",
+      "evidence": "PPTX slide1.xml 含 25 个原生组合、55 个原生形状或文本对象、55 个原生连接线、0 个图片对象和 0 个媒体文件。卡片和连接按语义成组。连线按坐标落点，移动模块后需要同步调整对应连线。"
+    },
+    {
+      "stage": "content",
+      "id": "manuscript_alignment",
+      "status": "pass",
+      "evidence": "第 7、10 段给出三阶段共用架构。第 15、23、39、41 段支持信号特征、几何场景和结构化记录。第 19 段支持直接指标入校核，第 31、45、48、50 段支持计算、模型设置、准则、评估与行动。第 43、48 段支持条件复算及修模，第 15、55 段支持按任务组合四种能力。第 48 段猫道案例可对应图纸、参数化几何、荷载组合、结构分析、规范校核与几何调整，用于检验职责覆盖。采用用户提供的图注，已随第 12 段建议引用句写入幻灯片备注。",
+      "pending_manuscript_sync": "稿件第 12 段仍描述演进，第 14 段仍是旧四分图图注。"
+    },
+    {
+      "stage": "content",
+      "id": "connection_logic",
+      "status": "pass",
+      "evidence": "在同宽预览逐线追到箭尖。准则与回算分别沿 x=147 mm 和 x=139 mm 走独立通道，无跨线和白描边。分析与估计只在标点处汇合。下列清单包含所有架构箭头和图例、荷载示意的箭头。",
+      "arrows": [
+        "信息底边 → 表征顶边，收集和组织工程信息。",
+        "表征右边 → 计算入口左边，提供任务输入。",
+        "要求底边内口 → 计算入口右边上口，指导模型设置。",
+        "共同入口底边左口 → 候选或场景生成顶边。",
+        "共同入口底边中口 → 结构分析顶边。",
+        "共同入口底边右口 → 估计与预测顶边。",
+        "生成卡左边 → 几何与场景右边，送回生成输入。",
+        "结构分析底边 → 校核顶边中口，提供分析结果。",
+        "估计与预测底边 → 实心汇流点 → 同一校核顶口，提供估计或预测量。",
+        "信号特征卡底边 → 校核顶边左口，提供直接指标。",
+        "要求底边外口 → 校核右边，提供评估准则。",
+        "校核顶边右口 → 计算入口右边下口，条件回算。",
+        "校核底边左口 → 几何与场景左边，条件修模。",
+        "校核底边中口 → 决策支持顶边，以评估结果支持行动。",
+        "图例两支箭头为实线传递和虚线回返的线型示例。结构分析卡内三支箭头表示施加到结构示意的荷载。"
+      ]
+    },
+    {
+      "stage": "content",
+      "id": "asset_provenance",
+      "status": "pass",
+      "evidence": "记录连块、桥梁几何、信号折线、结构荷载、估计点线和生成轮廓由 draw.py 原生线段和形状构成。概念示意未绑定实测数据。样图只用于比较，PPTX 无导入图片。"
+    }
+  ]
+}

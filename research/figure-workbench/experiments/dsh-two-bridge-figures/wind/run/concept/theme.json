@@ -1,0 +1,32 @@
+{
+  "title": "From Synchronized Wind and Deck Measurements to Wind-Associated Bridge Response Patterns",
+  "claim": "Shared observation windows link wind speed and direction to spectral and cross-sensor features of deck acceleration. After screening, comparison across wind-condition groups supports identification of dominant response frequencies and spatial response patterns and helps flag windows with insufficient evidence. The comparison supports association only.",
+  "paragraphs": [1, 2, 3],
+  "alternatives": [
+    {
+      "title": "Two Synchronized Streams, One Evidence Comparison",
+      "paragraphs": [1, 2, 3],
+      "disposition": "Selected. This organizing principle makes the common time basis, the distinct role of each stream, and the basis for both outputs visible in one reading path."
+    },
+    {
+      "title": "Observation-Window Screening and Review",
+      "paragraphs": [1, 2, 3],
+      "disposition": "An audit-centered figure would foreground missing or misaligned measurements and the review flag. It gives less space to the comparison across wind-condition groups that supports identification. The manuscript also leaves the disposition of individual failed windows unspecified."
+    },
+    {
+      "title": "Frequency and Spatial Signatures of Deck Response",
+      "paragraphs": [2, 3],
+      "disposition": "An output-centered figure would organize the page around dominant frequencies and spatial patterns. It would place the synchronized wind input in a supporting role and give schematic signatures the visual prominence of results."
+    }
+  ],
+  "layout": {
+    "reading_order": "Read left to right through Synchronized observations, Window screening, Parallel representations, Cross-condition comparison, and Identification outputs. Use one broad comparison module as the visual center.",
+    "observations_and_screening": "Stack two equal-width lanes labeled Wind speed and direction and Deck acceleration. Use repeated, vertically aligned schematic window cells in both lanes and a single Shared observation windows label. A two-lane Screen windows module spans the aligned pair and names Missing or misaligned measurements. Carry both screened streams forward through separate aligned exits.",
+    "representations_and_comparison": "Align Wind-condition groups above Spectral and cross-sensor features, each on its own lane axis. Enter Compare across wind-condition groups through two distinct, vertically aligned-to-lane ports on its left edge. Inside, show paired symbolic window identifiers linking group membership and response features. Repeat the same identifiers from the shared windows so the join can be traced visually.",
+    "outputs": "Give the comparison module two short, separate exits to stacked result cards of equal width. Interpretable response pattern contains Dominant response frequencies and Spatial response patterns. Review flag contains Insufficient evidence. The comparison-to-flag connector represents insufficient evidence after comparison. No direct screening-to-flag rule is specified.",
+    "primary_reference": "Applied-Energy-Fig1.png, Figure 1 of A joint deterministic and probabilistic wind power forecasting method integrating wide-area meteorological representation learning. The aligned weather and wind-power input rows and their separate entries into the first block guide the observation lanes and port spacing. The labeled intermediate representations guide the explicit group and response-feature states. The pale yellow input region, lavender context region and pale pink prediction region guide role-based backgrounds for observations and representations, comparison, and outputs respectively. Reuse thin solid dark data-flow arrows with filled triangular heads and the contrast between bold region headings and regular secondary labels. Use near-black text throughout. Approximate reference fill targets are #FBF7E4, #F4F1F8 and #F8EBEB.",
+    "secondary_reference": "GraphCast-Fig1.png, GraphCast Figure 1. Panels (d)–(f) use explicit directional arrows and highlighted local elements to make representation changes traceable. Carry symbolic window identifiers across the two observation lanes, their representations and the comparison entry.",
+    "production": "Set the outer margins before sizing the modules. Align corresponding lane boundaries across columns and reserve clear connector gutters. Use PowerPoint-native text, rectangles, linework and attached connectors, grouped by technical unit. Use symbols or text for wind variables. Any illustrative cells or traces are schematic and carry no measurements, numerical scales or thresholds."
+  },
+  "caption": "Framework for identifying wind-associated bridge response patterns. Wind speed and direction and deck acceleration are aligned on shared observation windows, which are screened for missing or misaligned measurements. Wind-condition groups and spectral and cross-sensor response features are brought together for comparison across wind conditions. This comparison helps distinguish plausible wind-associated patterns from ambiguous windows and supports interpretation of dominant response frequencies and spatial response patterns. A review flag marks insufficient evidence. The framework assesses association, and all graphical representations are schematic."
+}

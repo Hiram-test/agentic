@@ -1,0 +1,68 @@
+{
+  "fullness": {
+    "status": "revise",
+    "overall_balance": "revise",
+    "overall_evidence": "同宽完整图中，样图以中央 Latent Space 为视觉重心，左侧 Pixel Space、右侧 Conditioning 紧邻主体，底部图例沿主区展开。成图的四个主框横向铺满，视觉重心落在中右部，主要框体仅占画高的 33/77。顶部供图例、直达支路及要求框使用，底部供三条返回线和右下决策使用。这些留白有功能，但左下约 40 mm 宽的区域在主排以下基本闲置，顶部横跨线也撑开了主排上方的空间，造成外围线路和主框分布不成比例。",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。中央浅绿分区提供明确的主视觉面积，左右分区贴近主区，底部空隙承担运算符图例和跨区走线。",
+    "candidate_observation": "四个主框覆盖 x=4–146 mm，距画布两边各约 4 mm。主框集中于 y=24–57 mm。左上为线型图例，上方直达线与要求框占据两个高度层，右下有决策框，中下方有反馈标签。左下没有配套内容，右端的规则、校核、决策和返回出口聚集在一起。",
+    "difference": "主排左右占位已经充分，纵向空间分配仍需调整。第一优先重排主模块与上下分区的相对位置，缩短跨排绕行，并减少左下闲置，再做局部精修。",
+    "test": "先看 fullness.png 左右完整图并保留四边。由成图 PDF 确认 150×77 mm，用 150 mm 作为同宽比较基准，期刊最终栏宽与独立版心边距未见明确规定。同宽比较基线与现稿后，确认 Bridge Inputs 上沿错位已消失且主线仍可追读。按最新图示任务审阅时，正文第 12 段和现有图注仍指向旧的四范式分图，需同步更新。"
+  },
+  "module_alignment": {
+    "status": "pass",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png。任务子图底行的四个提示示例与右侧输入照片沿共同上、下边界成排，照片前较大的横向间隔区分两类输入。",
+    "candidate_observation": "主排从左到右完整列为 Bridge Inputs、Representations、Models & Computation、Engineering Checks。四框共同上沿 y=24 mm、下沿 y=57 mm，三个水平连线共用 y=40.5 mm 中轴。右侧纵向链为 Engineering Checks 与下方 Decision Support，右缘共 x=146 mm。后者左缘右收 4 mm，随较短内容缩窄，中心和竖直箭头均在 x=132.5 mm，校核框中心则为 x=130.5 mm，出口右移 2 mm 对准决策入口。上排 Objectives & Requirements 跨在计算和校核上方，以下方两路入口为定位依据。左上的图例是独立说明区。",
+    "difference": "样图以同排边缘为基准，成图主排也以共同上、下沿和主线中轴组织不同宽度的模块。右下决策框采用共同右缘及连线轴，顶部要求框采用跨两模块的分支布局。",
+    "test": "在 module_alignment.png 核对四框和样图底行，再回看整图及 150 mm 画布坐标核对纵向链。与同宽基线对照，Bridge Inputs 原先高出其余框 9 mm，现已共线，主线没有因此中断。"
+  },
+  "inside_alignment": {
+    "status": "pass",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png。SA-1B 浅蓝区的清单共用项目符号列和文字起点，右侧示例图与清单主体并列，标题位于两者上方。",
+    "candidate_observation": "Representations 内三行图示共用约 9.2×4.7 mm 的图示列，标签共用 x=47.7 mm 的左起点，图和标签逐行对中，行距约 9 mm。整组位于框内中部，图左文右与从左进入的读序一致。整图上 Models & Computation 同样使用两列，Bridge Inputs 两组图文各自横向居中，Engineering Checks 的 Evidence 与 Limit 同基线并对准各自标记，要求与决策框的标题和副行各自居中。",
+    "difference": "样图的共同边界用于清单和示例的并列，成图则用于重复的图示列和标签列。第三行的圆节点轮廓略有视觉外伸，图列和文字起点仍清楚。",
+    "test": "在 inside_alignment.png 按可见图和文字逐行比边界，回看原图检查样图清单和其余各成图模块的中心轴及标题间隔。"
+  },
+  "spacing": {
+    "status": "revise",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。Pixel Space 距图左边约 3.2 mm，和 Latent Space 间的窄缝约 1.2 mm，连接线跨缝，上下对象在框内留有可见缓冲。数值按 150 mm 同宽折算。",
+    "candidate_observation": "左、右主框外余约 4 mm，主排各框间距 5 mm，间隔承担水平块箭头。Bridge Inputs 的桥梁图左右各约 2.5 mm。Representations 图列左侧约 2.2 mm，但长标签距框右约 1.5 mm。整图中 Engineering Checks 的长标题距两侧约 1.1 mm，Decision Support 左边至最近反馈竖段约 2 mm。左下闲置与右侧局部偏紧同时存在。",
+    "difference": "左侧外余和主排箭头间隙具备功能。横向余量在各框内部和下部反馈区分配不均，尤其校核标题和决策旁的返回线需要复查净空。",
+    "test": "在 spacing.png 先看左缘、输入框内部和两框之间的实际间隔，再回看整图测长字、局部线和框边。所列为 150 mm 画布下的可见间隔或几何近似值，期刊版心待确认。"
+  },
+  "module_connections": {
+    "status": "revise",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。局部可见 Conditioning 侧跨区线、开关节点和进入 U-Net 的左向箭头，整图可顺线追到条件编码器与后续注入位置。",
+    "candidate_observation": "Models & Computation 到 Engineering Checks 水平相接，校核到 Decision Support 的竖箭头对准决策框中轴。校核下沿 x≈119、126、132.5 mm 三处分别承接复算、修订和决策。修订线为避开决策框先左折再下折，竖段距决策框左边约 2 mm。要求框另外分接模型与校核，直达指标在校核顶边使用独立入口。",
+    "difference": "成图水平主线和决策端对接清楚。校核底部三路出口集中，跨返回区的修订线需要多次转折，且部分线路只接到外框，进出哪个内部对象只能结合标签判断。应优先调整相连模块与出口的相对位置。",
+    "test": "查看 module_connections.png，并回到完整图逐条追踪被裁掉的端点。记录实线读序与两条虚线的独立去向，复核决策旁净空以及直接指标、Criteria 和模型结果的三个校核入口。"
+  },
+  "arrow_flow": {
+    "status": "revise",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png。数据引擎的 model 与 data 之间以上、下两条实线分别表示 annotate 与 train，灰虚线独立指向数据集。局部裁切中虚线末端未完整显示，由样图整图核对。",
+    "candidate_observation": "主排实线左进右出，直达指标从 Representations 顶部绕至校核，要求框向下分出两路；校核以粗实线向下接决策。下方 Candidate input 为实线，由计算返回表征。Repeat analysis 和 Revise model 均为虚线，分别返回计算框和表征框。可见线路没有实际交叉，虚实与图例相符。",
+    "difference": "方向可追踪，但 Revise model 的名称首先指向模型，箭头却实际落入 Representations。Candidate input 也从计算框边缘出发，未明确对应 Generate variants。样图的动作与端点匹配更直接。应根据正文确认修订对象与候选输入的来源，并让图上的端点和标签对应。",
+    "test": "在 arrow_flow.png 检查折返、分流和线型，再用整图核对每条线的起终点。正文第 19 段支持指标按限值触发警报，第 45、48 段支持生成候选、计算校核与迭代调整，不能据此确认通用流程中每一个具体反馈端口。"
+  },
+  "color": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。Pixel Space 用浅红，Latent Space 用浅绿，后者内部用浅蓝与浅橙区分对象，文字和主要线保留深色。",
+    "candidate_observation": "Representations、Models & Computation、Engineering Checks 分别用浅青绿、浅紫、浅黄，同模块线图使用较深的同类色。标题和标签均为近黑色。整图 Bridge Inputs 与 Decision Support 用浅蓝系，分别作为流程两端，要求框用浅灰，实虚箭头仍按线型可辨。",
+    "difference": "成图的用色层数更少，足以标出同级功能区。工程校核中的证据点和限值由形状与标签共同区分，颜色未单独负担方向或数值映射。",
+    "test": "在 color.png 查看浅底、线图与近黑文字的层级，回看整图的起终端配色与线型图例。检查所示为定性配色，图内未见渐变色标。"
+  },
+  "style": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。U-Net 局部以近黑标题和数学标记、细轮廓以及箭头区分处理块和内部运算，缩到同宽仍可辨主要结构。",
+    "candidate_observation": "Models & Computation 使用统一无衬线字、加粗标题、三行常规标签、浅紫直角底框及细线图示。150 mm 源稿中标题 8.5 pt，正文标签 8 pt，常规连接线 0.65 pt。网格、趋势和生成示意在对照图可区分，最细的内部线权重低于标题和主线。",
+    "difference": "成图以排版和线型形成层级，适配三种并列能力；样图的圆角和数学标记服务于具体模型。成图校核与决策处的紧边问题记录在 spacing。",
+    "test": "在 style.png 和同宽完整图检查标题、标签、框线与图示读辨性，用源稿核对标称字号。检查 PPTX 页面结构，含 28 个组合、62 个形状和 26 个连接线对象，无嵌入图片对象，可检查对象级编辑。未实测期刊纸样，未将样图库图片用作成图素材。"
+  },
+  "fill_hierarchy": {
+    "status": "pass",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png。白色图底上有浅黄父区和黄边框。内含橙色细边的横向 decoder、浅紫小框 prompt encoder、浅绿大框 image encoder。三个内框用于独立运算，箭头显示两路编码汇入解码。",
+    "candidate_observation": "白色图底上的 Engineering Checks 是单层浅黄矩形、深灰细框。内部用 Evidence 与 Limit 的标签、对齐刻度和一条同色比较线组成一个图示组，顶部为粗体模块名，底部给出 Compliance / condition。内部对象共享同一浅底，边缘输入和输出属于模块外框。",
+    "difference": "样图的内层分别承载可独立连接的运算模块，成图内部是一组共享基准的比较对象及其结论标签。单层填充匹配同一校核动作，无额外底色或子框抢占视觉层级。",
+    "test": "在 fill_hierarchy.png 同时检查两边外框、底色、组内对象层数及进入方向，结合任务要求确认校核框描绘通用比较机制。",
+    "unsupported_difference": false
+  }
+}

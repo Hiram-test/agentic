@@ -1,0 +1,54 @@
+{
+  "draft-02": {
+    "page_width_mm": 150.0,
+    "page_height_mm": 78.0,
+    "panel_top_mm": 23.99,
+    "panel_bottom_mm": 61.98,
+    "panel_height_share_pct": 48.7,
+    "header_offsets_mm": {
+      "Engineering information": 25.47,
+      "Engineering representations": 25.47,
+      "Models and computation": 25.47,
+      "Evaluation and decisions": 25.47
+    }
+  },
+  "draft-03": {
+    "page_width_mm": 150.0,
+    "page_height_mm": 69.0,
+    "panel_top_mm": 19.99,
+    "panel_bottom_mm": 57.98,
+    "panel_height_share_pct": 55.1,
+    "header_offsets_mm": {
+      "Engineering information": 21.47,
+      "Engineering representations": 21.47,
+      "Models and computation": 21.47,
+      "Evaluation and decisions": 21.47
+    }
+  },
+  "draft-04": {
+    "page_width_mm": 150.0,
+    "page_height_mm": 64.0,
+    "panel_top_mm": 14.99,
+    "panel_bottom_mm": 52.98,
+    "panel_height_share_pct": 59.4,
+    "header_offsets_mm": {
+      "Engineering information": 16.47,
+      "Engineering representations": 16.47,
+      "Models and computation": 16.47,
+      "Evaluation and decisions": 16.47
+    }
+  },
+  "draft-05": {
+    "page_width_mm": 150.0,
+    "page_height_mm": 61.0,
+    "panel_top_mm": 11.99,
+    "panel_bottom_mm": 49.98,
+    "panel_height_share_pct": 62.3,
+    "header_offsets_mm": {
+      "Engineering information": 13.47,
+      "Engineering representations": 13.47,
+      "Models and computation": 13.47,
+      "Evaluation and decisions": 13.47
+    }
+  }
+}

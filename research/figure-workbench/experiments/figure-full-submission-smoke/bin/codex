@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+
+cwd=Path.cwd()
+thread='offline-'+str(os.getpid())
+if cwd.name=='audit-01' and os.getenv('FIGURE_TEST_INTERRUPT')=='1':
+    sys.exit(3)
+
+audit=0
+checks=['fullness','module_alignment','inside_alignment','spacing','module_connections','arrow_flow','color','style','fill_hierarchy']
+dims=['color','frames','typography','arrows','internal_graphics']
+def save(path,value):
+    (cwd/path).write_text(json.dumps(value))
+def emit(v): print(json.dumps(v),flush=True)
+def theme(): return {'title':'Synthetic Figure','claim':'Two branches','paragraphs':[1],'alternatives':[1,2],'layout':'layout','caption':'caption'}
+for line in sys.stdin:
+    message=json.loads(line)
+    if 'id' not in message or 'method' not in message:
+        continue
+    method=message['method']; params=message.get('params',{})
+    if method=='account/login/start':
+        assert params == {'type':'chatgptAuthTokens','accessToken':'fixture-token','chatgptAccountId':'fixture-account'}
+        payload={}
+    elif method=='account/read':
+        payload={'account':{'type':'chatgpt'},'requiresOpenaiAuth':True}
+    elif method=='thread/start':
+        if cwd.name.startswith(('draft-','audit-')):
+            assert 'developerInstructions' in params
+        payload={'thread':{'id':thread},'serviceTier':params['serviceTier']}
+    else:
+        payload={}
+    emit({'id':message['id'],'result':payload})
+    if method!='turn/start': continue
+    assert params['serviceTierForTurn']=='ultrafast'
+    text=params['input'][0]['text']
+    images=[Path(x['path']) for x in params['input'][1:]]
+    if cwd.name=='manuscript-plan':
+        save('figure-plan.json',{'first_figure':1,'findings':[dict(after_paragraph=1,evidence_paragraphs=[1],decision='figure',reader_question='question',gap='gap',what_to_show='subject',why_other_format='why',acceptance='rule')]})
+    elif cwd.name=='concept':
+        assert len(images)==2 and all(p.parent.name=='framework' for p in images)
+        save('theme.json',theme())
+    elif cwd.name=='draft-00':
+        assert len(images)==2 and all(p.parent.name=='framework' for p in images)
+        shutil.copyfile(os.environ['FIGURE_TEST_DRAW'],cwd/'draw.py')
+    elif '输出 visual-map.json' in text:
+        save('visual-map.json',{k:{'reference':images[1].name,'candidate_box':[0,0,1,1],'reference_box':[0,0,1,1]} for k in checks})
+    elif '输出 visual-review.json' in text:
+        v={k:dict(status='pass',reference_observation='source',candidate_observation='draft',difference='evidence',test='test') for k in checks}
+        v['fullness'].update(overall_balance='pass',overall_evidence='balanced')
+        v['fill_hierarchy']['unsupported_difference']=False
+        save('visual-review.json',v)
+    elif '只写 style-plan.json' in text:
+        save('style-plan.json',dict(composition='composition',technical_invariants='invariants',verification='test',
+             dimensions={k:dict(target='target',action='action',proof='proof',mode='change') for k in dims}))
+    elif '只写 style-review.json' in text:
+        first=cwd.name=='audit-00'
+        assert first or '上轮定下的样图目标' in text
+        fields={k:dict(candidate='draft',reference='reference',difference='evidence',status='mismatch' if first else 'match',
+                      implementation='implemented',implementation_evidence='evidence') for k in dims}
+        save('style-review.json',dict(reference='01-Segment-Anything-ICCV2023-Fig1.png',
+                                  verdict='redesign' if first else 'pass',overall='evidence',dimensions=fields))
+    elif '写 review.json' in text:
+        save('review.json',dict(theme='pass',checks=[dict(stage=k,status='pass',evidence='evidence',reference='reference',test='test') for k in ('layout','style','content')]))
+    elif '通过校验的绘图要求' in text:
+        stage=cwd/'revision'
+        assert stage.is_dir() and not (stage/'draw.py').exists()
+        shutil.copyfile(os.environ['FIGURE_TEST_DRAW'],stage/'draw.py')
+    else:
+        raise RuntimeError('Unknown fixture turn')
+    emit({'method':'turn/completed','params':{'turn':{'status':'completed'}}})

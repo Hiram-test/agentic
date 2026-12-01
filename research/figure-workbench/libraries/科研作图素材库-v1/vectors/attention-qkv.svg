@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72">
+<rect x="33" y="8" width="26" height="18" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="46.0" y="17.0" fill="#233447" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="central">Q</text>
+<polyline points="46.00,26.00 46.00,32.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="46.00,39.00 42.50,32.00 46.00,34.00 49.50,32.00" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="67" y="8" width="26" height="18" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80.0" y="17.0" fill="#233447" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="central">K</text>
+<polyline points="80.00,26.00 80.00,32.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="80.00,39.00 76.50,32.00 80.00,34.00 83.50,32.00" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="101" y="8" width="26" height="18" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="114.0" y="17.0" fill="#233447" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="central">V</text>
+<polyline points="114.00,26.00 114.00,32.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="114.00,39.00 110.50,32.00 114.00,34.00 117.50,32.00" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="30" y="40" width="100" height="21" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80.0" y="50.5" fill="#233447" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="central">Attention</text>
+</svg>

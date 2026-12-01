@@ -1,0 +1,137 @@
+{
+  "fullness": {
+    "reference": "SAM-Fig1.png",
+    "candidate_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "module_alignment": {
+    "reference": "Bridge-VQA-Fig1.png",
+    "candidate_box": [
+      0.013981,
+      0.136273,
+      0.338484,
+      0.937876
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      0.292043,
+      1.0
+    ]
+  },
+  "inside_alignment": {
+    "reference": "SAM-Fig1.png",
+    "candidate_box": [
+      0.792494,
+      0.130261,
+      0.984547,
+      0.773547
+    ],
+    "reference_box": [
+      0.698705,
+      0.444882,
+      0.942729,
+      0.879921
+    ]
+  },
+  "spacing": {
+    "reference": "SAM-Fig1.png",
+    "candidate_box": [
+      0.0,
+      0.116232,
+      0.341428,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.320866,
+      0.300299,
+      0.889764
+    ]
+  },
+  "module_connections": {
+    "reference": "SAM-Fig1.png",
+    "candidate_box": [
+      0.181015,
+      0.134269,
+      0.428992,
+      0.817635
+    ],
+    "reference_box": [
+      0.341633,
+      0.145669,
+      0.623008,
+      0.824803
+    ]
+  },
+  "arrow_flow": {
+    "reference": "SAM-Fig1.png",
+    "candidate_box": [
+      0.654893,
+      0.352705,
+      0.840324,
+      0.951904
+    ],
+    "reference_box": [
+      0.668825,
+      0.035433,
+      0.967131,
+      0.409449
+    ]
+  },
+  "color": {
+    "reference": "SAM-Fig1.png",
+    "candidate_box": [
+      0.361295,
+      0.128257,
+      0.701987,
+      0.861723
+    ],
+    "reference_box": [
+      0.342131,
+      0.106299,
+      0.62251,
+      0.799213
+    ]
+  },
+  "style": {
+    "reference": "SAM-Fig1.png",
+    "candidate_box": [
+      0.79323,
+      0.038076,
+      0.984547,
+      0.773547
+    ],
+    "reference_box": [
+      0.698705,
+      0.444882,
+      0.978088,
+      0.978346
+    ]
+  },
+  "fill_hierarchy": {
+    "reference": "SAM-Fig1.png",
+    "candidate_box": [
+      0.361295,
+      0.128257,
+      0.701987,
+      0.861723
+    ],
+    "reference_box": [
+      0.342131,
+      0.106299,
+      0.62251,
+      0.799213
+    ]
+  }
+}

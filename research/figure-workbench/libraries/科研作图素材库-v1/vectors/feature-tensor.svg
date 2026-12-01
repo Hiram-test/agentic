@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72">
+<rect x="45" y="12" width="44" height="36" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="54" y="20" width="44" height="36" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="63" y="28" width="44" height="32" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="74.00,28.00 74.00,60.00" fill="none" stroke="#584886" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="85.00,28.00 85.00,60.00" fill="none" stroke="#584886" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="96.00,28.00 96.00,60.00" fill="none" stroke="#584886" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="63.00,38.67 107.00,38.67" fill="none" stroke="#584886" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="63.00,49.33 107.00,49.33" fill="none" stroke="#584886" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="128" y="43" fill="#233447" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>

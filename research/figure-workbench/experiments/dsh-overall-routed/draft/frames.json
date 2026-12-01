@@ -1,0 +1,33 @@
+{
+  "page_mm": [150, 69],
+  "margins_mm": [4, 4, 4, 4],
+  "mainline": "Engineering Inputs → Representations → Models & Computation → Engineering Checks，最后在右列下接 Decision Support。工程校核汇集计算结果、可直接比较的表征指标以及规范判据，输出评估依据，供告警或行动建议使用。",
+  "modules": [
+    {"label": "Engineering Inputs", "box_mm": [4, 16, 25, 34]},
+    {"label": "Representations", "box_mm": [35, 25, 32, 25]},
+    {"label": "Models & Computation", "box_mm": [73, 25, 35, 25]},
+    {"label": "Engineering Checks", "box_mm": [114, 25, 32, 25]},
+    {"label": "Decision Support", "box_mm": [114, 57, 32, 8]},
+    {"label": "Objectives & Requirements", "box_mm": [76, 12, 59, 8]}
+  ],
+  "alignment": "保留上轮经等宽对照的 4 mm 四边留白，版心 142 × 61 mm。主排前三段连接共用 y=37，横向框间距均为 6 mm。表征、计算、校核共用 y=25 上沿，四个主排框共用 y=50 下沿。输入在左端上展以容纳观测与项目记录。输入左边与校核、决策右边分别贴齐版心；校核与决策等宽，决策下沿贴齐版心。相对上轮，计算与校核上沿相对表征的落差由 22 mm 收至 0，底部功能带由 21 mm 收至 15 mm。",
+  "routes": "坐标按起点至终点排序。第 1–4 条为直连的正向主线，对应正文第 10、15、19、23、31、39、41、45、48、50 段。第 5 条从表征顶部经 y=9 直达校核右上端口，传入可直接校核的指标（第 19 段）。第 6、7 条从要求框下沿分别直落模型设置和校核判据入口（第 45、48、50 段），校核的指标与判据入口相距 13 mm。第 8 条是候选几何或工况返回表征的可选输入，用实线（第 15、36、38、45 段）。第 9、10 条从校核下沿分开出发，分别回到计算和表征，用细虚线表示按需复算或修订（第 43、48 段）。候选回送与复算各占 y=54 上互不相接的区间，修订走 y=56；决策直落走 x=137。左下留一行两项图例，标明正向信息与条件反馈；候选回送属于信息流。四种范式可在相关功能处补充为可选能力。",
+  "reference": "据参照库的样式说明与实际配图，同按 150 mm 宽比较。Kirillov 等《Segment Anything》，ICCV 2023，图 1(b) 的两个编码器共享下沿，对应本图 y=50；图 1(c) 的 annotate 和 train 在节点两侧各走专用间隙，对应本图上方旁路和下方回送通道。图注与引言交代三组件及模型与数据的往返关系。https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html 。Rombach 等《High-Resolution Image Synthesis with Latent Diffusion Models》，CVPR 2022，图 3 右侧 Conditioning 独立于潜空间并接入处理节点，图注与正文 §3.3 说明条件接入方式；本图把要求独立放在计算和校核上方，以两个独立端口落线。图 3 左中主体下方的一行图例与右侧模块并排，对应本图底带左侧图例和右侧决策。https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html 。本稿为框位和折点草案，框内图文的丰满度和缩印可读性待成图核验。",
+  "connection_preview": [
+    {"kind": "main", "points_mm": [[29, 37], [35, 37]]},
+    {"kind": "main", "points_mm": [[67, 37], [73, 37]]},
+    {"kind": "main", "points_mm": [[108, 37], [114, 37]]},
+    {"kind": "main", "points_mm": [[137, 50], [137, 57]]},
+    {"kind": "side", "points_mm": [[53, 25], [53, 9], [140, 9], [140, 25]]},
+    {"kind": "side", "points_mm": [[91, 20], [91, 25]]},
+    {"kind": "side", "points_mm": [[127, 20], [127, 25]]},
+    {"kind": "side", "points_mm": [[80, 50], [80, 54], [61, 54], [61, 50]]},
+    {"kind": "side", "points_mm": [[119, 50], [119, 54], [98, 54], [98, 50]]},
+    {"kind": "side", "points_mm": [[126, 50], [126, 56], [48, 56], [48, 50]]}
+  ],
+  "reserved": [
+    {"label": "Flow Legend", "box_mm": [4, 55, 40, 10]},
+    {"label": "Direct Indicator Label", "box_mm": [56, 12, 18, 10]},
+    {"label": "Revision Label", "box_mm": [62, 58, 30, 5]}
+  ]
+}

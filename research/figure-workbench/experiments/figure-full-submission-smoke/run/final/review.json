@@ -1,0 +1,298 @@
+{
+  "theme": "pass",
+  "checks": [
+    {
+      "stage": "layout",
+      "status": "pass",
+      "evidence": "evidence",
+      "reference": "reference",
+      "test": "test"
+    },
+    {
+      "stage": "style",
+      "status": "pass",
+      "evidence": "evidence",
+      "reference": "reference",
+      "test": "test"
+    },
+    {
+      "stage": "content",
+      "status": "pass",
+      "evidence": "evidence",
+      "reference": "reference",
+      "test": "test"
+    }
+  ],
+  "visual_checks": [
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "overall_balance": "pass",
+      "overall_evidence": "balanced",
+      "id": "fullness",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "fullness.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "id": "module_alignment",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "module_alignment.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "id": "inside_alignment",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "inside_alignment.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "id": "spacing",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "spacing.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "id": "module_connections",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "module_connections.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "id": "arrow_flow",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "arrow_flow.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "id": "color",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "color.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "id": "style",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "style.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "source",
+      "candidate_observation": "draft",
+      "difference": "evidence",
+      "test": "test",
+      "unsupported_difference": false,
+      "id": "fill_hierarchy",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "fill_hierarchy.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    }
+  ],
+  "overall_balance": "pass",
+  "whole_style": {
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "verdict": "pass",
+    "overall": "evidence",
+    "dimensions": {
+      "color": {
+        "candidate": "draft",
+        "reference": "reference",
+        "difference": "evidence",
+        "status": "match",
+        "implementation": "implemented",
+        "implementation_evidence": "evidence"
+      },
+      "frames": {
+        "candidate": "draft",
+        "reference": "reference",
+        "difference": "evidence",
+        "status": "match",
+        "implementation": "implemented",
+        "implementation_evidence": "evidence"
+      },
+      "typography": {
+        "candidate": "draft",
+        "reference": "reference",
+        "difference": "evidence",
+        "status": "match",
+        "implementation": "implemented",
+        "implementation_evidence": "evidence"
+      },
+      "arrows": {
+        "candidate": "draft",
+        "reference": "reference",
+        "difference": "evidence",
+        "status": "match",
+        "implementation": "implemented",
+        "implementation_evidence": "evidence"
+      },
+      "internal_graphics": {
+        "candidate": "draft",
+        "reference": "reference",
+        "difference": "evidence",
+        "status": "match",
+        "implementation": "implemented",
+        "implementation_evidence": "evidence"
+      }
+    },
+    "model_verdict": "pass",
+    "requirements_met": true
+  },
+  "accepted": true
+}

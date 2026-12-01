@@ -1,0 +1,75 @@
+001	pass	通读现稿90段（含参考文献），无表格。四范式节第12–15段与后续四节是图1对照依据。用户指定的审阅依据 SKILL.txt 已通读。图注所引 Pan 等的期刊摘要已核，图源另见 C043。
+002	pass	图1与第12、15段均对比四类范式的信息表示、处理和任务。(a) 数字信号、规则、监测告警；(b) 特征、统计学习、荷载与缺陷识别；(c) 语义表征、学习所得分布、交通与几何；(d) 工程知识、工具选择与反馈、工程任务。
+003	issue	图1(a) 数字信号到告警、(b) 特征到荷载/缺陷识别与第15、19、23–28段大体相符。(c) 显示交通与几何产物，第15、36、38段中的实测轨迹、设计要求或图像条件未体现。(d) 只有工程知识入口，第43、45段的工程目标/设计要求与工具中间结果未画出，末端也未明确任务产出。
+004	issue	图1(c) 把 Semantic representations 指向 Learned distributions，第15段将两者同列为学习内容。(d) 两个向下箭头无法呈现第43段所述根据工具结果选择下一步或复查的反馈。
+005	unverified	图1为范式演进兼概念对比图，随附材料无指定参照库及作图前查询和选图记录。
+006	unverified	缺少指定库的查找结果及补检记录，无法确定库内是否不足或何时补检。
+007	unverified	图1的图注仅列 Pan et al. 2026，未提供作图阶段至少两篇同类正式论文的实图、图注、正文及遴选记录。
+008	unverified	通用 SKILL.txt 未混入本稿具体借鉴记录，图1图注与参考文献仅给 Pan 等书目，缺项目记录说明原图号及具体借鉴内容。
+009	issue	最终图1区分了四个并列框及框内顺序，但(d) 的 feedback 没有返回路径，(c) 混淆并列学习内容与流程。缺草图或过程记录，排版前顺序未核。
+010	issue	图1四框均套用相同的三层两箭头布局，导致(c) 并列概念被串联、(d) 反馈被线性化，见第15、43段。
+011	pass	图1用四框及 (a)–(d) 阅读顺序对应第12、15段的范式演进。八个箭头均在框内，未画跨范式的阶段数据流。
+012	pass	图1四个粗体类别及各框三行均是简短标签，例如 Digital signals 指对象，Statistical learning 指处理，Traffic scenarios and geometry 指产物。
+013	pass	图1四个范式名及 Digital signals、Features、Semantic representations、Learned distributions、Engineering knowledge 均为短名词组。
+014	issue	图1(a) Conditional rules、(b) Statistical learning、(d) Tool selection and feedback 占操作层，均为名词组，未用动词短语指明执行动作。
+015	issue	图1(c) Traffic scenarios and geometry 可指生成产物，但(d) Integrated engineering tasks 指任务类别，第45、48、50段所体现的配置、验证结果或处置建议没有状态或产出标签。
+016	issue	图1(d) 仅以 Tool selection and feedback 中的文字表达反馈，图形只有向下连接，未显示第43段的回路。其余框也无复述关系的说明句。
+017	pass	图1框首粗体字为四种范式名称，图内无总图题、解释注释或完整说明句。总图题在第14段统一图注。
+018	issue	逐读四框类别名、编号及每框三行标签。主要问题在(c) Semantic representations / Learned distributions 的关系及(d) Tool selection and feedback / Integrated engineering tasks 的语义，见 C004、C015；其余可见文字为必要短标签。
+019	not_applicable	图1四框名称、行标签及 (a)–(d) 中未使用名词间装饰圆点或竖线。
+020	issue	图1所有箭头均为细线。若按当前图表达整体输入到结果，(c) 分布到交通情景/几何的生成变换没有体现 Skill 的块箭头优先建议，且应先校正输入与处理层语义。
+021	issue	图1(a) 两箭头可读成规则监测流程；(b) 可读成学习与识别的抽象流程；(c) 上箭头无可证实的流程含义，(d) 下箭头也未传递反馈，见第15、43段。
+022	issue	图1八箭头均向下。(a) Digital signals→Conditional rules 表示将信号用于规则，Conditional rules→Monitoring and alerts 表示规则触发监测告警（第15、19段）；(b) Features→Statistical learning 表示从特征学习映射，Statistical learning→Load and defect identification 表示将映射用于识别（第15、23–28段）；(c) Semantic representations→Learned distributions 未获第15段支持，Learned distributions→Traffic scenarios and geometry 大致表示生成产物但缺条件（第15、36、38段）；(d) Engineering knowledge→Tool selection and feedback 可读为知识辅助选工具，Tool selection and feedback→Integrated engineering tasks 可读为工具支持协调任务，但两箭头皆无中间结果回流（第43段）。
+023	pass	图1四种范式各占独立框，框间无箭头，符合第15段所述可组合的范式关系。框内(c) 概念串联问题单列 C004。
+024	issue	第13段仅嵌入一个指向 word/media/image1.png 的图片对象，可整体移动而无法编辑文字、线条或分组。随附无 PPT 或其他可编辑源，源文件是否另存未核。
+025	issue	图1整幅框图在交付材料中只有 2657×1851 PNG，四框、文字及箭头均已栅格化。PNG 元数据标有 Matplotlib 3.10.8，无法据此确认截图或生成过程。
+026	not_applicable	图1四框目视均为文字与线条，无可见工程照片或实验结果，也无可辨识的局部原图素材；总体出处见 C043。
+027	issue	图1以 Digital signals、Engineering knowledge 等抽象文字代替对象示意。正文第21、26、38、45段提供了可用于具体呈现的视觉测点、轨迹载荷、三维粒料和结构分析模型。
+028	not_applicable	图1无齿轮、电脑、文档等通用图标。
+029	not_applicable	图1四框仅见文字、编号、矩形和箭头，无流程小图标。
+030	unverified	图1四个单元目视分别归框，但第13段只嵌单张 PNG，无 PPT 可验证原生组及对象成员。
+031	unverified	图1框内箭头在成图上可定位，缺对象组源文件和编辑记录，无法核验先组合再连接或连接锚点。
+032	pass	图1四个范式分别由完整矩形轮廓包围，标题、标签和箭头归属清楚。
+033	pass	图1每范式只有一层外框，框间以空白区隔，无额外分隔线；框内标签和箭头有共同边界。
+034	unverified	图1实测为等宽两列四框，缺可比的作图参照原图和版式对照记录。
+035	pass	图1四框标题与行标签均以黑色约 #000000 呈现，全图无彩字。满足近黑统一的样式意图，色值与建议起点 #222222 有别。
+036	not_applicable	图1未见用于编码的异色文字，边缘灰像素来自抗锯齿。
+037	not_applicable	图1四框白底黑线，未用分类色。
+038	not_applicable	图1范式名为白底黑字，无独立标题条。
+039	issue	图1视觉内容为四范式概念总览，第14段仅在总题后列 Pan et al. 2026，未交代据文献整理绘制、改绘或直接转载，成图归属不清。
+040	not_applicable	图1用途为范式概念对照，第12、15段没有要求该图展示实际照片、具体工程实例原图或实测曲线。
+041	not_applicable	图1未呈现实测图、实验结果或照片。正文案例数值未收入此图。
+042	not_applicable	本次用户指定现稿与审阅依据，未指定图内使用的具体外部素材。
+043	issue	第14、77段可追溯至 Pan et al. 2026 及 DOI；图注缺原图号或根据文献自行归纳的说明。期刊摘要与四范式主题吻合，出版原图、复用范围及原信息保留未核，PDF 链接超时。
+044	not_applicable	图1(a)–(d) 为同一范式概念总览的四块，目视未见从多篇原论文拼合的证据组图。总图出处待核见 C043。
+045	not_applicable	图1为四范式抽象示意，各框无独立来源图或实验图，未按文献证据组图处理；总图出处见 C043。
+046	not_applicable	图1未见独立文献素材子图。现稿整图 2657×1851 像素，最终缩印另见 C072。
+047	not_applicable	文献组图专条不适用；同样检视概念图四编号，各出现一次，均位于相应框左上角，OCR 四标记高度均 52 px，字形视觉一致。
+048	not_applicable	图1为概念图，四框粗体行是范式类名，各框未见解释性句子；文献原图子标题专条不适用。
+049	not_applicable	图1第14段有统一图注并依次说明(a)–(d)，仅列整体 Pan 等书目。无独立文献子图出处可逐项核；整体来源问题见 C043。
+050	not_applicable	图1无原始数据绘图，因而无数据坐标、单位或图例可与来源核对。
+051	not_applicable	未识别到独立文献证据子图；目标出版方具体要求未提供。若总图改绘或转载，整体来源标注要求仍待确认。
+052	not_applicable	未识别到独立文献证据子图。整体图源类型未确定，若涉及转载或改绘，许可要求或授权材料待核。
+053	not_applicable	图1黑白线框，无类别、状态或数值用色。
+054	not_applicable	图1无热图、混淆矩阵、色条或数值映射。
+055	not_applicable	图1为平坦白底黑线，未见渐变或装饰色标。
+056	pass	图1四框同宽高、同黑色边线，各用同样粗体类别名及常规标签，无单一范式的额外高亮。
+057	not_applicable	图1通过边界及类别名称区分四范式，未通过配色区分类别或角色。
+058	pass	图1所见矩形承担四类分组、编号用于定位、箭头用于表意，未见无意义的色带、额外卡片或渐变。箭头逻辑另见 C022。
+059	pass	图1类别名及标签（例如 Statistical learning、Engineering knowledge）为技术概念，无口号或宣传性判断。
+060	unverified	第13段嵌图宽 150 mm；没有目标出版样式或最终栏宽，不能用默认参数作硬性出版判断。
+061	unverified	图1上左框水平边实黑约 4 px，按当前嵌入宽度等效约 0.64 pt（不计抗锯齿）。最终栏宽、源线宽及画布缩放比例未给。
+062	pass	图1外边角及(a)框内空白取样均为 #FFFFFF。
+063	not_applicable	图1未采用分类强调色，Paul Tol bright 对照无对象。
+064	not_applicable	图1未采用分类区域填色，四框为统一白底。
+065	unverified	图1左上框上边取样为 #000000，偏离默认 #454545；当前宽度下实黑核心约 0.64 pt。未获最终尺寸和默认规范采用记录。
+066	unverified	图1存在八条细线箭头，但只有位图，缺最终栏宽和源线宽，不能验收最终 0.5–0.75 pt。
+067	not_applicable	图1四框边界同等，未见单独的重点轮廓。
+068	not_applicable	图1八箭头均为细线，无实心块箭头可量箭身与字高。
+069	pass	图1四个矩形边框均为直角，符合默认角型。
+070	pass	图1范式名、行标签及编号目视为一致的无衬线风格；PNG 无可读取的字体家族属性。
+071	unverified	图1现稿嵌入宽 150 mm；OCR 所见 signals 字形框高 55 px，约合 8.8 pt 字形高度，不能等同于字体字号。缺目标栏宽及实际字号。
+072	unverified	图1整图 2657×1851 px，当前插入宽约 150 mm 时约 450 ppi，原图标签、箭头清晰可读；缺目标出版栏宽及最终尺寸样张，缩印验收未完成。
+073	pass	审阅资料以第12–15、19、23–28、36、38、43–50段及图1为证，作图参考库与制作过程未核项目均明示（C005–C009、C030–C034）。
+074	pass	第14、77段书目及发行方页面可定位，未把已定位书目等同于已核出版原图或授权，见 C043、C051、C052。
+075	pass	图1像素与稿内尺寸来自 PNG 和 Word 属性；等效线宽与字形高度表明估算依据，最终字号、线宽和缩印未核见 C060–C072。

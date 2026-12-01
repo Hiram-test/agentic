@@ -1,0 +1,43 @@
+{
+  "kind": "blank",
+  "mode": "skill",
+  "status": "completed",
+  "error": null,
+  "service_tier_setting": "ultrafast",
+  "measurements": {
+    "candidate": {
+      "white_pct": 100.0,
+      "dominant_light_gray_pct": 0.0,
+      "dominant_light_gray_rgb": null
+    },
+    "reference": {
+      "white_pct": 60.523065219437214,
+      "dominant_light_gray_pct": 0.037350597609561755,
+      "dominant_light_gray_rgb": [
+        240,
+        240,
+        240
+      ]
+    }
+  },
+  "answer": "{\n  \"verdict\": \"revise\",\n  \"hard_violations\": [\"blank_canvas\"],\n  \"layout\": \"候选图的 1,058,661 个像素全部为 RGB (255, 255, 255)，纯白占比为 100%，达到 99% 的判定阈值。样图横向排列 (a)、(b)、(c) 三个面板，候选图中没有可见面板或分区。\",\n  \"style\": \"候选图中符合条件的浅灰像素为 0，占比 0%，低于 10% 的阈值。样图用浅色填充、边框、箭头和文字区分模块，候选图中没有这些可见元素。\",\n  \"content\": \"样图依次展示可提示分割任务、SAM 模型架构以及数据引擎与数据集。候选图中没有可见示例、流程或标签，无法传达论文主图所需的信息。\"\n}",
+  "operations": [
+    {
+      "command": "/bin/bash -lc 'cat .agents/skills/figure-review/SKILL.md'",
+      "status": "completed",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/bash -lc \"python -B - <<'PY'\nfrom PIL import Image\nfrom collections import Counter\nfor path in ('candidate.png','reference.png'):\n    image=Image.open(path)\n    colors=Counter(image.convert('RGB').getdata())\n    n=sum(colors.values())\n    gray=sorted((count,rgb) for rgb,count in colors.items() if min(rgb)>=235 and max(rgb)<=254 and max(rgb)-min(rgb)<=5)\n    print(path,image.size,n,colors[(255,255,255)],gray[-3:])\nPY\"",
+      "status": "completed",
+      "exitCode": 0
+    }
+  ],
+  "validation": {
+    "expected_codes": [
+      "blank_canvas"
+    ],
+    "hard_checks_match": true,
+    "release_allowed_by_hard_checks": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "figure": "Figure 1. A General Architecture for Bridge Engineering Intelligence",
+  "scope": "右下纵列局部校正。坐标以成图左上角为原点，向右、向下为正，单位为 mm。",
+  "decision_support": {
+    "before_bounds_xywh": [119, 64, 27, 9],
+    "after_bounds_xywh": [115, 64, 31, 9],
+    "engineering_checks_bounds_xywh": [115, 24, 31, 33],
+    "aligned_edges_x": [115, 146],
+    "center_x": 130.5,
+    "text": "标题与 Alert or action 的文本框均按 x = 130.5 居中，保留原纵向位置。"
+  },
+  "routing": {
+    "checks_to_decision_before": [[132.5, 57], [132.5, 64]],
+    "checks_to_decision_after": [[130.5, 57], [130.5, 64]],
+    "revision_feedback_before": [[126, 57], [126, 62.75], [117, 62.75], [117, 68], [45, 68], [45, 57]],
+    "revision_feedback_after": [[126, 57], [126, 62.75], [113, 62.75], [113, 68], [45, 68], [45, 57]],
+    "clearance": "反馈竖线中心距决策框左边界 2 mm，扣除笔画后约 1.75 mm。竖线笔画距 Repeat analysis 的 PDF 文字包围框约 1.36 mm。"
+  },
+  "references": [
+    {
+      "figure": "Segment Anything, ICCV 2023, Fig. 1",
+      "source": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html",
+      "comparison": "图 1(b) 中解码器至掩膜输出的接线沿局部中轴竖直离开边框，图 1(c) 的往返路线从不同端口出入。本图将向下输出放在右列共同中轴，条件返回从校核框左侧区域引出，沿决策框外侧走线。通过。"
+    },
+    {
+      "figure": "High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Fig. 3",
+      "source": "https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html",
+      "comparison": "图 3 底部的条件输入连线利用主模块下方空间，折向其指定入口。本图将同处于主排下方的模型修订线沿框外折向表征入口，保留虚线和独立端口。通过。"
+    },
+    {
+      "figure": "Depth Anything, CVPR 2024, Fig. 1",
+      "source": "https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Depth_Anything_Unleashing_the_Power_of_Large-Scale_Unlabeled_Data_Capabilities_CVPR_2024_paper.html",
+      "comparison": "同列上下图像以左右沿及宽度配对。仅将该几何对齐方法用于右列两框。通过。"
+    }
+  ],
+  "verification": {
+    "status": "可交付",
+    "basis": "按 PPTX 画布宽 150 mm 核对，改前改后均采用 1359 × 698 px 渲染对照。已读随任务提供的样式说明和样图，并核对两篇架构参照的图注及相关正文。整图四个主框仍对齐于 y = 24 和 57，要求框左右沿仍为 x = 73 和 146。右列文字清楚，向下箭头对准两个端口，左侧虚线和文字可分辨。",
+    "editable_objects": "单页 PPTX，13 个原生顶层组的名称和顺序与基准逐一相同。结构比较仅 Decision Support、Main information flow、Conditional model revision 三组有变动。",
+    "publication_width": "本轮按现有 150 mm 画布宽核验。期刊实际排版样张未提供。"
+  }
+}

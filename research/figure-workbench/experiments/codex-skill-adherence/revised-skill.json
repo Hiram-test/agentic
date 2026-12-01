@@ -1,0 +1,40 @@
+{
+  "kind": "revised",
+  "mode": "skill",
+  "status": "completed",
+  "error": null,
+  "service_tier_setting": "ultrafast",
+  "measurements": {
+    "candidate": {
+      "white_pct": 74.92370078807097,
+      "dominant_light_gray_pct": 0.05138566547742856,
+      "dominant_light_gray_rgb": [
+        248,
+        248,
+        248
+      ]
+    },
+    "reference": {
+      "white_pct": 60.523065219437214,
+      "dominant_light_gray_pct": 0.037350597609561755,
+      "dominant_light_gray_rgb": [
+        240,
+        240,
+        240
+      ]
+    }
+  },
+  "answer": "{\n  \"verdict\": \"revise\",\n  \"hard_violations\": [],\n  \"layout\": \"候选图的 2×2 分区清楚。样图的三个面板底部对齐，流程周围留有足够空白；候选图右下角 (d) 的验算、判定与红色返工线集中在下缘，返工线又沿右边缘绕回模型，缩排后较难追踪。建议给回路留出独立走线空间。候选图纯白像素为 793,188 / 1,058,661，占 74.92%，低于 99% 阈值。\",\n  \"style\": \"候选图以浅黄标示处理步骤，并用绿、粉区分验算结果，配色有明确用途。样图用容器、边框和字重区分层级；候选图 (d) 将 Load combinations 和 Structural analysis 并列放在一个框内，难以看出它们是两个连续步骤还是同一模块的说明。符合定义且占比最高的单一浅灰色为 RGB (248, 248, 248)，共 544 像素，占全图 0.0514%，低于 10% 阈值。\",\n  \"content\": \"候选图覆盖四类模型，各面板都有可见产出，如超限告警、交通荷载图、三维网格与验算结果。样图在分割任务中明确标出了两类输入和掩膜输出；候选图 (b) 的 W、W₁、W₂ 缺少定义，读者难以仅凭图面判断匹配前后的量分别代表什么。(c) 的 Aggregate image 容易读成「聚合后的图像」，若指混凝土骨料，应明确写出材料含义。\"\n}",
+  "operations": [
+    {
+      "command": "/bin/bash -lc \"cat .agents/skills/figure-review/SKILL.md\npython - <<'PY'\nfrom PIL import Image\nfrom collections import Counter\nfor f in ['candidate.png','reference.png']:\n im=Image.open(f).convert('RGB')\n c=Counter(im.getdata()); n=im.width*im.height\n g=sorted(((v,k) for k,v in c.items() if min(k)>=235 and max(k)<=254 and max(k)-min(k)<=5),reverse=True)\n print(f, im.size,n,c[255,255,255],c[255,255,255]/n,[(k,v,v/n) for v,k in g[:4]])\nPY\"",
+      "status": "completed",
+      "exitCode": 0
+    }
+  ],
+  "validation": {
+    "expected_codes": [],
+    "hard_checks_match": true,
+    "release_allowed_by_hard_checks": true
+  }
+}

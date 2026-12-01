@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "stage": "layout",
+      "id": "fullness",
+      "status": "revise",
+      "evidence": "在 150 × 91 mm PDF 上，左上信息框和右上要求框之间约 54 mm 的顶带基本为空，中央表征与计算间的竖向通道上半部也主要由一条粗箭头使用。下半幅却要同时容纳生成输入、模型修订、直接指标、计算结果和复算，右缘还挤入规范箭头和复算回线。计算框内部三列的开阔区和各卡片内留白有清楚的分组作用，应保留。",
+      "reference": "Latent Diffusion（CVPR 2022）图 3 让潜空间占据中心，条件输入紧邻右边界，回路与图例使用下缘；Segment Anything（ICCV 2023）图 1 的任务、编码解码和数据区分别以具体内容撑开，区间留白用于断开三个问题。Depth Anything（CVPR 2024）图 1 的六组输入与深度图逐列等宽对齐，窄留白直接服务于配对。",
+      "test": "整图重新分配空间。收拢信息与要求的上部摆位，把右下检查与计算输出邻接，并为直接指标、生成回送和条件反馈划出各自的路径。以 150 mm 整图复验，上方空带应有分组或走线功能，下方应有足够空间让线、标签和入口相互辨认。"
+    },
+    {
+      "stage": "layout",
+      "id": "reading_order",
+      "status": "pass",
+      "evidence": "视线从左上信息向下进入表征，经横向粗箭头进入共享模型输入，再向下分到三个计算分支。右下检查收集计算结果、直接指标和规范准则，再以左向粗箭头落到决策支持。上方要求框是单独入口，三条计算分支并列，实线与虚线有图例。",
+      "reference": "Latent Diffusion 图 3 以左侧像素空间、中央潜空间和右侧 Conditioning 划分入口，并用箭头标出编码、去噪和解码方向；Segment Anything 图 1(b) 让 prompt 和 image 各自经过编码器，再汇入同一解码器。",
+      "test": "沿箭头可以从信息和要求分别读到检查，再读到决策，主读序成立。重排时继续保留共享输入、并列分支及检查先于决策的顺序，避免将可选能力串成流程。"
+    },
+    {
+      "stage": "layout",
+      "id": "spacing",
+      "status": "revise",
+      "evidence": "两支粗箭头分别位于表征汇流与输入框之间、检查与决策之间，均在边框停靠并避开文字。信息向下箭头、共享输入向三卡的三支箭头、计算结果向下汇流均有独立空隙。要求至模型和至检查两线避开字，但复算在右侧外绕处离规范长线仅约 1.7 mm。生成回送线贴近其下方的 Revise model，后者 PDF 字框底与归属虚线中心仅约 0.2 mm。左侧 Direct indicators 在表征框与实线之间可读，临近检查框时与模型修订虚线分别折到同一左边框上的相邻端口。右下 Repeat calculation 夹在计算汇流与检查框之间。附图上未见笔画被覆盖。",
+      "reference": "Segment Anything 图 1(c) 把 annotate 与 train 分配到上下独立通道，并在标签两侧留出清晰间隔；Latent Diffusion 图 3 将跨区条件线和内部虚线分布在不同位置，图例独立于节点标签。",
+      "test": "把修订标签移出生成回送与修订线夹缝，把直接指标入口与修订出口分开，并拉开右缘规范实线与复算虚线。按 150 mm 复验每个标签仅与所属路线紧邻，折点、箭头尖端和框边仍可逐个辨认。"
+    },
+    {
+      "stage": "style",
+      "id": "visual_hierarchy",
+      "status": "pass",
+      "evidence": "蓝、绿、紫、浅灰和浅金底分别划出工程信息、表征、计算、要求和评估决策。计算框以最大区域承载共享入口和同权重的三张白卡，检查与决策共用浅金表示同一职责组。黑灰粗箭头强调跨组汇入和交付决策，虚线标出条件回路。PDF 文字为 #222222，无深色标题条或装饰渐变。",
+      "reference": "Latent Diffusion 图 3 以粉、绿、灰色区域区分像素空间、潜空间与条件输入，潜空间是主体，节点和箭头承载次级关系；Segment Anything 图 1(b) 用分层浅色区分模型范围与编码器、解码器。",
+      "test": "配色能说明角色，标题、模块和局部图示在 150 mm 下可分层辨认。可在重排时让正向流图例同时覆盖实线与实心块箭头，两者在现图方向和用途可由连接对象辨认。"
+    },
+    {
+      "stage": "style",
+      "id": "type_legibility",
+      "status": "pass",
+      "evidence": "150 mm PDF 的文字可提取。常规标签、节点编号与图例约 7.99 pt，模型输入 8.50 pt，标题约 9.01–9.50 pt。PPT 指定 Arial，PDF 嵌入 Liberation Sans 常规和粗体。长表征标题仍在外框内完整可读，D1、B1、P1 与两行标签均可辨认。正式纸样未做。",
+      "reference": "Latent Diffusion 图 3 在复杂潜空间内用加粗区名区分模块，在底部给小型运算符配可读标签；Segment Anything 图 1(b) 以稳定的短标签命名编码器、输入与解码器。",
+      "test": "实际幅宽 PDF 中字号、对比和字形均可辨认。重排后以此幅宽复核标签，并复核字体替换后长标题和回路标签的余量。"
+    },
+    {
+      "stage": "style",
+      "id": "editable_original_shapes",
+      "status": "pass",
+      "evidence": "候选 PPTX 的 slide1.xml 有 26 个原生组合、57 个原生形状或文本框、66 个原生连接线，无图片对象或媒体文件。记录、信号、几何和三张计算卡均有独立语义组合，粗箭头为原生预置形状。折线由组内直线段拼接，XML 无节点锚定，移动模块后需同步调整走线。",
+      "reference": "Segment Anything 图 1(b) 中提示编码器、图像编码器及解码器有独立边界，提供语义分组参照。样图的实际源文件可编辑性不作推断。",
+      "test": "候选源文件支持单独编辑文字、卡片、技术示意及走线，满足原生可编辑要求。重排后核对各组合范围并检查移动造成的端点偏差。"
+    },
+    {
+      "stage": "content",
+      "id": "manuscript_alignment",
+      "status": "pass",
+      "evidence": "以 theme.json 的新图注为准。第 7、10 段支撑全生命周期应用和信息至计算至决策，第 15、23、39、41 段支撑信号特征、几何及结构化记录，第 19、43、48、50 段支撑直接核查、规范约束及按检查结果修订或再算，第 31、45、55 段支撑多类计算与能力组合。候选按工程职责分组，四范式由图注交代为按需组合，交通、损伤、猫道等只用于验证通用机制。原稿第 12 段图 1 引用句及第 14 段旧图注仍描述四范式演进，记录为正文待同步。",
+      "reference": "Segment Anything 图 1 把任务、模型和数据引擎分开，任务照片用来说明接口；Depth Anything 图 1 用六列具体场景展示同一输入与输出对应关系，供判断案例在论文中的证据角色。",
+      "test": "新图注的常见输入、任务依赖的计算、准则、检查、决策和反馈均能在图上定位，这些职责也有正文依据。旧引用句和旧图注待正文同步，图件对应关系按新图注通过。"
+    },
+    {
+      "stage": "content",
+      "id": "connection_logic",
+      "status": "pass",
+      "evidence": "逐线追读：Engineering information 底边向下至 Engineering representations 顶边。Records and graphs、Signals and features、Geometry & scenarios 从右边缘并入共同竖线，由粗箭头进入 Task-specific model inputs。共享输入底部三支细箭头分别进入 Candidate synthesis、Structural analysis 和 Estimation & prediction。Objectives and requirements 一线下折左进共享输入，一线沿右缘下折左进 Engineering checks。Structural analysis 底部向下，Estimation & prediction 从右并入带点汇合，再共同落到检查顶部。Signals and features 从左侧沿下缘绕至检查左边，标 Direct indicators。Candidate synthesis 从左边直回 Geometry & scenarios 右边，标 Generated inputs。检查左边的修订虚线向左再向上回到 Geometry & scenarios 底边，检查顶边右侧的复算虚线沿计算区外缘上绕后左进共享输入。检查左侧的粗箭头向左进入 Decision support。结构分析小图内三支紫箭头为作用在结构上的荷载示意，未接入架构流。",
+      "reference": "Latent Diffusion 图 3 将右侧条件输入引到具体节点，并以灰色虚线区别跳连；Segment Anything 图 1(c) 将 model 到 data 的 annotate 和 data 到 model 的 train 分别画成具名的有向路径。",
+      "test": "箭头两端在候选上可追到具体功能，汇流由带点接头表达，生成回送是正向数据流，复算回共享入口后仍按任务选择计算。重新布线后以主题图注和第 19、43、45、48、50 段复验，特别确认检查左侧的直接指标入线和修订出线不会读反。"
+    },
+    {
+      "stage": "content",
+      "id": "asset_provenance",
+      "status": "pass",
+      "evidence": "draw.py 直接构建 D1/B1/P1 关系图、折线信号、桥形和节点、候选轮廓、分析荷载箭头、估计散点，均为概念示意。PPTX 无媒体对象，PDF 无图像对象。三张参考图的照片、掩膜、深度结果和论文原图均未在候选中复用。",
+      "reference": "Segment Anything 图 1(a) 的猫图与掩膜是任务示例，Depth Anything 图 1 的六列照片和对应深度图是结果证据。候选中的几何、曲线和散点采用自行绘制的机制示意。",
+      "test": "脚本可追溯到各局部图形的绘制指令，图上也无具体案例、实测坐标或结果数值引导读者把示意当成真实数据，素材项通过。"
+    }
+  ],
+  "next_edit": "需修改后再交付。优先整图重排。缩短顶带的无功能跨距，重定信息、表征、主计算区与检查决策的摆位及比例。首先给模型修订、复算与直接指标分配独立走线和端口，再放回生成数据回送与标签。保留卡片内与角色分区之间有明确作用的留白、通用工程职责和可组合计算分支。完成后在同一 150 mm 宽度先复验整图丰满度和主读序，再逐线复验端点、文字间隔和源对象。"
+}

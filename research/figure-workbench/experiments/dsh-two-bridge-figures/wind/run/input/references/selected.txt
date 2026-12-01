@@ -1,0 +1,2 @@
+figures/Applied-Energy-Fig1.png
+figures/GraphCast-Fig1.png

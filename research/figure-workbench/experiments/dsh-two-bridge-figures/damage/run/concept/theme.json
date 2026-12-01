@@ -1,0 +1,29 @@
+{
+  "title": "Framework for Component-Level Bridge Defect Localization",
+  "claim": "A suspected defect can be linked to a bridge component by checking spatial overlap between a defect mask and candidate component regions in a shared view or reference frame. Verified associations retain the component ID, defect location and source image. Ambiguous associations go to manual review.",
+  "paragraphs": [1, 2, 3],
+  "alternatives": [
+    {
+      "title": "Same-View Evidence for Component-Level Defect Localization",
+      "paragraphs": [1, 2, 3],
+      "decision": "Selected. Two parallel evidence branches make the two spatial correspondences visible and explain why the overlap check can support a component-linked record. Paragraph 3 governs the schematic treatment."
+    },
+    {
+      "title": "Verification and Traceability of Component-Linked Defect Records",
+      "paragraphs": [1, 2, 3],
+      "decision": "A decision-centered diagram would start from a candidate association and emphasize the verified record, source-image traceability and manual review. Paragraph 2 supports that focus, but it would give less space to the two view correspondences required by the brief. Paragraph 3 governs the schematic treatment."
+    }
+  ],
+  "layout": {
+    "composition": "Use three left-to-right zones for evidence, spatial checking and disposition. Stack two aligned evidence rows on the left with equal-size view windows and matching outside edges. Give the overlap view the central position and align its two input ports to the evidence rows. Place the verified record on the central reading axis at right and Manual review below it with an independent connector.",
+    "view_correspondence": "In the upper row, pair a self-drawn Inspection image of a local girder detail with a Defect mask of the same crop. Keep the crop boundary, orientation, scale and a visible structural landmark fixed so the mask occupies the original defect location. In the lower row, pair Registered component model with Candidate component regions. Mark the same local view on the model and show its corresponding region projection within a window matching the upper crop. In the Spatial overlap check window, overlay the mask and candidate boundaries in that common frame. Carry the same illustrative component ID into the record alongside Defect location and Source image, using the matching crop thumbnail for source traceability.",
+    "arrows": "Use thin solid charcoal connectors with compact triangular heads. Point the upper row from inspection image to mask and the lower row from registered model to candidate regions. Bring each row into its own port on the Spatial overlap check with a short horizontal arrow. Route a straight Verified arrow to Component-linked defect record and a short orthogonal Ambiguous arrow to Manual review. Use a fine headless leader for the model crop callout so it reads as view correspondence.",
+    "color_and_type": "Use pale green (#D3E5D0) for the image branch grouping and pale lavender (#DFD2E6) for the component context, following the distinct input roles in the SAM model panel. Use pale amber (#FFF1CC) for the check boundary and light blue (#D9E2F2) for the record. Use neutral gray for bridge geometry, rose (#B85A70) for the defect mask throughout, and a deeper lavender outline for the candidate regions throughout. Use near-black (#222222) horizontal serif labels, regular for objects and operations and semibold for group labels. Keep labels centered in simple rectangular modules and match label sizes at the same level.",
+    "references_and_review": [
+      "Primary reference: Kirillov et al., Segment Anything, ICCV 2023, Fig. 1, SAM-Fig1.png. At equal publication width, compare panel (a)'s recognizable image-to-mask correspondence and separate result with the upper evidence row and record zone. Compare panel (b)'s pastel rectangular modules, centered serif labels, distinct thin-arrow input ports and separate output with the spatial check and its connectors.",
+      "Secondary reference: Visual question answering for bridge damage inspection, Automation in Construction, Fig. 1, Bridge-VQA-Fig1.png. Compare the visible correspondence between the engineering image window in (a) and the output window in (d) with the source crop, shared-view check and record thumbnail. Redraw all engineering geometry and masks as schematic objects."
+    ],
+    "powerpoint": "Build the schematic from native PowerPoint shapes, editable freeforms, text boxes and attached connectors. Group each view window, its geometry and its label as one semantic unit. Group the record thumbnail and fields together."
+  },
+  "caption": "Conceptual framework for component-level bridge defect localization. The image branch generates a defect mask while preserving its location in the source image. The contextual branch identifies candidate components for the same view using a registered component model or component regions. A spatial overlap check in a shared view or reference frame supports the association. Verified associations are recorded with the component ID, defect location and source image, and ambiguous associations are routed to manual review. All views, masks and records are schematic illustrations."
+}

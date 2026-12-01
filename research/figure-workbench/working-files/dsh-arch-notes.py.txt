@@ -1,0 +1,18 @@
+    # Manuscript paragraph 12 replacement for the sentence referring to Figure 1.
+    figure_callout = (
+        'Figure 1 shows how engineering information, models, requirements, and checks support '
+        'decisions across design, construction, and maintenance.'
+    )
+    caption = (
+        'Figure 1. A general architecture for bridge engineering intelligence in design, '
+        'construction, and maintenance. Observations and project records supply task-specific '
+        'representations for structural analysis, prediction, or candidate generation. Generated '
+        'geometries or scenarios can become inputs for subsequent analysis. Engineering '
+        'objectives, specifications, and code provisions guide model setup and provide criteria '
+        'for engineering checks. Checks use calculated results or directly derived indicators to '
+        'inform decisions and can prompt model revision or repeat analysis. Rule-based checks, '
+        'discriminative inference, generative modeling, and agentic coordination can be combined '
+        'as the task requires.'
+    )
+    slide.notes_slide.notes_text_frame.text = f"{caption}\n\nParagraph 12: {figure_callout}"
+    deck.save(Path(__file__).resolve().with_name("figure.pptx"))

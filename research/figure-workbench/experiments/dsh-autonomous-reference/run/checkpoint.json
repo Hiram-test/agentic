@@ -1,0 +1,138 @@
+{
+  "inputs": {
+    "SKILL.md": "ed33b28b74a11886df1aade367e3cc4d1de1c6f96788f22016cb3a435e11fc36",
+    "manuscript.txt": "c35650cdda0864b7c5ad6c25e5c167faca982953dd175d9a292da94cecda3ed1",
+    "figure-brief.txt": "ec33d169796b6ea533a4c6ce0c02ed0c592478b8e79bbb089d3e4d594c6654c1",
+    "references/样式说明.md": "6af6321a370c2d4f3774dd56bcff2646fdf2ef737dce9b16e9eac04365846dbe"
+  },
+  "settings": {
+    "model": "gpt-6.2-sol",
+    "tier": "ultrafast",
+    "scan": "0",
+    "max_revisions": 1,
+    "reference_library": "/workspace/scratch/dsh-autonomous-reference.pebipF/knowledge-base"
+  },
+  "version": "draft-01",
+  "rendered": {
+    "draw.py": "ff07b910731d06c781d3d96eed49162ee7ce6513f2aefc2063dfcae562d12918",
+    "figure.pptx": "76ab4f88b6c69cbe0e9e5607d1b22b609aa990712b7abda01635fe189b439af2",
+    "figure.pdf": "4a62e6705a864e788f0d589441c809d2d3fe450c9f139a35c76cf85fb057a517",
+    "figure.png": "733fc04e1542a782e367e7145d68f08cd7eee77d63323faa4c22fd4fc23cc214"
+  },
+  "theme": {
+    "title": "Multi-evidence screening and inspection triage for bridge-pier scour during floods",
+    "claim": "A shared flood-event window and pier identifier support three independent evidence screens. A joint review checks agreement and observation sufficiency before triage, and field findings inform the next review through the same pier's evidence record.",
+    "paragraphs": [
+      1,
+      2,
+      3
+    ],
+    "alternatives": [
+      {
+        "title": "From event-aligned evidence to inspection triage",
+        "paragraphs": [
+          1,
+          2,
+          3
+        ],
+        "decision": "Selected. The forward workflow gives equal weight to the evidence branches and shows precisely where they converge and how the joint review directs follow-up."
+      },
+      {
+        "title": "A recurring review cycle for each pier",
+        "paragraphs": [
+          1,
+          3
+        ],
+        "decision": "Considered as an archive-centered layout with field findings feeding the next review. It highlights continuity between reviews, but gives less space to the independent evidence roles and could suggest that every disposition generates field findings."
+      },
+      {
+        "title": "Three complementary indicators of potential pier scour",
+        "paragraphs": [
+          2,
+          3
+        ],
+        "decision": "Considered as an evidence-centered comparison of what each modality contributes. It explains the distinctions among the modalities but gives less prominence to timing, data quality and the inspection decision."
+      }
+    ],
+    "layout": "Four columns, read left to right. (1) Event and data quality: the shared event window and pier ID index observations; align to the window and flag missing, delayed or incompatible records before branching. The three flags are co-listed states, and the window and ID are co-listed identifiers. (2) Three independent, equally weighted lanes: river level and flow characterize hydraulic loading; repeated acoustic profiles compare the bed around the pier; pier or deck motion is screened for structural response changes. (3) One joint review receives all three lanes and checks agreement in timing, location and direction plus observation sufficiency. (4) A single review outlet fans out to continued monitoring, analyst review or a targeted inspection request, each with its own condition. Only the inspection request leads to field findings. A dashed return beneath the main flow links findings to the same-pier evidence record and then to the next joint review.",
+    "caption": "Flood-event workflow for multi-evidence screening of potential bridge-pier scour and inspection triage. Observations for the same pier are aligned to a shared event window and flagged for data quality before hydraulic loading, bed change and structural response are screened in parallel. No single evidence stream confirms scour. Joint review checks agreement in timing, location and direction and assesses observation sufficiency. Supported concerns prompt a targeted inspection request, missing or conflicting evidence prompts analyst review, and evidence that does not support escalation leads to continued monitoring. Field inspection findings are added to the same pier’s evidence record for the next review. All engineering scenes and signals are schematic and convey neither measured outcomes nor numerical alarm thresholds.",
+    "primary_reference": "applied-energy-fig1.jpg",
+    "reference_match": {
+      "primary": {
+        "source": "Cao et al., Applied Energy, Fig. 1",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0306261926004757",
+        "verification": "Opened the supplied full-resolution figure and checked the publisher's indexed methodology excerpt against it. The publisher full page returned HTTP 403, so the original caption was unavailable.",
+        "left": "The reference groups inputs at the left. One shared flood-event and data-quality column replaces the reference's branch-specific inputs.",
+        "center_left": "The vertically stacked extraction regions and compact domain graphics inform three aligned and equally sized evidence lanes with schematic profiles and traces.",
+        "center_right": "The adaptive fusion region sits just after the branches. The corresponding joint review has one shared entrance and explicitly checks consistency and sufficiency.",
+        "right": "The reference groups multiple outputs at the right. Here the outputs are alternative dispositions after a common review, and the optimization band is omitted.",
+        "visual_details": "Muted fills identify roles, lightly rounded boundaries enclose modules, and short solid line arrows carry the main flow. Compact domain drawings accompany labels. Bold headers preserve the reference's typographic hierarchy, with near-black Arial throughout for consistency and legibility at publication width."
+      },
+      "supporting": [
+        {
+          "file": "sam2-fig3.png",
+          "source": "Ravi et al., SAM 2, Fig. 3",
+          "url": "https://arxiv.org/html/2408.00714#S4.F3",
+          "verification": "Figure and original caption checked.",
+          "match": "The upper memory return paths inform the separate return channel. In this figure the channel runs below the right-hand modules from field findings to the same-pier record and up to the next review."
+        },
+        {
+          "file": "pointnet-fig2.png",
+          "source": "Qi et al., PointNet, Fig. 2",
+          "url": "https://arxiv.org/pdf/1612.00593#page=3",
+          "verification": "Figure and original caption checked.",
+          "match": "The pale classification and segmentation envelopes inform the visual boundaries and alignment of the evidence lanes. PointNet shares features between its networks; the evidence lanes have no cross-lane dependency."
+        }
+      ],
+      "access": "Used the mounted reference-discovery images, source notes and the supplied attachments. The Skill's relative library path was unavailable, and the mounted input index was empty. Used publisher indexing and arXiv to supplement the accessible materials."
+    }
+  },
+  "recommendation": "",
+  "plan": {
+    "composition": "重排整图。以 applied-energy-fig1.jpg 图1为主样图，采用左侧连续输入与提取区、紧邻的共同融合区、最右输出区。先定拓扑和三个实际结点：事件处理后在输入和证据之间分支，三条证据在校核左侧汇到一个入口，校核右侧通过唯一出口进入处置分流。以约150 mm宽、58–62 mm高和外边距约3 mm做英文短标签小样。左侧浅黄父区跨事件与证据两列，依次放输入与对时质控、三路等高筛查，证据组占最大幅宽。中右设淡紫校核区，最右设淡粉处置区。三父区共上沿和下沿。三泳道分别共用左右沿、图示列和说明列，三处置各自共用左右沿。两组上、中、下端口各共一条水平轴，三个中间结点与事件出口和校核两侧口同轴。先预留输入分支、证据汇合、处置分流走线通道，再定端口。把同墩档案和现场发现收进右两父区下部，作为局部附属行。各自居于校核和定向巡检的纵轴，两附属框的侧边口同高。父区等高，事件区用较充实的洪水时窗图与质控组，三泳道利用其版高展开图文，削减原先左下约80×18 mm的无功能空带。反馈的折返留在右下。证据组三路形成第一视觉主体，共同校核是唯一流程焦点，三个结果等权，档案与现场发现居次。PointNet 图2只补充连续父区内子块共边的画法，SAM 2 图3只补充脱离主读序的外缘返线。",
+    "technical_invariants": "第1段的共同洪水时窗与同一桥墩 ID 是并列索引，观察先对时、标记缺失、延迟或不兼容，再从一个事件出口分支。第2段水位与流量表征水动力，重复声学床面剖面表征床面变化，桥墩或桥面运动表征结构响应。三路独立、等权、没有跨泳道依赖，任何单路均不足以确认冲刷。第3段三路先汇入唯一联合校核，校核时间、位置、方向一致性和观测充分性，再由共同出口按条件进入继续监测、分析人员复审或定向巡检，三个处置互为替代。仅定向巡检下接现场发现，随后现场发现进同墩档案，档案回到下一次联合校核。英文图注交代全部信号为示意。图内曲线无实测数据、幅值刻度和数值报警阈值。工程图示及文本使用 PPT 原生对象，每个技术单元内部组合，走线独立可编辑。",
+    "verification": "绘制前和绘制后均以150 mm图宽看完整成图与完整 applied-energy-fig1.jpg，并保留改前图做同宽比较。小样先查主体面积、重心和左下空带，记录原约80×18 mm与新版非功能留白实测值，再查框、轴和线路。逐组验父区上下沿、证据和处置组共边及端口、跨列左父区覆盖范围、两附属框共轴和纵向接入，量外边距、内边距和通道宽度，长巡检标签到边至少约2 mm。成稿在同宽对照上完成颜色、框体、字体、箭头与工程图示五项局部复验，再从源件核查线宽、字重、字号、颜色、可编辑组合及连接端点。逐条追读事件分流、证据汇流、校核单进单出、处置分流、巡检下接及每段反馈，每次移动后同时复查邻线与折点净空。复验覆盖成图全部标签，并按正文第1–3段核对图注。Applied Energy 图1的实图已用于视觉比对，出版社原图注仍未核验。最终版心或字号要求给出后再据该尺寸复验。",
+    "dimensions": {
+      "color": {
+        "mode": "change",
+        "target": "Applied Energy 图1左侧连续浅黄输入和提取区、淡紫融合区及右缘淡粉预测区。处理节点以较深蓝或灰色局部突出。",
+        "action": "把浅黄、淡紫和浅粉从各小卡片移至连续父区，起始取 #FCF7E5、#F3F0F7、#FAEEEE。在紫区内以足以突出但支持近黑字的浅蓝 #C5DAEA 标出唯一联合校核节点，证据和三处置各自保持等权，用近白或更浅父区色做子块。浅蓝水面、棕色床线和紫色振动线保留信号区分作用，档案为浅紫内块，现场发现为浅粉内块。近黑字 #222222，深灰描边。",
+        "proof": "整图三块连续浅色、同一校核节点和三个等权处置一眼可定位。证据之间不再由贯通白缝割成独立父级。核对源件填色及对比，确认信号颜色、阶段底色和流程强调各有职责。"
+      },
+      "frames": {
+        "mode": "change",
+        "target": "Applied Energy 图1左上特征提取框内置标题和处理节点，淡紫融合区有局部圆角内框，右侧 Linear 小块采用直边。PointNet 图2下区作为共同包络的辅助证据。",
+        "action": "阶段标题内置。父区以连续填充和单层0.55 pt深灰细边呈现，圆角约1.4 mm。三路证据和三个结果采用同组内一致的轻边或仅浅填充，确需实体端口的内框用约0.35 pt浅灰描边及微圆角。联合校核保留一个清楚可接入的实体节点。两附属节点用薄框，避免把反馈行塑造成第四阶段。",
+        "proof": "对照完整图和证据及处置放大局部，父区边界、内框与端口各有可辨层级。三个证据和三个处置分别共边，标题位于所属区域内部，校核及反馈节点在同宽渲染可定位。"
+      },
+      "typography": {
+        "mode": "change",
+        "target": "Applied Energy 图1左上分支及右侧 Prediction Layer 的居中粗衬线标题，节点中的衬线标签，以及靠近运算线的普通字重说明。",
+        "action": "统一 Times New Roman、#222222。阶段标题10.5 pt粗体为1.00，置于父区内上方居中。模块标签9 pt粗体约0.86，放在对应节点或图文组内。Align observations、Flag records 等操作9 pt常规体约0.86，紧邻各自处理内容。工程说明、处置条件8.5 pt常规体约0.81，同类文字同级对齐。Next review 8 pt常规斜体约0.76，贴近蓝回线的空侧。定向巡检标题依语义换行并保证内边距。",
+        "proof": "检查成图父区标题、Hydraulic loading、Align observations、处置条件和 Next review 的位置、可见字高和字重。对照源件字号和近黑色设置，150 mm下全部可读且长标题距框边约2 mm以上。"
+      },
+      "arrows": {
+        "mode": "change",
+        "target": "Applied Energy 图1左上 MVFEN 到 minLSTM 到 DRN 的细轴小实心三角尖，中右汇分流与右侧多输出，以及左上和中右的细蓝断续返线。SAM 2 图3补充外侧返线接入目标模块。",
+        "action": "主干采用0.6 pt深灰实线和长约0.9 mm、宽约0.7 mm的小实心三角。分支、汇流及巡检后下接用0.5 pt同色细实线和同形小尖，在连续分合流杆内保留无尖轴段，只在连接各真实接收对象处出尖。事件右口送入三个证据左口，三证据右口经汇流接校核左口，校核右口接分流杆并指入三个处置左口。仅定向巡检底口用小尖实线接现场发现上口。两段回线用0.5 pt蓝色点划轴和同形小蓝尖，现场发现左口到档案右口，档案上口到校核底口。框内水流用0.45 pt蓝色实线和更小实心三角，分别标明桥墩两侧流向，止于各自水域。阶段边界仅作分组，箭尖实际落在接收对象边界。",
+        "proof": "对照主样图流程尖头和回线局部，量三角尖长度相对短段的比例，验证原约2.1 mm尖头已收小。逐类检查黑实线、蓝色断续反馈及图内水流，追到各实际接入对象。渲染无穿字、贴错框、歧义交叉和被父区边界遮住的箭尖。"
+      },
+      "internal_graphics": {
+        "mode": "retain",
+        "target": "Applied Energy 图1左上的图标、文字与数据块，及左下与短标签紧邻的编码器和网格对象。复用紧凑工程图文并排的画法。",
+        "action": "沿用自绘无刻度洪水曲线及事件窗、水位与过墩水流、重复声学剖面、墩或桥面运动波形。重排时扩展左区事件图至可用内容宽度，让三幅证据图各占一致的左图列并与右侧说明配对。保留床面两线的实虚区分和结构信号色义。图内水流箭头按箭头项收小。",
+        "proof": "在输入区和三个等宽泳道局部检查图示外缘、说明起点及图文间隔。每幅图能用对象形态或线型辨明所指信息，无实测刻度或阈值。源件检查四组均为原生图形与标签组合。"
+      }
+    },
+    "reference": "applied-energy-fig1.jpg",
+    "route": "redesign"
+  },
+  "references": {
+    "reference-discovery/references/applied-energy-fig1.jpg": "11ef0c29c40867b39fe142a84deb32e6c7fcfdd1cfaab9778b14b912a531d8cd",
+    "reference-discovery/references/sam2-fig3.png": "9d8bd1c83ad761e76e8a00cc31ef90981fc5c328c97edc52a1a69c9c8c1635d7",
+    "reference-discovery/references/pointnet-fig2.png": "8ddc06340cf339b584ad3dd137c8a28fee498bff68d5758ef8aa6190165e119f",
+    "reference-discovery/selected.txt": "958040b7478ebe28e322f7355cebc6edf4b0a90c8ff70dff24b9367f7864a779",
+    "reference-discovery/sources.json": "38c74bc3d92909c7d86fc5ea65c62a0f25fbcd156368a466a6c0df85f075c71b",
+    "reference-discovery/search-notes.md": "2e9b704c9630ac7c9f0ded711838d785734718bbc0b9c3fc12b0ceb3d4824673"
+  }
+}

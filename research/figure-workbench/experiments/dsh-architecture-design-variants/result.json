@@ -1,0 +1,43 @@
+{
+  "accepted": false,
+  "selected": "a",
+  "package": "/workspace/scratch/dsh-architecture-design-variants.vn8WSw/candidate",
+  "checks": [
+    [
+      "fullness",
+      "revise"
+    ],
+    [
+      "reading_order",
+      "pass"
+    ],
+    [
+      "spacing",
+      "revise"
+    ],
+    [
+      "visual_hierarchy",
+      "pass"
+    ],
+    [
+      "type_legibility",
+      "pass"
+    ],
+    [
+      "editable_original_shapes",
+      "pass"
+    ],
+    [
+      "manuscript_alignment",
+      "revise"
+    ],
+    [
+      "connection_logic",
+      "revise"
+    ],
+    [
+      "asset_provenance",
+      "pass"
+    ]
+  ]
+}

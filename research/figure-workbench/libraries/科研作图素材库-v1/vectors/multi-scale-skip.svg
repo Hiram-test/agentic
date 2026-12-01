@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72">
+<rect x="12" y="18" width="22" height="31" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="41" width="19" height="20" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="94" y="41" width="19" height="20" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="127" y="18" width="22" height="31" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="34.00,42.00 41.04,46.33" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="47.00,50.00 39.20,49.31 42.74,47.38 42.87,43.35" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68.00,51.00 86.00,51.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="93.00,51.00 86.00,54.50 88.00,51.00 86.00,47.50" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="114.00,50.00 120.18,45.88" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="126.00,42.00 122.12,48.80 121.84,44.77 118.23,42.97" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="23.00,17.00 23.00,9.00 137.00,9.00" fill="none" stroke="#1E6E61" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="137.00,9.00 137.00,11.00" fill="none" stroke="#1E6E61" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="137.00,18.00 133.50,11.00 137.00,13.00 140.50,11.00" fill="#1E6E61" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

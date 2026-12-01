@@ -1,0 +1,173 @@
+[
+  {
+    "id": "fullness",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "fullness.png",
+    "candidate_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "module_alignment",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "module_alignment.png",
+    "candidate_box": [
+      0.337013,
+      0.18662,
+      0.984547,
+      0.420188
+    ],
+    "reference_box": [
+      0.168033,
+      0.016393,
+      0.98873,
+      0.317623
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "inside_alignment",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "inside_alignment.png",
+    "candidate_box": [
+      0.022811,
+      0.35446,
+      0.27741,
+      0.877934
+    ],
+    "reference_box": [
+      0.005478,
+      0.482283,
+      0.298805,
+      0.893701
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "spacing",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "spacing.png",
+    "candidate_box": [
+      0.0,
+      0.349765,
+      0.38337,
+      0.887324
+    ],
+    "reference_box": [
+      0.0,
+      0.014344,
+      0.314549,
+      0.766393
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "module_connections",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "module_connections.png",
+    "candidate_box": [
+      0.668874,
+      0.467136,
+      0.956586,
+      0.627934
+    ],
+    "reference_box": [
+      0.653689,
+      0.368852,
+      0.838115,
+      0.633197
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "arrow_flow",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "arrow_flow.png",
+    "candidate_box": [
+      0.128771,
+      0.661972,
+      0.977189,
+      0.928404
+    ],
+    "reference_box": [
+      0.21209,
+      0.530738,
+      0.925205,
+      0.815574
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "color",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "color.png",
+    "candidate_box": [
+      0.337013,
+      0.18662,
+      0.983076,
+      0.625587
+    ],
+    "reference_box": [
+      0.167008,
+      0.016393,
+      0.98873,
+      0.461066
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "style",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "style.png",
+    "candidate_box": [
+      0.752759,
+      0.188967,
+      0.981604,
+      0.814554
+    ],
+    "reference_box": [
+      0.808402,
+      0.016393,
+      0.989754,
+      0.959016
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "fill_hierarchy",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "fill_hierarchy.png",
+    "candidate_box": [
+      0.358352,
+      0.392019,
+      0.713024,
+      0.879108
+    ],
+    "reference_box": [
+      0.338645,
+      0.090551,
+      0.625498,
+      0.820866
+    ],
+    "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  }
+]

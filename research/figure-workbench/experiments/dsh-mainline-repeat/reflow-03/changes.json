@@ -1,0 +1,46 @@
+{
+  "figure": 1,
+  "decision": "整图重排",
+  "reason": "在 150 mm 图宽下，现稿的计算示意集中在 9 mm 左列，校核输入与反馈出口集中在右侧狭窄区域，直接指标与重查还需跨线。三处占用的是同一组跨栏与页底空间，需要重新分配整图通道。",
+  "page_mm": [150, 94],
+  "mainline": "左上工程信息向下进入工程表征，沿 y=53 mm 向右进入模型与计算及工程校核，再从校核状态向下到决策支持。",
+  "module_changes": {
+    "coordinate_format": "[x, y, width, height]，单位 mm，原点位于左上",
+    "engineering_information": {"before": [4, 4, 39, 25], "after": [4, 4, 38, 20], "change": "压缩为左上入口，保留桥跨与观测示意，并列收录测量观测及图纸记录。"},
+    "engineering_representations": {"before": [4, 35, 39, 34], "after": [4, 30, 38, 43], "change": "上移并加高，信号与特征移至首行靠近上行旁路，几何与情景移至末行以接收候选和修订。"},
+    "objectives_and_requirements": {"before": [66, 4, 74, 13], "after": [58, 15, 68, 12], "change": "下移到上方旁路以内，两个底端口分别垂直对准计算设置和校核准则。"},
+    "models_and_computation": {"before": [59, 27, 42, 43], "after": [54, 34, 53, 39], "change": "扩大中部宽度，分析与预测由两条窄图文行改为并列图示，宽度从约 9 mm 分别增加到 20 和 19 mm。候选生成排在左下，重查接点排在右下并向上返回计算单元。"},
+    "engineering_checks": {"before": [117, 27, 29, 43], "after": [116, 34, 30, 39], "change": "使用两条顶部通道和一个左侧模型证据入口，三条带箭头的输入就近进入 Evaluate evidence。操作节点向下输出状态，状态左出反馈、下出决策。"},
+    "decision_support": {"before": [117, 75, 29, 16], "after": [116, 78, 30, 12], "change": "缩成紧凑右下出口，与校核状态共享 x=131 mm 对齐轴。"}
+  },
+  "connection_changes": [
+    "直接指标从表征的信号与特征行出发，经 y=9 mm 上方通道进入校核右上口，与底部反馈分离。",
+    "候选由计算左下返回表征的几何与情景行，保留可选模型输入语义。",
+    "重查从校核状态经内侧虚线到 Rerun / new tool，再向上进入分析与预测计算单元。",
+    "模型修订走外侧虚线，返回表征底部 x=23 mm，并经内部引线接入几何示意。外部横向段约从 107 mm 缩至 89 mm。",
+    "模型设置与评估准则各有独立约束入口。规则、判别、生成与智能体能力继续由职责和图注表达。"
+  ],
+  "references": [
+    {
+      "figure": "Segment Anything，ICCV 2023，图 1(b–c)",
+      "source": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html",
+      "reviewed_text": "图 1 图注、正文第 3 节模型及第 4 节数据引擎",
+      "application": "并列展开实质计算内容，并将有方向的返回线接到明确操作和计算端点。"
+    },
+    {
+      "figure": "High-Resolution Image Synthesis with Latent Diffusion Models，CVPR 2022，图 3",
+      "source": "https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html",
+      "reviewed_text": "图 3 图注、正文第 3.2–3.3 节",
+      "application": "中部展开核心计算，外部输入进入明确的功能端口，底部独立图例区分实线与虚线。"
+    }
+  ],
+  "verification": {
+    "status": "可交付",
+    "library": "已核对共用参照库样式说明和指定实图。Depth Anything 图 1 属于结果对照，当前架构的等宽对标采用前两份参照。",
+    "layout": "单页 150 × 94 mm PDF 渲染后检查整图。中部的 20 mm 受载跨度和 19 mm 预测曲线可辨，上方留白服务于旁路和约束分流，下方留白服务于两条独立反馈。校核的三路输入可逐箭头追到评估操作，状态与决策之间有独立间隔。",
+    "type": "8–9.3 pt Liberation Sans，PDF 字体已嵌入并可提取文字。正式纸样未核验。",
+    "editable": "单页包含 54 个原生形状、110 条原生连接线及 24 个组合，无图片对象或媒体条目。逐一核对 23 个原生绑定的目标对象存在。多段折线由可编辑线段组成，移动模块后需要检查折点。",
+    "provenance": "桥跨、波形、网格、关联节点、预测曲线及候选几何均为本图自绘概念示意。",
+    "manuscript": "按第 7、10、15、19、23、31、39、41、43、45、48、50、55 段及新图注核对。正文第 12、14 段的旧图述仍待正文排版同步。"
+  }
+}

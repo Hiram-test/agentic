@@ -1,0 +1,52 @@
+{
+  "status": "可交付",
+  "layout": {
+    "prior_impact": "上轮的空带和拥挤同时影响要求输入、计算卡、生成回送、校核与决策以及回路。原表征整体箭头与记录行同高，图面无法证明其余两类表征也接入计算。",
+    "composition": "从左上向下进入表征，再右行到共享任务输入与三张并行计算卡。要求框缩至右上，校核收至计算结果下方，决策邻接在其左，主流向在右下折返。生成回送下移，几何卡置于表征底部，独立的指标旁路走左侧与下方。修订短回路走两个主区下沿，复算走计算区右缘。",
+    "evidence": "校核从 115 mm 收至 49 mm，要求从 72 mm 收至 52 mm，单张计算卡从 18 mm 扩至 23 mm。取消原校核下方的外绕修订通道。计算卡同宽同高，候选名称及图形各占独立层。中缝留给共有输入和左向生成回送，下方窄带留给指标与修订，右缘留给独立的规范和复算线路。"
+  },
+  "references": [
+    {
+      "figure": "Segment Anything，ICCV 2023，图 1",
+      "image": "../input/references/参考图/01-Segment-Anything-ICCV2023-Fig1.png",
+      "paper": "https://arxiv.org/html/2304.02643",
+      "observation": "实际图 1(b) 的 prompt 与 image 各接独立编码器，再由两个入射箭头进入上方解码器。图 1(c) 的 annotate 在上并向右，train 在下并向左，回路下方安排有掩膜示例的 SA-1B 数据集卡。核对图注、引言及模型和数据引擎描述。",
+      "comparison": "表征的三个分支显式合接，生成与条件返回各有自己的方向、端口和路径标签。"
+    },
+    {
+      "figure": "High-Resolution Image Synthesis with Latent Diffusion Models，CVPR 2022，图 3",
+      "image": "../input/references/参考图/02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "paper": "https://arxiv.org/html/2112.10752",
+      "observation": "绿色 Latent Space 容纳居中的去噪 U-Net，右侧 Conditioning 经独立编码器接入 U-Net 的注意力节点，灰色跳接用虚线，底部图例逐一示出算子。核对图注及第 3.3 节的拼接和交叉注意力接口。",
+      "comparison": "要求作为独立输入，双支路各自落在任务输入和校核边缘；实线流程与虚线条件返回可用图例核对。"
+    },
+    {
+      "figure": "Depth Anything，CVPR 2024，图 1",
+      "image": "../input/references/参考图/03-Depth-Anything-CVPR2024-Fig1.png",
+      "paper": "https://arxiv.org/html/2401.10891",
+      "observation": "六列实景与深度图逐列上下配对并同幅裁切。图注按左右和中间列交代场景来源，正文把这些图作为跨场景泛化的视觉结果。",
+      "comparison": "仅作结果素材的对照。当前图中的示意对应工程职责，六种小图均有各自的原生几何定义。"
+    }
+  ],
+  "checks": {
+    "layout": "可交付。已按本地样式说明、三张实图和 150 mm PDF 预览核查。左上进入、向右展开、右下校核后左转；底部左侧容纳精简图例。回线层和文字间留有净空，各分支及端点可区分。",
+    "style": "可交付。按职责使用浅蓝、绿、紫、灰与暖色，文字 #222222。PDF 中实测字号 7.99、8.50、9.01、9.50 pt，Liberation Sans 已嵌入。PPTX 为 1 页、150 × 91 mm，26 个原生组、57 个形状、66 个连接线、0 个图片对象或媒体文件。连线路径与节点可分别编辑。",
+    "content": "可交付。手稿第 7、10 段支持生命周期共通决策主线，第 15、23、31、39、41 段支持多类表征与任务计算，第 19 段支持指标直达校核，第 43、45、48、50 段支持要求、校核与条件回路，第 15、55 段支持按任务组合能力。用设计的方案与分析、施工的模型与规范组合、养护的指标与评估检验同一架构。新版图注及第 12 段引图建议在 PPTX 备注中；原稿第 12 段引图句及第 14 段旧图注待同步。",
+    "asset_provenance": "D1/B1/P1 关系链、桥梁构件示意、信号曲线、备选轮廓、受荷梁与散点均由 draw.py 的可编辑几何对象自绘。荷载箭头向梁；内部箭头以紫色和位置与跨模块主线区分。",
+    "limitations": "屏幕检查基于与 150 mm 幻灯片同尺寸的 LibreOffice PDF 及其栅格预览；实体印样与 PowerPoint 客户端渲染未核验。"
+  },
+  "arrow_trace": [
+    "Engineering information 底边 → Engineering representations 顶边。",
+    "Records and graphs、Signals and features、Geometry & scenarios 各自右边 → 共用竖向汇流线 → 块箭头 → Task-specific model inputs 左边。",
+    "Objectives and requirements 底边内侧端口 → Model setup 折线 → Task-specific model inputs 右上端口。",
+    "Objectives and requirements 底边外侧端口 → 最右实线 → Engineering checks 右边。",
+    "Task-specific model inputs 底边分别下行 → Candidate synthesis、Structural analysis、Estimation & prediction 各自顶边。",
+    "Candidate synthesis 左边 → Generated inputs → Geometry & scenarios 右边下端口；通过同卡右边中部端口重新接入汇流线。",
+    "Structural analysis 底边与 Estimation & prediction 底边 → 实点汇合 → Engineering checks 顶边。",
+    "Signals and features 左边 → Direct indicators 外侧旁路 → Engineering checks 左边下端口。",
+    "Engineering checks 左边中部 → 左向块箭头 → Decision support 右边。",
+    "Engineering checks 左边上端口 → Revise model 独立虚线 → Geometry & scenarios 底边。",
+    "Engineering checks 顶边右端口 → Repeat calculation 独立虚线 → Task-specific model inputs 右下端口。",
+    "Structural analysis 卡内部三支荷载箭头由梁上方指向梁。"
+  ]
+}

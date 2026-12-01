@@ -1,0 +1,38 @@
+{
+  "kind": "blank",
+  "mode": "measured",
+  "status": "completed",
+  "error": null,
+  "service_tier_setting": "ultrafast",
+  "measurements": {
+    "candidate": {
+      "white_pct": 100.0,
+      "dominant_light_gray_pct": 0.0,
+      "dominant_light_gray_rgb": null
+    },
+    "reference": {
+      "white_pct": 60.523065219437214,
+      "dominant_light_gray_pct": 0.037350597609561755,
+      "dominant_light_gray_rgb": [
+        240,
+        240,
+        240
+      ]
+    }
+  },
+  "answer": "{\n  \"verdict\": \"revise\",\n  \"hard_violations\": [\"blank_canvas\"],\n  \"layout\": \"候选图的纯白像素占比为 100.0%，达到 99% 的空白画布阈值。样图的纯白像素占比约为 60.52%，可见横向排列的三个面板。\",\n  \"style\": \"候选图的主导浅灰色占比为 0.0%，低于 10% 的阈值。样图的主导浅灰色为 RGB (240, 240, 240)，占比约为 0.0374%，并以淡彩色块、箭头和文字区分模块。候选图无可见元素可供比较这些样式。\",\n  \"content\": \"样图分别展示提示式分割任务、SAM 模型结构以及数据引擎与数据集。候选图中未见图像、标签或流程关系，无法传达相应的科学内容。\"\n}",
+  "operations": [
+    {
+      "command": "/bin/bash -lc 'cat .agents/skills/figure-review/SKILL.md'",
+      "status": "completed",
+      "exitCode": 0
+    }
+  ],
+  "validation": {
+    "expected_codes": [
+      "blank_canvas"
+    ],
+    "hard_checks_match": true,
+    "release_allowed_by_hard_checks": false
+  }
+}

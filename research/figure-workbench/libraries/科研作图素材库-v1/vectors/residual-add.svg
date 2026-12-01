@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72">
+<rect x="44" y="27" width="52" height="20" fill="#EAE3F4" stroke="#584886" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70.0" y="37.0" fill="#233447" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="central">F(x)</text>
+<polyline points="13.00,37.00 36.00,37.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="43.00,37.00 36.00,40.50 38.00,37.00 36.00,33.50" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="97.00,37.00 108.00,37.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="115.00,37.00 108.00,40.50 110.00,37.00 108.00,33.50" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="27.00,37.00 27.00,12.00 126.00,12.00" fill="none" stroke="#1E6E61" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="126.00,12.00 126.00,21.00" fill="none" stroke="#1E6E61" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="126.00,28.00 122.50,21.00 126.00,23.00 129.50,21.00" fill="#1E6E61" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="126.0" cy="37.0" rx="9.0" ry="9.0" fill="#FFFFFF" stroke="#584886" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="126" y="36" fill="#233447" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">+</text>
+<polyline points="136.00,37.00 144.00,37.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="151.00,37.00 144.00,40.50 146.00,37.00 144.00,33.50" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

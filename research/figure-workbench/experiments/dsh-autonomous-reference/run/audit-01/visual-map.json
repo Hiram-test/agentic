@@ -1,0 +1,137 @@
+{
+  "fullness": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "module_alignment": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.256806,
+      0.172794,
+      0.511405,
+      0.827206
+    ],
+    "reference_box": [
+      0.061134,
+      0.534308,
+      0.214153,
+      0.983127
+    ]
+  },
+  "inside_alignment": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.263429,
+      0.176471,
+      0.503311,
+      0.823529
+    ],
+    "reference_box": [
+      0.008522,
+      0.147357,
+      0.213783,
+      0.467942
+    ]
+  },
+  "spacing": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.0,
+      0.0,
+      0.543782,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.069741,
+      0.566136,
+      1.0
+    ]
+  },
+  "module_connections": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.37454,
+      0.174632,
+      0.749816,
+      0.823529
+    ],
+    "reference_box": [
+      0.467951,
+      0.222722,
+      0.73731,
+      0.844769
+    ]
+  },
+  "arrow_flow": {
+    "reference": "sam2-fig3.png",
+    "candidate_box": [
+      0.546726,
+      0.259191,
+      0.98234,
+      0.955882
+    ],
+    "reference_box": [
+      0.307933,
+      0.224806,
+      0.989562,
+      0.914729
+    ]
+  },
+  "color": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.49301,
+      0.143382,
+      0.790287,
+      0.952206
+    ],
+    "reference_box": [
+      0.543905,
+      0.301462,
+      0.889218,
+      0.989876
+    ]
+  },
+  "style": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.013981,
+      0.034926,
+      0.53716,
+      0.604779
+    ],
+    "reference_box": [
+      0.008151,
+      0.145107,
+      0.376065,
+      0.509561
+    ]
+  },
+  "fill_hierarchy": {
+    "reference": "applied-energy-fig1.jpg",
+    "candidate_box": [
+      0.545254,
+      0.033088,
+      0.749816,
+      0.959559
+    ],
+    "reference_box": [
+      0.564283,
+      0.302587,
+      0.889959,
+      1.0
+    ]
+  }
+}

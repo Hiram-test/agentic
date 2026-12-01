@@ -1,0 +1,223 @@
+{
+  "accepted": false,
+  "visual_checks": [
+    {
+      "status": "revise",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 整图中，Pixel Space、Latent Space 和 Conditioning 共用上沿。Latent Space 内的主箭头和 U-Net 占据上、下两段，底部留白用于图例和外绕走线。",
+      "candidate_observation": "主体横跨三列，左、右外框距图边约 36、37 原图像素。左上 Engineering inputs 较早开始，中、右列到约 y=172 才进入主框。Direct indicators 占用一条顶部通道，其上方中央至右侧仍有连续空带；底部则容纳 Model revision、图例和 Decision support。",
+      "difference": "横向主体已经铺开。顶部空带集中在中、右两列，图面重心偏下，且与下方更紧凑的反馈区形成明显落差。Direct indicators 需要独立走线净空，但其上方空带没有承载额外信息。",
+      "test": "同宽整图叠加改前改后的主体上沿、顶部空带和底部反馈区，确认顶部空带收窄，长旁路仍可从左侧出口追至右侧入口，底部反馈与图例仍清晰。",
+      "id": "fullness",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "fullness.png",
+      "candidate_box": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "reference_box": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 的 Latent Space 与 Conditioning 上沿齐平，各自标题沿所在模块中心布置。",
+      "candidate_observation": "Objectives and requirements 与 Engineering checks 顶边同在约 y=172。整图上 Engineering inputs 与 Engineering representations 共用左右边界，Check criteria、Evaluate evidence、Compliance or condition status 和 Decision support 沿约 x=1177 的竖轴布置。",
+      "difference": "同排共顶、同列共轴的关系均可读。Objectives 底缘与 Models 顶缘的横向偏移对应靠左下接的 Model setup 端口，右列的中心轴继续通往 Decision support。",
+      "test": "沿两上框顶边和右列中心轴画辅助线，并沿 Model setup 下行箭头核对其与计算框实际入口的落点。",
+      "id": "module_alignment",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "module_alignment.png",
+      "candidate_box": [
+        0.337013,
+        0.18662,
+        0.984547,
+        0.420188
+      ],
+      "reference_box": [
+        0.168033,
+        0.016393,
+        0.98873,
+        0.317623
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png 的任务分图中，四个 prompt 子框共享上、下沿，点、矩形、掩膜和文字各自位于框内中央，下方组标签居中。",
+      "candidate_observation": "Engineering representations 的三个白色子框共用左、右边，图示均从约 x=72–76 开始，三组两行标签均从约 x=158 开始。子框内容在各自行高内居中，外框右侧较宽的余量容纳分支线。",
+      "difference": "样图用横排居中组织同级内容，本图用纵排加固定图示列、标签列。三个标签起点与子框边界在裁片上均可逐行追踪。",
+      "test": "沿三个子框左、右边和三组标签左缘叠加导线，并逐行复看各图示和标签与本行上下框边的距离。",
+      "id": "inside_alignment",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "inside_alignment.png",
+      "candidate_box": [
+        0.022811,
+        0.35446,
+        0.27741,
+        0.877934
+      ],
+      "reference_box": [
+        0.005478,
+        0.482283,
+        0.298805,
+        0.893701
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 左侧 Pixel Space 距图边约 21 原图像素，相邻绿色框间留窄槽供连线穿越。x 与编码器之间仍能看出符号、线和框的边界。",
+      "candidate_observation": "Engineering representations 距左图边约 36 原图像素，子框距外框左边约 23 像素，相邻子框间约 17 像素；到 Models and computation 的横向走线槽约 126 像素。Generated inputs 字组几乎用满该槽，两端距框边各约 3–4 像素。",
+      "difference": "左页边和框内行距清楚，列间宽槽承担双向连线及文字。局部拥挤出现在 Generated inputs 的首行两端和相邻框边之间，缩小后文字与框的分隔减弱。",
+      "test": "在报送宽度量取 Generated inputs 两侧的最小字形净空并复看相邻两条线。此处数字来自原始栅格，实际出版宽度未提供，物理距离待核。",
+      "id": "spacing",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "spacing.png",
+      "candidate_box": [
+        0.0,
+        0.349765,
+        0.38337,
+        0.887324
+      ],
+      "reference_box": [
+        0.0,
+        0.014344,
+        0.314549,
+        0.766393
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 的 U-Net 右端，绿色潜变量到蓝色模块的箭头横向进入，支线在入口外以曲线转入，箭头尖端清楚落在蓝框边缘。",
+      "candidate_observation": "Analysis and simulation 和 Estimation and prediction 先在绿色模块右侧汇合，再用水平黑箭头进入 Evaluate evidence 左边中点。上方 Check criteria 从上沿进入；Direct indicators 沿右列外框内侧下行，从右边中点进入。",
+      "difference": "计算输出汇合段方向明确。Direct indicators 的竖线距紫色外框右边约 13 原图像素，和外框近距离平行，横转至 Evaluate evidence 的端口段很短。",
+      "test": "先检查相连框的摆位能否为右侧入口留出独立线槽。若移动模块，在同宽前后图上分别从左、上、右追入 Evaluate evidence，确认三个箭头落点和右侧外框可辨。",
+      "id": "module_connections",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "module_connections.png",
+      "candidate_box": [
+        0.668874,
+        0.467136,
+        0.956586,
+        0.627934
+      ],
+      "reference_box": [
+        0.653689,
+        0.368852,
+        0.838115,
+        0.633197
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 下部，黑色回线绕至模块下方再向上进入对应节点，灰色虚线走在内部，线型和箭头方向可分别追读。",
+      "candidate_observation": "Compliance or condition status 左侧两处端口在原图约 y=598、643。上路向左折至 Rerun or switch tool，再由该框左侧的虚线指向模型竖向分配线；下路绕到图底，沿 Model revision 向左再上折进入 Engineering representations。Generated inputs 的实线另从右侧进入 Geometry / scenarios。",
+      "difference": "两条反馈走线可按虚线区分，但起点在同一子框左侧上下并列且各自紧接折角。Rerun or switch tool 左侧箭头落在模型竖线上，缩印时落点容易读成穿过分配线。",
+      "test": "同宽图上从两个紫色端口逐条指读到最终箭头尖端，确认每个折角可追、模型竖线处的反馈落点明确，并确认 Generated inputs 实线仍可独立读到 Geometry / scenarios。",
+      "id": "arrow_flow",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "arrow_flow.png",
+      "candidate_box": [
+        0.128771,
+        0.661972,
+        0.977189,
+        0.928404
+      ],
+      "reference_box": [
+        0.21209,
+        0.530738,
+        0.925205,
+        0.815574
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 以浅绿标示 Latent Space，以浅灰承托 Conditioning，内部分组继续用有色框区分，黑色主箭头和深色文字跨底色仍清楚。",
+      "candidate_observation": "Objectives and requirements、Models and computation、Engineering checks 分别采用浅黄、浅绿、浅紫底框。标题与标签为近黑色，计算到 Evaluate evidence 的主线为深灰，模型内走线为绿，检查链为紫。",
+      "difference": "本图主要以淡底色区分模块类别，以深色文字和主线形成视觉重点。颜色与位置、框线、箭头共同提示分组，裁片中各标题及主箭头均可辨。",
+      "test": "复看三块底色上的标题与黑色主箭头，并核对跨框箭头的边界和方向在淡黄、淡绿、淡紫相邻处都清楚。",
+      "id": "color",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "color.png",
+      "candidate_box": [
+        0.337013,
+        0.18662,
+        0.983076,
+        0.625587
+      ],
+      "reference_box": [
+        0.167008,
+        0.016393,
+        0.98873,
+        0.461066
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 的 Conditioning 使用粗体组名和常规粗细的子项文字，圆角外框组织彩色子框；窄框内有跨行拆词。",
+      "candidate_observation": "Engineering checks 用粗体近黑标题，三个白色子框以细紫线勾边，常规字重的标签居中。Evaluate evidence 和 Compliance or condition status 在词间换行，所给对照图中文字与箭头尖端可区分。",
+      "difference": "本图采用直角框，字重和内外框线共同组织层级。右列标题与子项在当前对照尺度可读，实际出版尺寸的最小字号与线宽仍待核。",
+      "test": "按实际出版宽度输出后，核读右列三个标签，检查细紫框、竖向箭头尖端以及虚线端口的清晰度。",
+      "id": "style",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "style.png",
+      "candidate_box": [
+        0.752759,
+        0.188967,
+        0.981604,
+        0.814554
+      ],
+      "reference_box": [
+        0.808402,
+        0.016393,
+        0.989754,
+        0.959016
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png 的模型分图为白色画布，浅黄矩形父区配黄色外框。橙色 decoder 横跨上方，淡紫 prompt encoder 与淡绿 image encoder 在下方并排，分别有同色边框；垂直箭头明确连到 decoder。",
+      "candidate_observation": "白色画布上，Models and computation 有浅绿填充、绿外框和粗体组名。三张同宽的工程任务卡片以白底、细绿边框纵向组织，窄白框 Rerun or switch tool 插在第二、第三张之间，同样使用细绿边框；其上方距 Estimation and prediction 子框约 4 原图像素。",
+      "difference": "两图的父区与内框均可分辨。样图通过填充和摆位区分上层汇合模块及下层输入模块；本图让仅由条件虚线到达的 Rerun or switch tool 与三个常规任务共享白底绿边，并紧贴常规任务排列。该同层外观削弱了反馈支路的独立性，样图及任务所示的条件关系均未给出这一同层处理的依据。",
+      "test": "同宽复看整个浅绿父区，确认三个常规任务仍作为同组可读，且能由框体与摆位直接辨认 Rerun or switch tool 属于条件反馈。对照改前改后检查该框上下间隔和两侧虚线端口。",
+      "unsupported_difference": true,
+      "model_status": "revise",
+      "id": "fill_hierarchy",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "fill_hierarchy.png",
+      "candidate_box": [
+        0.358352,
+        0.392019,
+        0.713024,
+        0.879108
+      ],
+      "reference_box": [
+        0.338645,
+        0.090551,
+        0.625498,
+        0.820866
+      ],
+      "candidate_sha256": "f7353878320fc77f6bdcd09edc3641c090fdde4e1c42cef4d8282e998bf55bfe",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    }
+  ]
+}

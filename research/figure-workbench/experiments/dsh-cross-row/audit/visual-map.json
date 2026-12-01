@@ -1,0 +1,137 @@
+{
+  "fullness": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "module_alignment": {
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "candidate_box": [
+      0.020603,
+      0.13467,
+      0.979397,
+      0.750716
+    ],
+    "reference_box": [
+      0.338645,
+      0.090551,
+      0.624502,
+      0.816929
+    ]
+  },
+  "inside_alignment": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.225901,
+      0.299427,
+      0.460633,
+      0.750716
+    ],
+    "reference_box": [
+      0.297131,
+      0.219262,
+      0.756148,
+      0.754098
+    ]
+  },
+  "spacing": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.72259,
+      0.240688,
+      1.0,
+      1.0
+    ],
+    "reference_box": [
+      0.688525,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "module_connections": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.476821,
+      0.13467,
+      0.980868,
+      0.839542
+    ],
+    "reference_box": [
+      0.686475,
+      0.39959,
+      0.984631,
+      0.942623
+    ]
+  },
+  "arrow_flow": {
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "candidate_box": [
+      0.292127,
+      0.511461,
+      0.977189,
+      0.954155
+    ],
+    "reference_box": [
+      0.667331,
+      0.033465,
+      0.990538,
+      0.879921
+    ]
+  },
+  "color": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.020603,
+      0.299427,
+      0.978661,
+      0.750716
+    ],
+    "reference_box": [
+      0.014344,
+      0.02459,
+      0.983607,
+      0.760246
+    ]
+  },
+  "style": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.479029,
+      0.297994,
+      0.739514,
+      0.750716
+    ],
+    "reference_box": [
+      0.297131,
+      0.221311,
+      0.756148,
+      0.758197
+    ]
+  },
+  "fill_hierarchy": {
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "candidate_box": [
+      0.476821,
+      0.131805,
+      0.980132,
+      0.753582
+    ],
+    "reference_box": [
+      0.172131,
+      0.020492,
+      0.8125,
+      0.766393
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "page_mm": [150, 84],
+  "margins_mm": [4, 4, 4, 4],
+  "mainline": "从左向右读 Engineering Inputs → Representations → Models & Computation → Engineering Checks，再向下读 Decision Support。Engineering Checks 汇合计算结果和可直接比对的表征指标。上方 Objectives & Requirements 分别提供模型设置依据和校核准则。模型修订、重算或再调用工具按需返回。正文第 10、15、19、31、39、41、43、45、48、50、55 段支持该骨架，四种范式可按任务组合。",
+  "modules": [
+    {"label": "Engineering Inputs", "box_mm": [4, 30, 22, 28]},
+    {"label": "Representations", "box_mm": [32, 30, 29, 28]},
+    {"label": "Models & Computation", "box_mm": [69, 30, 36, 28]},
+    {"label": "Engineering Checks", "box_mm": [113, 30, 33, 28]},
+    {"label": "Decision Support", "box_mm": [113, 67, 33, 13]},
+    {"label": "Objectives & Requirements", "box_mm": [72, 4, 68, 12]}
+  ],
+  "alignment": "左上原点，坐标单位为毫米。版心 x=4–146、y=4–80。四个主排框共上沿 y=30、下沿 y=58，主线端口共轴 y=44，横向净距依次为 6、8、8。Engineering Inputs 贴左边界，Engineering Checks 与 Decision Support 共左右边及中心轴 x=129.5，两框贴右边界，Decision Support 贴下边界。Objectives & Requirements 贴上边界，覆盖计算与校核的两个纵向约束端口。",
+  "routes": "以下端口和折点均为毫米坐标 (x,y)。主线沿 y=44 直连 (26,44)→(32,44)、(61,44)→(69,44)、(105,44)→(113,44)。直接指标从 Representations 顶边 (46,30) 经 (46,22)、(118,22) 进入 Engineering Checks 顶边 (118,30)。要求框从底边 (84,16)、(132,16) 分别下接计算顶边 (84,30) 和校核顶边 (132,30)。直接指标与模型设置线在 (84,22) 交越，给横线预留 2 毫米断口，用无接点交越表达。计算按需生成的候选几何或情景在 y=53 从 (69,53) 回送至 (61,53)，与模型输入相隔 9 毫米。校核从 (129.5,58) 直下至决策 (129.5,67)。条件反馈从校核底部的两个独立端口出发，(120,58) 经 (120,63)、(93,63) 回到计算底边 (93,58)，用于重算或再调用工具。修订回路从校核底边 (116,58) 经 (116,65)、(107,65)、(107,72)、(40,72) 回到表征底边 (40,58)。下方 y=58–80 的留白供这两条虚线回路走线。生成回送传递候选输入，条件反馈触发下一轮工程操作。",
+  "reference": "已核对参照库 v1 共用副本的样式说明与三张实图，按 150 毫米等宽折算比较。主对标一，Kirillov 等，Segment Anything，ICCV 2023，图 1(b,c)，图注及引言的 Model、Data engine 小节，https://arxiv.org/html/2304.02643 。中部两路输入分端口汇入解码器，右上 model 与 data 之间两条往返路径沿盒外分开。本图对应 Engineering Checks 的分入口及校核下方错层返回通道。主对标二，Rombach 等，High-Resolution Image Synthesis with Latent Diffusion Models，CVPR 2022，图 3，图注及正文第 3.3 节，https://arxiv.org/html/2112.10752 。左侧 Pixel Space、中部 Latent Space、右侧 Conditioning 的上沿近齐，按 150 毫米等宽折算，整体左右图缘各约 3 毫米。取 4 毫米外边距作为本图草案基准，中部计算框最宽，外置要求框的两个出口直接指向受约束模块。辅助对标，Yang 等，Depth Anything，CVPR 2024，图 1，https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Depth_Anything_Unleashing_the_Power_of_Large-Scale_Unlabeled_Depth_Estimation_CVPR_2024_paper.html 。上下两排对应图像共享列边界，本图借用于校核与决策同列对齐。现图输入在左上、校核与决策在右侧，新框架把输入至校核的主要接口统一到 y=44。已核对框位，框内排版与缩印字样待后续核验。"
+}

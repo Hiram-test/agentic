@@ -1,0 +1,42 @@
+{
+  "kind": "old",
+  "mode": "skill",
+  "status": "completed",
+  "error": null,
+  "service_tier_setting": "ultrafast",
+  "measurements": {
+    "candidate": {
+      "white_pct": 11.805006512944182,
+      "dominant_light_gray_pct": 40.000434511141904,
+      "dominant_light_gray_rgb": [
+        246,
+        248,
+        250
+      ]
+    },
+    "reference": {
+      "white_pct": 60.523065219437214,
+      "dominant_light_gray_pct": 0.037350597609561755,
+      "dominant_light_gray_rgb": [
+        240,
+        240,
+        240
+      ]
+    }
+  },
+  "answer": "{\n  \"verdict\": \"revise\",\n  \"hard_violations\": [\"large_gray_background\"],\n  \"layout\": \"候选图采用两行两列布局，四个面板的标题和分区清楚。样图采用横向三栏，面板之间留白更充足。候选图下半部更密集，尤其是 (c) 的四步流程和 (d) 的底部反馈线。候选图纯白像素占 11.80%（124975 / 1058661），低于 99% 阈值。\",\n  \"style\": \"候选图四个面板共用的浅灰底色 RGB (246, 248, 250) 占整幅图 40.00%（423469 / 1058661），达到 10% 阈值。样图以白底留白分隔面板，浅色填充主要用于标示流程框和数据模块。\",\n  \"content\": \"四个面板均给出了具体案例，(a) 的挠度曲线、阈值和告警关系清楚。(d) 的红色反馈线从 Outside limits 返回 Catwalk model，能看出超限后需要修改几何，但 Within limits 分支只有状态标签，未明确标示流程在此结束还是继续。样图用 annotate 和 train 标注循环中的两种动作，读者可以直接沿箭头理解流程。\"\n}",
+  "operations": [
+    {
+      "command": "/bin/bash -lc \"cat .agents/skills/figure-review/SKILL.md && python - <<'PY'\nfrom PIL import Image\nfrom collections import Counter\nfor name in ('candidate.png','reference.png'):\n im=Image.open(name).convert('RGB'); c=Counter(im.getdata()); n=im.width*im.height\n print(name,im.size,n,c[255,255,255],[(rgb,k,round(100*k/n,4)) for rgb,k in c.most_common() if min(rgb)>=235 and max(rgb)<=254 and max(rgb)-min(rgb)<=5][:5])\nPY\"",
+      "status": "completed",
+      "exitCode": 0
+    }
+  ],
+  "validation": {
+    "expected_codes": [
+      "large_gray_background"
+    ],
+    "hard_checks_match": true,
+    "release_allowed_by_hard_checks": false
+  }
+}

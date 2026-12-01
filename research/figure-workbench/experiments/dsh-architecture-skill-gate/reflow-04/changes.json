@@ -1,0 +1,60 @@
+{
+  "status": "可交付（电子预览）",
+  "composition": {
+    "page_mm": [150, 110],
+    "previous_scope": "旧图顶带约 54 mm 无功能跨距，同时底部和右缘承担计算汇流、直接指标、规范和两条条件返回。受影响的是跨区空间分配和检查端口，而卡片内留白及三支并列计算有明确用途。",
+    "revision": "上排信息和要求分别对齐下方表征与计算，上排间距收为 12 mm。计算下方按上下顺序放置同宽的检查和决策，检查紧邻计算输出。中缝承载共享输入及生成回送，左下布置直接指标与图例，检查上沿分别停靠修订、计算结果和复算。增加图高以支持这些独立路径。卡片内留白和分区间隙继续用于分组。"
+  },
+  "references": [
+    {
+      "figure": "Segment Anything, ICCV 2023, Fig. 1",
+      "source": "https://arxiv.org/html/2304.02643",
+      "observed": "附件实图 1(b) 中提示编码器和图像编码器并行汇入横向掩膜解码器。1(c) 用上下两条具名路线标出 annotate 和 train。",
+      "applied": "共享模型输入向等权重计算卡分流，条件修订和复算在各自路线上命名。本文按工程职责形成一幅连续架构。"
+    },
+    {
+      "figure": "High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Fig. 3",
+      "source": "https://arxiv.org/html/2112.10752",
+      "observed": "附件实图用粉色像素区、绿色潜空间和灰色 Conditioning 分组。条件线从右侧接到具体节点，底部单独解释连接和运算符。",
+      "applied": "保留主计算区和外部要求区的职责边界，要求分别接入模型设置和检查。图例置于下方独立空位。本文虚线专用于条件返回。"
+    },
+    {
+      "figure": "Depth Anything, CVPR 2024, Fig. 1",
+      "source": "https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Depth_Anything_Unleashing_the_Power_of_Large-Scale_Unlabeled_Data_CVPR_2024_paper.html",
+      "observed": "附件实图六组照片与深度图严格逐列对齐，等宽图块之间以窄白缝维持一一对应。",
+      "applied": "三张计算卡同尺度、同基线，入口正对所属卡片。样图的场景和深度结果只用于理解案例证据的角色。"
+    }
+  ],
+  "review": [
+    {
+      "stage": "layout",
+      "status": "可交付",
+      "evidence": "按 150 mm 页面 PDF 和 150 dpi 整图预览检查。读序为信息到表征、共享输入、按需计算、检查到决策，要求从上部独立进入。规范与复算各自纵向路线横向相隔 6 mm。检查左边接直接指标，顶边 x=94 mm 发出修订，x=114 mm 接收计算汇流，x=136 mm 发出复算。修订标签下边距所属线约 1.9 mm，直接指标标签距所属线约 1.9 mm。生成标签在 x=52–67 mm 的中缝内，最近边界约 0.8 mm。"
+    },
+    {
+      "stage": "style",
+      "status": "可交付",
+      "evidence": "浅蓝、绿、紫、灰、金区分职责，文字为 #222222。图例同时显示细实线与块箭头，并单列条件虚线。PDF 可提取文字，检测到 7.99、8.50、9.01、9.50 pt，Arial 在预览中由嵌入的 Liberation Sans 渲染。单页 PPTX 包含 26 个原生组合、58 个原生形状或文本框和 65 个原生连接线。折线路径由直线段组合，移动模块后需同步调整端点。",
+      "limits": "实物纸样和 Microsoft PowerPoint 字体渲染未核验。"
+    },
+    {
+      "stage": "content",
+      "status": "可交付",
+      "evidence": "以用户提供的新图注为准，图注和第 12 段替换建议保存在幻灯片备注。第 12 段原引用和第 14 段旧图注待稿件同步。四范式在图注作为按需组合的能力。桥形、图关系、信号、候选轮廓、荷载和散点均由 draw.py 用几何原语自绘为概念示意，PPTX 无图片对象或媒体。"
+    }
+  ],
+  "connections": [
+    {"from": "Engineering information", "to": "Engineering representations", "route": "底边向下进顶边", "paragraphs": [10, 15, 23, 39, 41]},
+    {"from": ["Records and graphs", "Signals and features", "Geometry / Scenarios"], "to": "Task-specific model inputs", "route": "三卡右端汇入带点竖线，块箭头向右进共享输入左侧", "paragraphs": [10, 31, 39, 45]},
+    {"from": "Task-specific model inputs", "to": ["Candidate synthesis", "Structural analysis", "Estimation & prediction"], "route": "三支独立向下箭头分别到卡片顶边", "paragraphs": [15, 31, 45, 55]},
+    {"from": "Objectives and requirements", "to": "Task-specific model inputs", "route": "底边下引后左折入共享输入右侧上端", "paragraphs": [45, 48]},
+    {"from": "Objectives and requirements", "to": "Engineering checks", "route": "右缘实线下引后左折入检查右端", "paragraphs": [19, 48, 50]},
+    {"from": "Candidate synthesis", "to": "Geometry / Scenarios", "route": "候选卡左边实线向左进入几何卡右边", "paragraphs": [15, 39, 45]},
+    {"from": ["Structural analysis", "Estimation & prediction"], "to": "Engineering checks", "route": "各自从底边引下，带点汇流后进入检查顶边", "paragraphs": [10, 48, 50]},
+    {"from": "Signals and features", "to": "Engineering checks", "route": "信号卡左边经左外侧折向右进入检查左端", "paragraphs": [19]},
+    {"from": "Engineering checks", "to": "Geometry / Scenarios", "route": "检查顶边左侧虚线上折向左，经表征底部上折入几何卡底边", "paragraphs": [43, 48]},
+    {"from": "Engineering checks", "to": "Task-specific model inputs", "route": "检查顶边右侧虚线上引，经计算区右部左折入共享输入右侧下端", "paragraphs": [43, 48]},
+    {"from": "Engineering checks", "to": "Decision support", "route": "检查底边向下以块箭头接入决策顶边", "paragraphs": [7, 10, 19, 50]},
+    {"from": "Structural analysis card load sketch", "to": "Structural sketch", "route": "三支紫色向下箭头为单卡内荷载符号", "paragraphs": [45, 48]}
+  ]
+}

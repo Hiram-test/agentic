@@ -1,0 +1,173 @@
+[
+  {
+    "id": "fullness",
+    "reference": "Applied-Energy-Fig1.png",
+    "comparison_file": "fullness.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "e695a697f393d23b4bda12b5edd945249ffdaae50fcf73243c4509a9c439e3c7"
+  },
+  {
+    "id": "module_alignment",
+    "reference": "Applied-Energy-Fig1.png",
+    "comparison_file": "module_alignment.png",
+    "candidate_box": [
+      0.35688,
+      0.140693,
+      0.54599,
+      0.961039
+    ],
+    "reference_box": [
+      0.070396,
+      0.537683,
+      0.200445,
+      0.929134
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "e695a697f393d23b4bda12b5edd945249ffdaae50fcf73243c4509a9c439e3c7"
+  },
+  {
+    "id": "inside_alignment",
+    "reference": "Applied-Energy-Fig1.png",
+    "comparison_file": "inside_alignment.png",
+    "candidate_box": [
+      0.548197,
+      0.140693,
+      0.777042,
+      0.948052
+    ],
+    "reference_box": [
+      0.731753,
+      0.426322,
+      0.881808,
+      0.979753
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "e695a697f393d23b4bda12b5edd945249ffdaae50fcf73243c4509a9c439e3c7"
+  },
+  {
+    "id": "spacing",
+    "reference": "Applied-Energy-Fig1.png",
+    "comparison_file": "spacing.png",
+    "candidate_box": [
+      0.0,
+      0.02381,
+      0.216336,
+      1.0
+    ],
+    "reference_box": [
+      0.0,
+      0.069741,
+      0.220823,
+      0.552306
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "e695a697f393d23b4bda12b5edd945249ffdaae50fcf73243c4509a9c439e3c7"
+  },
+  {
+    "id": "module_connections",
+    "reference": "Applied-Energy-Fig1.png",
+    "comparison_file": "module_connections.png",
+    "candidate_box": [
+      0.512141,
+      0.151515,
+      0.818249,
+      0.4329
+    ],
+    "reference_box": [
+      0.540571,
+      0.384702,
+      0.75176,
+      0.68054
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "e695a697f393d23b4bda12b5edd945249ffdaae50fcf73243c4509a9c439e3c7"
+  },
+  {
+    "id": "arrow_flow",
+    "reference": "GraphCast-Fig1.png",
+    "comparison_file": "arrow_flow.png",
+    "candidate_box": [
+      0.18028,
+      0.147186,
+      0.573951,
+      0.4329
+    ],
+    "reference_box": [
+      0.182952,
+      0.269892,
+      0.420998,
+      0.390323
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "974c5b02d6b8f3ca150d9a106114d290d05b340e29ea658a45b96f9af313d07c"
+  },
+  {
+    "id": "color",
+    "reference": "Applied-Energy-Fig1.png",
+    "comparison_file": "color.png",
+    "candidate_box": [
+      0.356144,
+      0.049784,
+      0.795438,
+      0.549784
+    ],
+    "reference_box": [
+      0.564283,
+      0.303712,
+      0.73694,
+      0.737908
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "e695a697f393d23b4bda12b5edd945249ffdaae50fcf73243c4509a9c439e3c7"
+  },
+  {
+    "id": "style",
+    "reference": "Applied-Energy-Fig1.png",
+    "comparison_file": "style.png",
+    "candidate_box": [
+      0.54599,
+      0.056277,
+      0.778514,
+      0.549784
+    ],
+    "reference_box": [
+      0.216006,
+      0.086614,
+      0.563172,
+      0.465692
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "e695a697f393d23b4bda12b5edd945249ffdaae50fcf73243c4509a9c439e3c7"
+  },
+  {
+    "id": "fill_hierarchy",
+    "reference": "Applied-Energy-Fig1.png",
+    "comparison_file": "fill_hierarchy.png",
+    "candidate_box": [
+      0.542311,
+      0.049784,
+      0.783664,
+      0.945887
+    ],
+    "reference_box": [
+      0.729159,
+      0.300337,
+      0.891071,
+      0.995501
+    ],
+    "candidate_sha256": "da517d580bb00d476556acfe348ed272be1a168ef3dca13b7f87cbeac05cdc64",
+    "reference_sha256": "e695a697f393d23b4bda12b5edd945249ffdaae50fcf73243c4509a9c439e3c7"
+  }
+]

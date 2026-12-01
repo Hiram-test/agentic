@@ -1,0 +1,63 @@
+{
+  "figure": 1,
+  "mainline": "工程信息向下进入工程表征，表征向右提供模型输入，分析与预测汇成模型证据送入工程校核，校核结论向下进入决策支持。直接指标可绕过计算，生成候选可回到几何与情景表征，复查与修订按需触发。",
+  "page_mm": [150, 94],
+  "coordinates": "左上角为原点，向右、向下为正，单位 mm。",
+  "layout_decisions": [
+    {
+      "before": "左上信息框的首个观测标签从 y=11.5 开始，紧邻两行标题。",
+      "after": "信息框为 (4,4) 起的 39 × 25 mm；标题框止于 y=13，观测和档案分别占 y=13–20 与 y=21–28 的两行区。桥跨和波形保留在 x=7–19。"
+    },
+    {
+      "before": "要求条从 x=62 延伸到 x=146，占 84 mm，进入校核的箭头仅接边界。",
+      "after": "要求条缩为 x=66–140。x=75 的实线进入模型设置；x=118.5 的线沿校核左内缘下行，再从 (118.5,38) 右转进入判据节点。"
+    },
+    {
+      "before": "校核为 24 × 42 mm，证据从共享边框进入，结论和反馈之间留有空段。",
+      "after": "校核扩宽至 29 mm。模型证据从 (117,44) 进入，直接指标从 (117,51.5) 进入，两路与判据在 x=143.8 的竖向支线汇合，进入 (121,57) 起的 21 × 9 mm 结论节点。结论从 x=131.5 下送决策，输出标签独占 y=85–90。"
+    },
+    {
+      "before": "生成箭头靠近候选轮廓，指标出口紧邻几何区，修订回到表征公共边框。",
+      "after": "候选轮廓用短引线接到 (59,58) 的生成端，向左连到 (43,58) 的几何入口。信号行从 (30,69) 输出指标，几何示意通过独立引线接到 (7,69) 的修订入口。"
+    },
+    {
+      "before": "复查回到近预测行的框边，无法判断是否只复跑预测。",
+      "after": "复查从 (117,65.5) 进入 (101,65.5) 的选用工具或重算节点。指标横段和修订横段分别位于 y=75 与 y=84，修订在 x=114 下行。指标上行段与复查在 (109,65.5) 相遇，用白色断口表示二线没有连接。"
+    }
+  ],
+  "references": [
+    {
+      "figure": "Segment Anything, ICCV 2023, Fig. 1",
+      "source": "https://arxiv.org/html/2304.02643",
+      "reviewed": "库图 01、图注、引言中的 Task、Model 和 Data engine",
+      "application": "用可辨认的技术对象和独立端点承载往返关系。对照后将右列从文字清单改为证据、结论和输出节点。"
+    },
+    {
+      "figure": "High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Fig. 3",
+      "source": "https://arxiv.org/html/2112.10752",
+      "reviewed": "库图 02、图注与 §3.3",
+      "application": "约束接到具体功能入口，汇合线显示证据进入校核的位置。"
+    },
+    {
+      "figure": "Depth Anything, CVPR 2024, Fig. 1",
+      "source": "https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Depth_Anything_Unleashing_the_Power_of_Large-Scale_Unlabeled_Data_CVPR_2024_paper.html",
+      "reviewed": "库图 03 及库内样式说明",
+      "application": "辅助对照对齐和间隔。将校核的两类证据等宽对齐，让空隙承担端口辨识与走线。"
+    }
+  ],
+  "verification": {
+    "figure_status": "可交付（数字图件）",
+    "library_standard": "已核验。以库图 01 和 02 对照架构，库图 03 辅助对照证据节点对齐。自绘线描用于表达工程对象和机制。",
+    "fullness": "按 150 mm PDF 页面先验整图。左上两组输入与桥跨并排，中央三类职责展开，右列有判据、两类证据及结论的可见节点。底部的两个横向通道间隔 9 mm，供区分指标旁路与修订返线。",
+    "pdf_proof": "LibreOffice 单页 PDF，425.197 × 266.457 pt。检查整页样张、各箭头、内外节点、文字及断口。Liberation Sans 和粗体已嵌入。纸样未核验。",
+    "pptx": "55 个原生形状或文本框，96 个原生连接线，24 个组合，0 个图片对象。10 条跨模块关系均登记两端对象，带标签的关系将标签和走线归在同一原生组合；多段关系的中间折点由各线段的位置决定。",
+    "move_test": "将样本中的信息、计算与校核组各下移 2 mm，再用 LibreOffice 渲染。连接端随锚点移动；自由折点和关系组中的标签维持各自坐标，大幅重排后需复查折点、标签及断口。未用 Microsoft PowerPoint 实机验证。",
+    "provenance": "桥跨、曲线、三角几何和关系节点均由 draw.py 原生绘制。曲线为无刻度概念示意。"
+  },
+  "manuscript_alignment": {
+    "information_and_representation": [7, 10, 15, 23, 31, 39, 41],
+    "direct_indicators_and_decisions": [10, 19, 50],
+    "requirements_generation_and_feedback": [15, 43, 45, 48, 50, 55],
+    "pending": "第 12、14 段仍指向旧四范式演进图，合稿时需同步图指代及图注。"
+  }
+}

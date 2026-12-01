@@ -1,0 +1,42 @@
+{
+  "accepted": false,
+  "package": "/workspace/scratch/dsh-overall-routed.VNp9v9/candidate",
+  "checks": [
+    [
+      "fullness",
+      "revise"
+    ],
+    [
+      "module_alignment",
+      "pass"
+    ],
+    [
+      "inside_alignment",
+      "pass"
+    ],
+    [
+      "spacing",
+      "pass"
+    ],
+    [
+      "module_connections",
+      "revise"
+    ],
+    [
+      "arrow_flow",
+      "pass"
+    ],
+    [
+      "color",
+      "pass"
+    ],
+    [
+      "style",
+      "pass"
+    ],
+    [
+      "fill_hierarchy",
+      "revise"
+    ]
+  ]
+}

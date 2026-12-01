@@ -1,0 +1,10 @@
+{
+  "title": "From Synchronized Wind and Deck Measurements to Wind-Associated Bridge Response Patterns",
+  "claim": "Shared observation windows link wind speed and direction to spectral and cross-sensor features of deck acceleration. After screening, comparison across wind-condition groups supports identification of dominant response frequencies and spatial response patterns and helps flag windows with insufficient evidence. The comparison supports association only.",
+  "paragraphs": [
+    1,
+    2,
+    3
+  ],
+  "caption": "Framework for identifying wind-associated bridge response patterns. Wind speed and direction and deck acceleration are aligned on shared observation windows, which are screened for missing or misaligned measurements. Wind-condition groups and spectral and cross-sensor response features are brought together for comparison across wind conditions. This comparison helps distinguish plausible wind-associated patterns from ambiguous windows and supports interpretation of dominant response frequencies and spatial response patterns. A review flag marks insufficient evidence. The framework assesses association, and all graphical representations are schematic."
+}

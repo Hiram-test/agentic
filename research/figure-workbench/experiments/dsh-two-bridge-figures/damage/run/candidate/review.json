@@ -1,0 +1,300 @@
+{
+  "theme": "pass",
+  "theme_evidence": "第1段的两类证据分别落在同裁切的 Inspection image → Defect mask 和 Registered component model → Candidate component regions。第2段的空间核查由中间共享视图示出，随后分到含构件编号、位置及原图的已核实记录和人工复核。第3段要求示意，G-02、P-01 与 Girder web 用于演示关联和追溯，图注明确所有视图、掩膜及记录均为示意。三段组织覆盖通用方法首图应交代的输入、核心操作和输出，桥梁局部只承担空间对应的例示，无现场项目、实测结果或性能主张。",
+  "checks": [
+    {
+      "stage": "layout",
+      "status": "revise",
+      "evidence": "PDF 为 150 × 55 mm。整图空间分配通过，中央共享窗稳定重心，左侧两排证据及右侧两种处置形成平衡。左右画布余量各约 3 mm，栏间空白承担连线和标签。两排证据图窗同行共用顶底边及阅读轴，两列各自共用左右边及中轴。黄框跨两排，左侧两入口与证据行中轴相接。右侧记录与复核共用左右边和中轴，各接左侧中点。局部需改：Ambiguous 字形两端距折线与复核框约各 0.44 mm，蓝框源图与图注约隔 0.77 mm，Component ID 行距侧边约 1.2 mm。共享窗略右偏，黄框左右边带约 2.5 和 1.2 mm。左下跨窗的紫色取景引线与黑色流程线并行，容易被读成第二条流程。",
+      "reference": "主参照 SAM-Fig1.png 的 (a) 用留白区分并列图窗与连接，(b) 两路端口独立且轴线清楚，(c) 蓝框在标题、文字和图之间留有清楚的分区。辅参照 Bridge-VQA-Fig1.png 的 (a)–(c) 左侧跨排输入与中列两条路径分别对接，中列模块共用两侧外缘。",
+      "test": "保留三栏和现有主轴，先局部向左移人工复核支路的竖折线，重新居中放置 Ambiguous，利用通道增加两端净空。蓝框内保留单列居中，拆开字段标签和值或重排纵向间距，为缩略图和图注留空。摆正黄框内共享窗及图注，重新定位四个端口。紫色取景框留在模型内，跨窗引线调为更细浅的无箭头引线并在候选窗前留短断距，降低与流程线混淆。改后按同一 150 mm 宽并排，复量上述净空及内边距，核对两排四窗的上沿、下沿和阅读轴，核对跨排黄框的边界和端口，逐线追完六条连接，检查相邻线、折点与标签。"
+    },
+    {
+      "stage": "style",
+      "status": "revise",
+      "evidence": "浅绿掩膜区、淡紫候选区、浅黄核查区与浅蓝记录区各有用途，玫红只标识疑似病害，灰色承载桥梁几何。近黑衬线标题与标签可读，但 Evidence 和 Disposition 全粗，中栏仅 check 加粗，10 pt 标题与约 8.5 pt 正文的层级在记录附近趋近。六条连接用 0.60–0.65 pt 深灰实线及中号内凹箭头，等宽比较时成图箭尖约为 SAM 的两倍。共享窗深边和较强紫边压过浅黄父框，图窗的工程作用可解释其边界，现有任务依据不足以支持这种视觉权重。",
+      "reference": "主参照 SAM-Fig1.png 的普通衬线模块文字与加大、局部加粗的分区标题具有明确角色，(b)/(c) 灰色细实线配紧凑内凹尖头，(b) 的浅黄父框包住同色系描边的彩色子块，(c) 的浅蓝圆角框用于结果信息。Bridge-VQA-Fig1.png 的 (a)/(d) 辅助核对工程输入和输出图窗的场景对应。",
+      "test": "统一三个同级区标题的字重规则，适度拉开标题和常规标签层级，维持近黑衬线及已核实的语义配色。六个实线箭头保持紧凑内凹轮廓，减小箭尖至与 SAM 等宽图同量级，并比较箭身粗细。降低共享窗描边强度并检查黄底分区仍先于图窗被识别，保留构件轮廓和叠置病害的区分。以同一 SAM 局部、改前图和改后 PDF 在 150 mm 宽复查字形、框边、箭头和缩印可读性。当前依据为数字成图，实物印样及 SAM 原出版宽度未核实。"
+    },
+    {
+      "stage": "content",
+      "status": "pass",
+      "evidence": "第1段两路输入、掩膜的原位关系和候选构件投影均可沿线追读。源图、掩膜、候选窗和共享窗使用对应的梁缘、支座与桥墩轮廓，梁上掩膜位置在共享窗内与 G-02 重叠，P-01仍可区别。第2段 Verified 连到 G-02、Girder web 和相同场景缩略图，Ambiguous 连到 Manual review。第3段的示意声明在附带图注中，图内无实测数值、色标或装饰图标。PPTX 幻灯片 XML 有 11 个原生组合、43 个自定义几何和 6 条双端附着连接器，无图片对象或媒体条目。工程视图及记录为可编辑对象，缩略图的重复承担原图追溯。",
+      "reference": "SAM-Fig1.png (a) 用同场景画面连接输入和掩膜结果，(b) 明示两路输入汇到处理块。Bridge-VQA-Fig1.png (a)/(d) 的工程图窗保留同一场景特征，提供输入到输出的对应线索。本图只借用这些组织方式。",
+      "test": "内容关系保留。局部改后按第1–3段逐条复核六条流程线，等比例比较原图、掩膜与叠置位置，确认候选编号与记录一致并保留示意图注。再检查重新组织的图窗、字段与记录仍为原生组合，六条连线仍保留端点绑定。第三方样图授权未核实，当前 PPT 无第三方图像复用。"
+    }
+  ],
+  "visual_checks": [
+    {
+      "status": "pass",
+      "reference_observation": "SAM-Fig1.png 整图左侧任务、中间模型、右侧数据各占一段。浅黄模型是中心锚点，右侧上方回路与下方蓝框分担视觉重量，栏间留白分隔三段，底部空间供分图标题。",
+      "candidate_observation": "150 × 55 mm 的整图中，左侧四窗占约 428 px，中间浅黄框占 442 px，右侧结果列占 245 px。重心落在共享视图，左侧上下两路与右侧蓝框及人工复核平衡。下方白区主要随两行证据标签、共享图注及复核框的不同底线分布。",
+      "difference": "本图中栏的占位更集中，右栏较窄。两条右出线占用中央至右栏的通道，通道上部有较宽白区。外缘左右各约 3 mm，顶、底分别约 2.8、3.0 mm（以画布边界计）。整体分布协调，局部净空另见 spacing。",
+      "test": "先看 fullness.png 两张完整图的同宽并排，再按原位核对画布四边和三个区块。成图宽度由 PDF 页尺寸确认，SAM 原出版宽度未核实。",
+      "overall_balance": "pass",
+      "overall_evidence": "SAM 的三段重量较均匀，中心浅黄框、右蓝框与左侧输入图窗相互平衡，栏间空带分区且底带承载图注。成图以较大的共享窗集中重心，两排证据分担左侧重量，记录和复核覆盖右侧上下空间。栏间留白承载输入、输出及分支文字，右上通道空区较宽，仍未形成明显偏重。",
+      "id": "fullness",
+      "reference": "SAM-Fig1.png",
+      "comparison_file": "fullness.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "Bridge-VQA-Fig1.png 左侧 Inputs 跨上下两排，中列橙、蓝框共用左右边，Question 和 Image 分别接对应横向入口。整图右侧解码区跨两排，端口跟随各自数据路径。",
+      "candidate_observation": "上排 Inspection image／Defect mask 图窗顶底约 y81/193，阅读轴 y137。下排 Registered component model／Candidate component regions 顶底约 y281/393，阅读轴 y337。两排左列图窗左右边 x27/208、轴 x117.5，右列 x262/443、轴 x352.5。右列绿／紫底框共用 x252/454 和轴 x353，上下沿各比同行图窗多约 10–11 px。跨两排的 check 黄框 x502–944、y72–422，覆盖两排图窗组合 y81–393 和两处左端口 y137/337，黄框轴 x723，图窗轴 x729。右栏记录／人工复核共用左右边 x1086/1331 和中轴 x1208.5，与 Disposition 标题同轴。记录上沿与黄框同在 y72，记录入口与共享窗中线约 y226，复核入口在自身中线 y439，经折线接共享窗 y325 出口。",
+      "difference": "证据窗同级边界及连接轴相合。跨排黄框高于首排窗约 9 px、低于末排窗约 29 px，底部容纳 Shared view 图注。图窗相对黄框右偏约 6 px，左右内距约 23/11 px，端口位置仍清楚。右列两结果框异高，分支各自进入左边中点。证据组标题轴约 x235，与两列图窗组合轴 x235 相合。未见跨列结果框。",
+      "test": "对照 module_alignment.png 和两张完整图，从外框、图窗、阅读轴三个层级核对上述各组。紫色配准轮廓跨左下两窗，按内部视场标记核对，见 module_connections。",
+      "id": "module_alignment",
+      "reference": "Bridge-VQA-Fig1.png",
+      "comparison_file": "module_alignment.png",
+      "candidate_box": [
+        0.013981,
+        0.136273,
+        0.338484,
+        0.937876
+      ],
+      "reference_box": [
+        0.0,
+        0.0,
+        0.292043,
+        1.0
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "3c036e7b7ea17fa072f1caa118db813c3c1835964079b31a103315fb0a3025d7"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "SAM-Fig1.png 右下蓝框内标题与内容分行，说明列表有统一左起点，右侧图缩略图与列表共享内容行，四周留出清楚间距。",
+      "candidate_observation": "成图蓝框采用单列居中，框名、字段、缩略图、图注的轴约 x1209。缩略图底 y344 至 Source image 字形顶约 7 px，图注底到蓝框底约 11 px。左侧四图注各对图窗轴，右下复核文字对框轴。共享窗和图注同轴 x729，G-02 和 P-01 分别位于各自构件轮廓中；配准模型紫框穿过双构件视窗以标示取景。",
+      "difference": "单列居中符合记录的纵向读序。Component ID G-02 字形距两侧直边约 11 px，源图和图注约 7 px，记录框内部最密处集中在字段与缩略图附近。共享窗和图注组合在黄框内轻微右偏。",
+      "test": "按 inside_alignment.png 与整图检查可见字形和图窗。改后复查字段两侧余量、源图与图注层间距，并保持记录内单轴与复核框内居中。",
+      "id": "inside_alignment",
+      "reference": "SAM-Fig1.png",
+      "comparison_file": "inside_alignment.png",
+      "candidate_box": [
+        0.792494,
+        0.130261,
+        0.984547,
+        0.773547
+      ],
+      "reference_box": [
+        0.698705,
+        0.444882,
+        0.942729,
+        0.879921
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "SAM-Fig1.png 左侧提示图块间留短而均匀的缝，模型与下方输入之间留出括线、斜线和文字通道，框内文字离边界清楚。",
+      "candidate_observation": "成图左侧同行内窗间 54 px，输入窗至彩底约 43 px，彩底内窗四边约 10–11 px。左侧上下窗间 87 px，首行图注后至下排窗约 40–45 px，其中大段空白主要用于分隔两路。右侧黄框至记录约 142 px，承载两条分支。Ambiguous 紧邻竖折线及复核框，字形左右余量约 4 px。",
+      "difference": "左端分组留白和右侧布线空间均有用途。右下标签两侧约 0.44 mm，记录图注至缩略图约 0.77 mm，缩印时局部拥挤。共享窗到黄框左右约为 2.5/1.2 mm，右侧接线再穿过较窄的黄底边带。",
+      "test": "先看 spacing.png 的成组间距，再于整图量右分支和框内净空，按 150/1359 mm 每像素折算。改后在同宽图复量标签两端、图注和窗边。",
+      "id": "spacing",
+      "reference": "SAM-Fig1.png",
+      "comparison_file": "spacing.png",
+      "candidate_box": [
+        0.0,
+        0.116232,
+        0.341428,
+        1.0
+      ],
+      "reference_box": [
+        0.0,
+        0.320866,
+        0.300299,
+        0.889764
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "SAM-Fig1.png 中栏 prompt 与 image 各进自己的编码器底端，沿独立轴进 decoder 下沿，直行通道清楚。左栏斜线有明确独立的起点和终点。",
+      "candidate_observation": "Inspection image → Defect mask 与 Registered component model → Candidate component regions 都以图窗中轴平接。两子窗各从右边中点直进共享窗西边 y137/337，无交叉。共享窗东边 y226 → 记录框左边中点，东边 y325 → x960 下折到 y439 → 复核框左边中点。源图缩略图在记录框内，未另设连线。",
+      "difference": "输入线的净空与端点清楚。左下另有紫色水平取景边在 y303 从模型伸到候选窗，距同行黑流程约 34 px，易被读作第二条关系线。Ambiguous 贴 x960 折线和复核入口。折线下行承担避让黄框与记录框的功能。",
+      "test": "在 module_connections.png 核对两西端口，再沿整图追完六条线。改后明确紫线为配准取景指示，检查其与黑流程的区分，并复查右下标签与折线、入口、邻线的净空。",
+      "id": "module_connections",
+      "reference": "SAM-Fig1.png",
+      "comparison_file": "module_connections.png",
+      "candidate_box": [
+        0.181015,
+        0.134269,
+        0.428992,
+        0.817635
+      ],
+      "reference_box": [
+        0.341633,
+        0.145669,
+        0.623008,
+        0.824803
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "SAM-Fig1.png 的 annotate/train 用细灰实线、直角折点和尖小内凹箭头，文字位于两段线间的独立空隙。中栏主线同样为实线，右栏灰虚线用于另一个关系。",
+      "candidate_observation": "成图六条流程箭头均向右。Verified 为直线，Ambiguous 有两个直角折点，二者无交叉和回返。箭杆深灰，源件为 0.60–0.65 pt 实线及中号内凹 stealth 箭头。",
+      "difference": "箭头家族接近，箭尖相对杆宽和全图宽度明显抢眼。成图箭头约 18–19 px 长，SAM 约 14–15 px 长，按两张完整图等宽折算，成图约为样图的两倍。分支含义允许保留直行和向下分流，视觉上需收小箭尖并疏开 Ambiguous。",
+      "test": "在 arrow_flow.png 查看端点和折点，并用未缩小原图复核尖端几何。改后仍以等宽图比较箭头长度、箭杆宽度、文字净空和六条线路的方向。",
+      "id": "arrow_flow",
+      "reference": "SAM-Fig1.png",
+      "comparison_file": "arrow_flow.png",
+      "candidate_box": [
+        0.654893,
+        0.352705,
+        0.840324,
+        0.951904
+      ],
+      "reference_box": [
+        0.668825,
+        0.035433,
+        0.967131,
+        0.409449
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "SAM-Fig1.png 中栏淡黄为模型区底，橙、绿、紫为内部不同角色，线条和文字保持中性。右侧浅蓝标出数据结果。",
+      "candidate_observation": "成图黄底框表示空间核查，灰色表示桥梁和窗底，绿色限于掩膜证据底框，淡紫重复用于候选区域及共享窗构件轮廓，玫红限于疑似病害，蓝用于已关联记录，浅灰用于人工复核。文字近黑，局部没有连续渐变。",
+      "difference": "SAM 用不同内色区分编码角色，本图同类构件使用同色，在灰底上用一处玫红突出叠置位置，有工程语义依据。内部边框的视觉竞争见 fill_hierarchy。",
+      "test": "从 color.png 追踪对应色块，再用整图比对掩膜和共享窗病害着色、候选及叠置区紫色、右侧两条处置路径的底色。",
+      "id": "color",
+      "reference": "SAM-Fig1.png",
+      "comparison_file": "color.png",
+      "candidate_box": [
+        0.361295,
+        0.128257,
+        0.701987,
+        0.861723
+      ],
+      "reference_box": [
+        0.342131,
+        0.106299,
+        0.62251,
+        0.799213
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "SAM-Fig1.png 右下数据框用浅蓝细圆角线，衬线字以普通字重呈现说明，框名局部加粗，底部分图标题放大并局部加粗。左侧有薄深色图片边线，中栏有同色系模块细边。",
+      "candidate_observation": "成图右侧使用近黑 Times New Roman，区标题 10 pt，记录标题等常规角色约 8.5 pt，Component ID 单独加粗。Evidence 与 Disposition 整词粗体，中栏仅 check 为粗体。浅蓝细边和圆角接近样图。",
+      "difference": "三个同级标题的加粗规则不一致。主标题与记录文字在源件仅约 1.18 倍，紧密排列使层级趋近。样图的大小与局部字重搭配更清晰，箭头缩印后的实质差异亦见 arrow_flow。",
+      "test": "以 style.png 与整图核对角色、字重、同宽字形和缩印读序，并查 draw.py 的字体设置。PPT 绘制源使用原生组、文字、形状及连接器。实际缩印印样、第三方样图授权未核实。",
+      "id": "style",
+      "reference": "SAM-Fig1.png",
+      "comparison_file": "style.png",
+      "candidate_box": [
+        0.79323,
+        0.038076,
+        0.984547,
+        0.773547
+      ],
+      "reference_box": [
+        0.698705,
+        0.444882,
+        0.978088,
+        0.978346
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "SAM-Fig1.png 白色画布上，浅黄父框采用浅黄细实线。橙色 decoder、紫色 prompt encoder、绿色 image encoder 是其直接子块，各自使用同色系细实线，子块间露出父层底色。",
+      "candidate_observation": "成图白色画布上，浅黄核查父框带细金色实线。内层是占据主要面积的灰白共享窗，外围深色框更显眼，其内又有灰色工程结构、淡紫 G-02/P-01 及显眼的紫色边线，玫红掩膜画在 G-02 上。窗外下部保留黄底给 Shared view 图注。",
+      "difference": "共享窗与轮廓保留了同一视角叠加所需的层次。共享窗深边与紫色轮廓共同主导边界，细黄父框近似退成衬底。工程语义支持图窗边界，现有依据未要求它压过流程分区外框。",
+      "test": "在 fill_hierarchy.png 对照完整父框和各层边界，改后减轻共享窗边线相对父框的视觉权重，并在同宽图确认黄底分区、构件轮廓和玫红遮罩仍清楚。",
+      "unsupported_difference": true,
+      "model_status": "revise",
+      "id": "fill_hierarchy",
+      "reference": "SAM-Fig1.png",
+      "comparison_file": "fill_hierarchy.png",
+      "candidate_box": [
+        0.361295,
+        0.128257,
+        0.701987,
+        0.861723
+      ],
+      "reference_box": [
+        0.342131,
+        0.106299,
+        0.62251,
+        0.799213
+      ],
+      "candidate_sha256": "b47900d4c36e5d0439c124ce8abcff168e4e5ff1d903670544f605fe8538db71",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    }
+  ],
+  "overall_balance": "pass",
+  "whole_style": {
+    "reference": "SAM-Fig1.png",
+    "verdict": "redesign",
+    "overall": "先独立查看 150 mm 等宽整图。SAM 左栏以开放白底托住输入和掩膜，中栏由浅黄父区与独立彩色处理块组织，右栏用浅蓝圆角容纳数据。当前稿已有对应的色彩角色、三段读序和同视图证据，但两排工程窗的重复描边、中央大型深边叠合窗、顶部粗标题与右栏密集居中排字、六处较大的同形箭尖共同形成比样图更重的视觉层级。单调间距、对齐或尺寸仍会留下重复框形、父子框权重和标题强调规则的差异，故需在整图范围内统一框、字与线的画法。保留三段方法读序、横向双输入、无回路的人工复核分支及自绘桥梁投影。它们分别服务于正文第1–3段的证据并流、核查处置和非实测示意。保留这些工程差异后，仍可通过开放白底、轻描边和紧凑端口建立与 SAM 相同的视觉分工。当前稿仍需改，复验应重新使用同一张 SAM 整图及同宽局部。",
+    "dimensions": {
+      "color": {
+        "candidate": "白底上，绿、紫仅环绕左侧两输出窗，浅黄围住中央核查，浅蓝仅用于已关联记录，人工复核用浅灰。共享窗内灰色梁体、淡紫构件及玫红缺陷清楚可分。",
+        "reference": "SAM (a) 以白底组织图窗，(b) 浅黄父区与紫、绿、橙子块提供角色区分，(c) 以浅蓝标数据。",
+        "difference": "类别映射成立，同一构件投影沿用紫色、疑似病害沿用玫红有工程依据。黄区下缘仍显为宽色带，色块分布比样图更集中于中央整窗。",
+        "status": "mismatch",
+        "implementation": "missing",
+        "implementation_evidence": "局部落实。绿紫集中于相应输出，蓝只托住记录，玫红与构件编号分离。共享窗底约 y352、黄框底约 y422，留下约 70 px（7.7 mm）黄带并容纳图注，尚未达到底带明显收薄的目标。"
+      },
+      "frames": {
+        "candidate": "左列两工程窗为深描边，掩膜和候选输出各有深边及彩色背板。中央黄父框与灰白窗均为直角，但窗深边与紫色轮廓明显抢先。记录及人工复核均使用圆角框。",
+        "reference": "SAM (a) 深边直接限定图窗，(b) 浅黄直角父区可辨，内部橙绿紫处理对象各有同色系细边，(c) 以较大圆角区别数据区和矩形 model。",
+        "difference": "浅蓝圆角记录已有样图依据，工程图窗保留边界才能比对裁切。中央主区的外框与内窗仍有反向的视觉权重，两处输出还重复使用背板和深内边，整体需要减轻多层边界。",
+        "status": "mismatch",
+        "implementation": "missing",
+        "implementation_evidence": "黄框 x502–944、y72–422，深边窗 x524–933、y98–353，重边占据视觉中心。左侧两彩底窗仍可见双层框，右侧蓝记录圆角已落实。"
+      },
+      "typography": {
+        "candidate": "源件 Times New Roman 近黑字，顶部三区标题 10 pt，记录与操作标签约 8–8.5 pt。Evidence、Disposition 全粗，中间仅 check 粗。窗名在下、记录字段居中、Verified 与 Ambiguous 在各自线路上方。",
+        "reference": "SAM (a–c) 下方分区标题在内容区外，用较大衬线字选择性加粗 Task、Model、Data 等角色词。(b) 模块为居中常规衬线字，(c) annotate、train 分别占有独立走线空隙。",
+        "difference": "衬线字形和外置标题方向相符，顶部位置可服务横向连续读序。三区标题强调规则未统一。等宽图中框内文字和线路标签普遍更显眼，记录字段和框名之间的层级弱于样图。下排两行窗名可辨，Ambiguous 仍紧贴通道两端。",
+        "status": "mismatch",
+        "implementation": "missing",
+        "implementation_evidence": "可见标题和图注均采用衬线字，标题与常规文字字号比约 1.18，三个标题的粗体分配仍有差异。Verified 字形四周清楚，Ambiguous 左右可见净空均约 4 px。"
+      },
+      "arrows": {
+        "candidate": "六条主线与支路为深灰细实线，源件 0.60–0.65 pt，均用内凹尖头。左侧四段水平接各窗边及共享窗两入口，Verified 接蓝框左中点，Ambiguous 两次直角转折后接复核框左中点。左下紫色取景引线无箭头。正文无反馈关系，图中无反馈线。",
+        "reference": "SAM (a)/(b) 实线箭杆为深灰细线，内凹尖头短小并直接接图窗或模块，次输入同样采用细实线。(c) annotate/train 正交分段，操作词留出空间，数据到数据集使用更浅的虚线箭头。",
+        "difference": "图形家族和实线用途相符，复核以折线独立分流有工程依据。等宽后两图箭杆均纤细，成图内凹尖头却近样图的两倍。取景线与流程线并行，Ambiguous 虽在单一水平段上方，仍逼近竖折线及终点框。",
+        "status": "mismatch",
+        "implementation": "missing",
+        "implementation_evidence": "六处端口可追，取景线无头已落实。成图箭尖约 18–19 px，SAM 折算至成图宽约 9–10 px。Ambiguous 所在末段约 y439，标签两端距 x960 折线及 x1086 框约各 4 px，差距仍在同宽图可见。"
+      },
+      "internal_graphics": {
+        "candidate": "原图、掩膜及记录缩略图共享梁缘、支座、墩身和相同缺陷局部。配准模型用紫框指向同向区域投影，中央用淡紫 G-02、P-01 和玫红掩膜表达叠合，掩膜位于 G-02 内。",
+        "reference": "SAM (a) 输入与掩膜结果保留同场景地标，以局部覆盖表达分割；左侧的框提示和形状提示用独立几何表达空间输入。",
+        "difference": "成图用自绘矢量投影承接同景同位的做法。灰度桥梁和独立构件轮廓承担工程配准和可编辑要求，足以在无照片纹理的情况下追读掩膜及记录。",
+        "status": "match",
+        "implementation": "implemented",
+        "implementation_evidence": "上排两窗缺陷相对梁缘位置一致，中央玫红斑与 G-02 同区且远离 P-01，右侧缩略图可追回左上场景。源件检查确认裁切框为原生形状、轮廓和掩膜为原生自由曲线、编号为文字，PPTX 有 43 个自定义几何且无图片对象。"
+      }
+    },
+    "model_verdict": "redesign",
+    "requirements_met": false
+  },
+  "accepted": false
+}

@@ -1,0 +1,60 @@
+{
+  "figure": 1,
+  "title": "A General Architecture for Bridge Engineering Intelligence",
+  "page_mm": [150, 84],
+  "margins_mm": [4, 4, 4, 4],
+  "frame_changes": {
+    "count": 0,
+    "alignment": "六个模块的框位和尺寸沿用 frames.json。四个主模块共上沿 y=30、下沿 y=58 和主轴 y=44。主排框间净距为 6、8、8 毫米。校核与决策共左右边界 x=113、146，输出与输入共轴 x=129.5。",
+    "port_adjustments": "将重算的校核端口从 x=120 移至 x=116，计算入口从 x=93 移至 x=88。将修订的校核端口从 x=116 移至 x=120。重算横段 y=63，修订横段 y=72，并在 x=107 换层。此调整消除两条反馈的交越，并容纳重算标签。上方直接指标线在模型设置线的交越处保留 2.2 毫米断口。"
+  },
+  "design": [
+    {"module": "Inputs", "artwork": "居中的桥梁立面和桥面测点，框下部列出 Measurements、Drawings and records。", "paragraphs": [7, 10, 19, 39, 48]},
+    {"module": "Representations", "artwork": "用信号曲线、构件关系节点和桁架几何分别对应信号与特征、关联记录和几何。三行共享图示起点 x=34、文字起点 x=44.7，行距 7 毫米。", "paragraphs": [15, 19, 23, 39, 41]},
+    {"module": "Models & computing", "artwork": "用受载简支模型、实线接虚线的预测曲线以及两种候选构形展示结构分析、估计预测和候选生成。三行和表征三行对齐，图示和文字起点分别为 x=71.4、81.6。三行是任务可选能力。生成行和表征的几何行在 y=53 对接。", "paragraphs": [15, 31, 34, 36, 39, 45, 48]},
+    {"module": "Engineering checks", "artwork": "示意曲线与虚线准则比较，旁边各有同线型标识。下方状态框与校核区同轴，汇总比较后的评估状态。所有曲线和构件均为概念示意。", "paragraphs": [19, 48, 50]},
+    {"module": "Decision support", "artwork": "与校核同列，内部两行居中，输出 Alerts or advice。", "paragraphs": [10, 19, 50]},
+    {"module": "Objectives & requirements", "artwork": "上方独立浅底框，居中标示工程目标、技术规格和规范，两个下游端口分别落到模型设置和校核准则。", "paragraphs": [15, 43, 45, 48, 50]}
+  ],
+  "connections": {
+    "main": "深灰块箭头表示主链的总体信息流，校核状态向下供决策使用。",
+    "bypass": "直接指标由表征顶边送入校核顶边，独立于校核左侧的计算结果入口。",
+    "generated_input": "绿色实线从候选生成行返回几何行，表示候选作为后续分析输入。",
+    "conditional_feedback": "紫色虚线分别表示模型修订和按需重算或切换工具。两条线从校核底边出发，独立于中央决策出口。",
+    "capabilities": "规则比较、估计预测、候选生成和条件协调通过各自所在功能表达。四种范式的命名可在图注交代。"
+  },
+  "reference_comparison": [
+    {
+      "paper": "Kirillov et al., Segment Anything, ICCV 2023",
+      "url": "https://arxiv.org/html/2304.02643",
+      "location": "Figure 1(b,c)，图注及引言 Model、Data engine",
+      "visible": "中部两路编码分别接入解码器，右上 model/data 的往返路径沿盒外分开。",
+      "applied": "校核从左侧收计算结果，从顶边分别收直接指标和准则。下方反馈有错层通道和独立端口。",
+      "assessment": "等宽渲染可分别追踪两个证据入口和两条虚线反馈。"
+    },
+    {
+      "paper": "Rombach et al., High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022",
+      "url": "https://arxiv.org/html/2112.10752",
+      "location": "Figure 3，图注及第 3.3 节",
+      "visible": "左侧像素区与中部潜空间近齐上沿，去噪区占主体面积，右侧 Conditioning 独立输入。图例示意不同连接。",
+      "applied": "四个主体框共边，计算框以 36 毫米占主排最宽区。要求外置，两个垂直端口分别对正计算和校核。左下用两种真实线型示意信息流和反馈。",
+      "assessment": "等宽渲染可辨认功能区边界、主次和线型。"
+    },
+    {
+      "paper": "Yang et al., Depth Anything, CVPR 2024",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Depth_Anything_Unleashing_the_Power_of_Large-Scale_Unlabeled_Depth_Estimation_CVPR_2024_paper.html",
+      "location": "Figure 1 的上下两排，辅助对标",
+      "visible": "同一场景的输入和结果共享列边界。",
+      "applied": "工程校核、决策框共享列边界和纵向输出轴。",
+      "assessment": "等宽渲染可明确辨认右列的上下对应。"
+    }
+  ],
+  "verification": {
+    "status": "可交付",
+    "view": "用 LibreOffice 渲染 150 × 84 毫米单页，与框草案及三张指定实图等宽缩放到 709 像素并逐项作视觉对照。",
+    "readability": "Arial，9 pt 模块标题与 8 pt 图内标签。长标签主动分行，三个图示行与各自文字对齐。上部绕行空间容纳独立约束和指标，下部空间容纳反馈与线型图例。",
+    "editability": "全部可见对象为 PowerPoint 原生文本框、形状和连接线。模块、图文单元和多段路径按语义组合。移动模块后可在 PowerPoint 中更新相关连接线端点。",
+    "publication_limit": "已检查电子版的 150 毫米尺寸，具体刊物印样待核验。",
+    "manuscript_sync": "当前稿件第 12 段和原图注仍描述旧范式演进图。采用新图时应同步更新这两处图文引用。"
+  }
+}

@@ -1,0 +1,3 @@
+references/applied-energy-fig1.jpg
+references/sam2-fig3.png
+references/pointnet-fig2.png

@@ -1,0 +1,47 @@
+{
+  "figure": "figure.pptx",
+  "units": "mm, measured from slide top left",
+  "canvas": [150, 77],
+  "requirements": {
+    "before": {"left": 64, "right": 133, "top": 11.1, "bottom": 19.2},
+    "after": {"left": 73, "right": 146, "top": 11.1, "bottom": 19.2},
+    "alignment": {"left": "Models & Computation left edge", "right": "Engineering Checks right edge"},
+    "label_center_x": {"before": 98.5, "after": 109.5}
+  },
+  "main_row": {
+    "modules": ["Bridge Inputs", "Representations", "Models & Computation", "Engineering Checks"],
+    "shared_top": 24,
+    "shared_bottom": 57
+  },
+  "routes": {
+    "Model setup": {"old_x": 86, "points": [[91.5, 19.2], [91.5, 24]], "label_left": 93.5},
+    "Criteria": {"old_x": 121.5, "points": [[124, 19.2], [124, 24]], "label_left": 126},
+    "Direct indicators": {
+      "points": [[47, 24], [47, 9], [148.5, 9], [148.5, 21.6], [141, 21.6], [141, 24]],
+      "reason": "Pass outside the widened requirements panel and return to the original Engineering Checks top port. The outside leg is 2.5 mm from the panel; the inward segment is 2.4 mm below it."
+    }
+  },
+  "references": [
+    {
+      "figure": "Segment Anything, ICCV 2023, Figure 1(b–c)",
+      "source": "https://arxiv.org/html/2304.02643",
+      "comparison": "Panel (b) aligns vertical connectors with their respective encoder ports. Panel (c) leaves a separate corridor for a return route. The bridge diagram uses vertical entries above both target modules and a separate corridor for the direct-indicator bypass."
+    },
+    {
+      "figure": "High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Figure 3",
+      "source": "https://arxiv.org/html/2112.10752",
+      "comparison": "The right-hand conditioning region has a visible boundary and connects to a specific processing port. The requirements panel has its own boundary and two individually labeled entries to the functions it governs."
+    },
+    {
+      "figure": "Depth Anything, CVPR 2024, Figure 1",
+      "source": "https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Depth_Anything_Unleashing_the_Power_of_Large-Scale_Unlabeled_Data_CVPR_2024_paper.html",
+      "comparison": "The image grid uses common row edges and matching column edges. Used as a geometric reference for the bridge diagram's shared main-row edges and cross-row alignment."
+    }
+  ],
+  "verification": {
+    "status": "可交付",
+    "scope": "150 mm slide width",
+    "visual": "Compared before and after at 1359 px canvas width. The requirements labels are centered and readable. Both arrows reach separate target ports. The direct-indicator route clears the requirements box and the two labeled branches.",
+    "native_objects": "One editable slide. All original top-level group names were preserved. XML differences are confined to the requirements panel, requirements connectors, and direct-indicator bypass."
+  }
+}

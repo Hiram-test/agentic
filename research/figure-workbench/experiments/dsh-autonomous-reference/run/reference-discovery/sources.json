@@ -1,0 +1,20 @@
+[
+  {
+    "file": "references/applied-energy-fig1.jpg",
+    "source": "A joint deterministic and probabilistic wind power forecasting method integrating wide-area meteorological representation learning, Applied Energy, Fig. 1, https://www.sciencedirect.com/science/article/pii/S0306261926004757. Figure number and panel description from mounted index. Publisher caption unavailable (HTTP 403).",
+    "structural_match": "Two stacked extraction branches feed an adaptive fusion gate before a shared processing area and grouped predictions. The training objective is separate from the prediction group.",
+    "use": "Primary. Horizontal composition, stacked branch panels, short directional links, muted role-based regions, distinct right-hand output group and compact in-panel signal graphics."
+  },
+  {
+    "file": "references/sam2-fig3.png",
+    "source": "Ravi et al., SAM 2: Segment Anything in Images and Videos, ICLR 2025, Fig. 3, https://arxiv.org/html/2408.00714#S4.F3. Original caption checked.",
+    "structural_match": "Memory derived downstream feeds a later frame through an outer return path. The main stream remains visually separate.",
+    "use": "Supporting. Route the field-to-archive link and archive-to-next-review link outside the main evidence lanes."
+  },
+  {
+    "file": "references/pointnet-fig2.png",
+    "source": "Qi et al., PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation, CVPR 2017, Fig. 2, https://arxiv.org/pdf/1612.00593#page=3. Original caption checked.",
+    "structural_match": "A shared representation supports distinct classification and segmentation outputs. Segmentation also consumes local features, so the rows are dependent.",
+    "use": "Supporting. Use a common left edge and pale grouping to keep workflow regions readable, while leaving the three task-specific evidence lanes independent."
+  }
+]

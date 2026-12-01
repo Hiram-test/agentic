@@ -1,0 +1,112 @@
+{
+  "before": {
+    "page_mm": [
+      150.0,
+      77.0
+    ],
+    "boxes_mm": {
+      "Bridge Inputs": [
+        4.0,
+        24.0,
+        26.0,
+        33.0
+      ],
+      "Representations": [
+        35.0,
+        24.0,
+        33.0,
+        33.0
+      ],
+      "Models & Computation": [
+        73.0,
+        24.0,
+        37.0,
+        33.0
+      ],
+      "Engineering Checks": [
+        115.0,
+        24.0,
+        31.0,
+        33.0
+      ],
+      "Objectives & Requirements": [
+        73.0,
+        11.1,
+        73.0,
+        8.1
+      ],
+      "Decision Support": [
+        119.0,
+        64.0,
+        27.0,
+        9.0
+      ]
+    },
+    "top_span_mm": 0.0,
+    "bottom_span_mm": 0.0,
+    "requirements_edge_offsets_mm": [
+      0.0,
+      0.0
+    ],
+    "decision_edge_offsets_mm": [
+      4.0,
+      0.0
+    ],
+    "decision_arrow_axis_offset_mm": 2.0
+  },
+  "after": {
+    "page_mm": [
+      150.0,
+      77.0
+    ],
+    "boxes_mm": {
+      "Bridge Inputs": [
+        4.0,
+        24.0,
+        26.0,
+        33.0
+      ],
+      "Representations": [
+        35.0,
+        24.0,
+        33.0,
+        33.0
+      ],
+      "Models & Computation": [
+        73.0,
+        24.0,
+        37.0,
+        33.0
+      ],
+      "Engineering Checks": [
+        115.0,
+        24.0,
+        31.0,
+        33.0
+      ],
+      "Objectives & Requirements": [
+        73.0,
+        11.1,
+        73.0,
+        8.1
+      ],
+      "Decision Support": [
+        115.0,
+        64.0,
+        31.0,
+        9.0
+      ]
+    },
+    "top_span_mm": 0.0,
+    "bottom_span_mm": 0.0,
+    "requirements_edge_offsets_mm": [
+      0.0,
+      0.0
+    ],
+    "decision_edge_offsets_mm": [
+      0.0,
+      0.0
+    ],
+    "decision_arrow_axis_offset_mm": 0.0
+  }
+}

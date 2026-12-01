@@ -1,0 +1,39 @@
+﻿category,key,zh,en,recommended,note,svg
+桥型与结构,girder-bridge,梁桥,Girder bridge,draw,用于跨径、桥墩或测点随跨度变化的关系。,vectors/girder-bridge.svg
+桥型与结构,arch-bridge,拱桥,Arch bridge,draw,保留拱肋、桥面和竖向构件的相对位置。,vectors/arch-bridge.svg
+桥型与结构,cable-stayed,斜拉桥,Cable-stayed bridge,draw,索、塔、梁应明确相接。,vectors/cable-stayed.svg
+桥型与结构,suspension,悬索桥,Suspension bridge,draw,通过主缆与竖向吊索区分桥型。,vectors/suspension.svg
+桥型与结构,truss-bridge,桁架桥,Truss bridge,draw,杆系拓扑与支承方式按图意调整。,vectors/truss-bridge.svg
+桥型与结构,span-load,跨内荷载,Span and loading,draw,示意施力位置及方向，载荷值取自正文。,vectors/span-load.svg
+构件,deck-slab,桥面板,Deck slab,draw,适合表达铺装层、板和钢筋的剖面关系。,vectors/deck-slab.svg
+构件,i-girder,工字梁,I-girder,draw,区分腹板和上下翼缘。,vectors/i-girder.svg
+构件,box-girder,箱梁,Box girder,draw,可编辑箱室、顶底板和腹板。,vectors/box-girder.svg
+构件,pier-cap,桥墩与盖梁,Pier and cap,draw,用于构件定位或传力示意。,vectors/pier-cap.svg
+构件,elastomeric-bearing,叠层橡胶支座,Laminated bearing,draw,适用叠层橡胶支座，型式须与图意相符。,vectors/elastomeric-bearing.svg
+构件,expansion-joint,伸缩缝,Expansion joint,draw,用间隙和相对位移表示功能。,vectors/expansion-joint.svg
+病害与状态,concrete-crack,裂缝,Crack trace,draw or evidence,形貌与宽度用对应位置的原图或测量。,vectors/concrete-crack.svg
+病害与状态,spalling,剥落,Spalling,draw or evidence,示意表层缺损，范围以原图或记录为准。,vectors/spalling.svg
+病害与状态,delamination,分层／脱层,Delamination,draw or evidence,剖面标出层间位置，实际范围须有证据。,vectors/delamination.svg
+病害与状态,rebar-corrosion,钢筋锈蚀,Rebar corrosion,draw or evidence,图形可标位置，锈蚀程度须能溯源。,vectors/rebar-corrosion.svg
+病害与状态,deflection,挠度,Deflection,draw or evidence,位移幅值由测量或计算提供。,vectors/deflection.svg
+病害与状态,defect-overlay,病害掩膜叠加,Defect overlay,draw or evidence,同场景成对呈现，检测效果用真实输入输出。,vectors/defect-overlay.svg
+监测与数据,sensor-layout,测点布置,Sensor layout,draw or evidence,实桥测点要保留对应构件及位置。,vectors/sensor-layout.svg
+监测与数据,camera-view,相机视场,Camera field of view,draw,用于表达观察方向、范围与目标的位置。,vectors/camera-view.svg
+监测与数据,point-cloud,点云,Point cloud,draw or evidence,输入与重建对照时保持视角可核对。,vectors/point-cloud.svg
+监测与数据,time-series,时序波形,Time series,draw or evidence,机制示意可用无刻度波形；定量用原数据。,vectors/time-series.svg
+监测与数据,finite-element-mesh,有限元网格,Finite-element mesh,draw or evidence,示意可简化，验证使用实际模型与网格。,vectors/finite-element-mesh.svg
+监测与数据,evidence-threshold,证据与阈值,Evidence and limit,draw or evidence,关系可以示意，限值须有真实依据。,vectors/evidence-threshold.svg
+AI 与计算,encoder-decoder,编码／解码,Encoder–decoder,text or draw,只命名时用文字；表示变化重要时展开。,vectors/encoder-decoder.svg
+AI 与计算,feature-tensor,特征张量,Feature tensor,draw,尺寸、空间或通道变化有意义时使用。,vectors/feature-tensor.svg
+AI 与计算,mlp,多层感知机,MLP,text or draw,连接拓扑需要读懂时，才画节点和连边。,vectors/mlp.svg
+AI 与计算,cnn-stages,卷积特征序列,Convolutional stages,text or draw,强调特征尺度变化时展开。,vectors/cnn-stages.svg
+AI 与计算,attention-qkv,注意力输入,Q/K/V attention,text or draw,Q、K、V 的来源或汇合重要时展开。,vectors/attention-qkv.svg
+AI 与计算,multi-scale-skip,多尺度跳连,Multi-scale skip,draw,用于阅读跨尺度特征通路。,vectors/multi-scale-skip.svg
+AI 与计算,message-passing,图消息传递,Graph message passing,text or draw,节点和连边表达实际邻接和消息方向。,vectors/message-passing.svg
+AI 与计算,residual-add,残差加和,Residual addition,draw,恒等支路和加和节点须符合实际计算。,vectors/residual-add.svg
+文字标签与连线,operation-label,操作标签,Operation label,text,操作已清楚时用短词，保留主体空间。,vectors/operation-label.svg
+文字标签与连线,status-label,状态标签,Status label,text,只有状态命名时用文字。,vectors/status-label.svg
+文字标签与连线,module-label,模块名,Module label,text,内部实现未展开时，可用短标签加边界。,vectors/module-label.svg
+文字标签与连线,primary-flow,主线箭头,Primary flow,draw,箭形、线宽和颜色按选定样图调整。,vectors/primary-flow.svg
+文字标签与连线,conditional-feedback,条件反馈,Conditional feedback,draw,用于确有条件反馈的路径，图例复用。,vectors/conditional-feedback.svg
+文字标签与连线,aligned-pair,对位对照,Aligned comparison,draw,用同列位置本身说明输入与结果的对应。,vectors/aligned-pair.svg

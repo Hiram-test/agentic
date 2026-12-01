@@ -1,0 +1,68 @@
+{
+  "fullness": {
+    "status": "pass",
+    "reference_observation": "SAM-Fig1.png 整图左侧任务、中间模型、右侧数据各占一段。浅黄模型是中心锚点，右侧上方回路与下方蓝框分担视觉重量，栏间留白分隔三段，底部空间供分图标题。",
+    "candidate_observation": "150 × 55 mm 的整图中，左侧四窗占约 428 px，中间浅黄框占 442 px，右侧结果列占 245 px。重心落在共享视图，左侧上下两路与右侧蓝框及人工复核平衡。下方白区主要随两行证据标签、共享图注及复核框的不同底线分布。",
+    "difference": "本图中栏的占位更集中，右栏较窄。两条右出线占用中央至右栏的通道，通道上部有较宽白区。外缘左右各约 3 mm，顶、底分别约 2.8、3.0 mm（以画布边界计）。整体分布协调，局部净空另见 spacing。",
+    "test": "先看 fullness.png 两张完整图的同宽并排，再按原位核对画布四边和三个区块。成图宽度由 PDF 页尺寸确认，SAM 原出版宽度未核实。",
+    "overall_balance": "pass",
+    "overall_evidence": "SAM 的三段重量较均匀，中心浅黄框、右蓝框与左侧输入图窗相互平衡，栏间空带分区且底带承载图注。成图以较大的共享窗集中重心，两排证据分担左侧重量，记录和复核覆盖右侧上下空间。栏间留白承载输入、输出及分支文字，右上通道空区较宽，仍未形成明显偏重。"
+  },
+  "module_alignment": {
+    "status": "pass",
+    "reference_observation": "Bridge-VQA-Fig1.png 左侧 Inputs 跨上下两排，中列橙、蓝框共用左右边，Question 和 Image 分别接对应横向入口。整图右侧解码区跨两排，端口跟随各自数据路径。",
+    "candidate_observation": "上排 Inspection image／Defect mask 图窗顶底约 y81/193，阅读轴 y137。下排 Registered component model／Candidate component regions 顶底约 y281/393，阅读轴 y337。两排左列图窗左右边 x27/208、轴 x117.5，右列 x262/443、轴 x352.5。右列绿／紫底框共用 x252/454 和轴 x353，上下沿各比同行图窗多约 10–11 px。跨两排的 check 黄框 x502–944、y72–422，覆盖两排图窗组合 y81–393 和两处左端口 y137/337，黄框轴 x723，图窗轴 x729。右栏记录／人工复核共用左右边 x1086/1331 和中轴 x1208.5，与 Disposition 标题同轴。记录上沿与黄框同在 y72，记录入口与共享窗中线约 y226，复核入口在自身中线 y439，经折线接共享窗 y325 出口。",
+    "difference": "证据窗同级边界及连接轴相合。跨排黄框高于首排窗约 9 px、低于末排窗约 29 px，底部容纳 Shared view 图注。图窗相对黄框右偏约 6 px，左右内距约 23/11 px，端口位置仍清楚。右列两结果框异高，分支各自进入左边中点。证据组标题轴约 x235，与两列图窗组合轴 x235 相合。未见跨列结果框。",
+    "test": "对照 module_alignment.png 和两张完整图，从外框、图窗、阅读轴三个层级核对上述各组。紫色配准轮廓跨左下两窗，按内部视场标记核对，见 module_connections。"
+  },
+  "inside_alignment": {
+    "status": "revise",
+    "reference_observation": "SAM-Fig1.png 右下蓝框内标题与内容分行，说明列表有统一左起点，右侧图缩略图与列表共享内容行，四周留出清楚间距。",
+    "candidate_observation": "成图蓝框采用单列居中，框名、字段、缩略图、图注的轴约 x1209。缩略图底 y344 至 Source image 字形顶约 7 px，图注底到蓝框底约 11 px。左侧四图注各对图窗轴，右下复核文字对框轴。共享窗和图注同轴 x729，G-02 和 P-01 分别位于各自构件轮廓中；配准模型紫框穿过双构件视窗以标示取景。",
+    "difference": "单列居中符合记录的纵向读序。Component ID G-02 字形距两侧直边约 11 px，源图和图注约 7 px，记录框内部最密处集中在字段与缩略图附近。共享窗和图注组合在黄框内轻微右偏。",
+    "test": "按 inside_alignment.png 与整图检查可见字形和图窗。改后复查字段两侧余量、源图与图注层间距，并保持记录内单轴与复核框内居中。"
+  },
+  "spacing": {
+    "status": "revise",
+    "reference_observation": "SAM-Fig1.png 左侧提示图块间留短而均匀的缝，模型与下方输入之间留出括线、斜线和文字通道，框内文字离边界清楚。",
+    "candidate_observation": "成图左侧同行内窗间 54 px，输入窗至彩底约 43 px，彩底内窗四边约 10–11 px。左侧上下窗间 87 px，首行图注后至下排窗约 40–45 px，其中大段空白主要用于分隔两路。右侧黄框至记录约 142 px，承载两条分支。Ambiguous 紧邻竖折线及复核框，字形左右余量约 4 px。",
+    "difference": "左端分组留白和右侧布线空间均有用途。右下标签两侧约 0.44 mm，记录图注至缩略图约 0.77 mm，缩印时局部拥挤。共享窗到黄框左右约为 2.5/1.2 mm，右侧接线再穿过较窄的黄底边带。",
+    "test": "先看 spacing.png 的成组间距，再于整图量右分支和框内净空，按 150/1359 mm 每像素折算。改后在同宽图复量标签两端、图注和窗边。"
+  },
+  "module_connections": {
+    "status": "revise",
+    "reference_observation": "SAM-Fig1.png 中栏 prompt 与 image 各进自己的编码器底端，沿独立轴进 decoder 下沿，直行通道清楚。左栏斜线有明确独立的起点和终点。",
+    "candidate_observation": "Inspection image → Defect mask 与 Registered component model → Candidate component regions 都以图窗中轴平接。两子窗各从右边中点直进共享窗西边 y137/337，无交叉。共享窗东边 y226 → 记录框左边中点，东边 y325 → x960 下折到 y439 → 复核框左边中点。源图缩略图在记录框内，未另设连线。",
+    "difference": "输入线的净空与端点清楚。左下另有紫色水平取景边在 y303 从模型伸到候选窗，距同行黑流程约 34 px，易被读作第二条关系线。Ambiguous 贴 x960 折线和复核入口。折线下行承担避让黄框与记录框的功能。",
+    "test": "在 module_connections.png 核对两西端口，再沿整图追完六条线。改后明确紫线为配准取景指示，检查其与黑流程的区分，并复查右下标签与折线、入口、邻线的净空。"
+  },
+  "arrow_flow": {
+    "status": "revise",
+    "reference_observation": "SAM-Fig1.png 的 annotate/train 用细灰实线、直角折点和尖小内凹箭头，文字位于两段线间的独立空隙。中栏主线同样为实线，右栏灰虚线用于另一个关系。",
+    "candidate_observation": "成图六条流程箭头均向右。Verified 为直线，Ambiguous 有两个直角折点，二者无交叉和回返。箭杆深灰，源件为 0.60–0.65 pt 实线及中号内凹 stealth 箭头。",
+    "difference": "箭头家族接近，箭尖相对杆宽和全图宽度明显抢眼。成图箭头约 18–19 px 长，SAM 约 14–15 px 长，按两张完整图等宽折算，成图约为样图的两倍。分支含义允许保留直行和向下分流，视觉上需收小箭尖并疏开 Ambiguous。",
+    "test": "在 arrow_flow.png 查看端点和折点，并用未缩小原图复核尖端几何。改后仍以等宽图比较箭头长度、箭杆宽度、文字净空和六条线路的方向。"
+  },
+  "color": {
+    "status": "pass",
+    "reference_observation": "SAM-Fig1.png 中栏淡黄为模型区底，橙、绿、紫为内部不同角色，线条和文字保持中性。右侧浅蓝标出数据结果。",
+    "candidate_observation": "成图黄底框表示空间核查，灰色表示桥梁和窗底，绿色限于掩膜证据底框，淡紫重复用于候选区域及共享窗构件轮廓，玫红限于疑似病害，蓝用于已关联记录，浅灰用于人工复核。文字近黑，局部没有连续渐变。",
+    "difference": "SAM 用不同内色区分编码角色，本图同类构件使用同色，在灰底上用一处玫红突出叠置位置，有工程语义依据。内部边框的视觉竞争见 fill_hierarchy。",
+    "test": "从 color.png 追踪对应色块，再用整图比对掩膜和共享窗病害着色、候选及叠置区紫色、右侧两条处置路径的底色。"
+  },
+  "style": {
+    "status": "revise",
+    "reference_observation": "SAM-Fig1.png 右下数据框用浅蓝细圆角线，衬线字以普通字重呈现说明，框名局部加粗，底部分图标题放大并局部加粗。左侧有薄深色图片边线，中栏有同色系模块细边。",
+    "candidate_observation": "成图右侧使用近黑 Times New Roman，区标题 10 pt，记录标题等常规角色约 8.5 pt，Component ID 单独加粗。Evidence 与 Disposition 整词粗体，中栏仅 check 为粗体。浅蓝细边和圆角接近样图。",
+    "difference": "三个同级标题的加粗规则不一致。主标题与记录文字在源件仅约 1.18 倍，紧密排列使层级趋近。样图的大小与局部字重搭配更清晰，箭头缩印后的实质差异亦见 arrow_flow。",
+    "test": "以 style.png 与整图核对角色、字重、同宽字形和缩印读序，并查 draw.py 的字体设置。PPT 绘制源使用原生组、文字、形状及连接器。实际缩印印样、第三方样图授权未核实。"
+  },
+  "fill_hierarchy": {
+    "status": "revise",
+    "reference_observation": "SAM-Fig1.png 白色画布上，浅黄父框采用浅黄细实线。橙色 decoder、紫色 prompt encoder、绿色 image encoder 是其直接子块，各自使用同色系细实线，子块间露出父层底色。",
+    "candidate_observation": "成图白色画布上，浅黄核查父框带细金色实线。内层是占据主要面积的灰白共享窗，外围深色框更显眼，其内又有灰色工程结构、淡紫 G-02/P-01 及显眼的紫色边线，玫红掩膜画在 G-02 上。窗外下部保留黄底给 Shared view 图注。",
+    "difference": "共享窗与轮廓保留了同一视角叠加所需的层次。共享窗深边与紫色轮廓共同主导边界，细黄父框近似退成衬底。工程语义支持图窗边界，现有依据未要求它压过流程分区外框。",
+    "test": "在 fill_hierarchy.png 对照完整父框和各层边界，改后减轻共享窗边线相对父框的视觉权重，并在同宽图确认黄底分区、构件轮廓和玫红遮罩仍清楚。",
+    "unsupported_difference": true
+  }
+}

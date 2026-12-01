@@ -1,0 +1,54 @@
+{
+  "title": "Multi-evidence screening and inspection triage for bridge-pier scour during floods",
+  "claim": "A shared flood-event window and pier identifier support three independent evidence screens. A joint review checks agreement and observation sufficiency before triage, and field findings inform the next review through the same pier's evidence record.",
+  "paragraphs": [1, 2, 3],
+  "alternatives": [
+    {
+      "title": "From event-aligned evidence to inspection triage",
+      "paragraphs": [1, 2, 3],
+      "decision": "Selected. The forward workflow gives equal weight to the evidence branches and shows precisely where they converge and how the joint review directs follow-up."
+    },
+    {
+      "title": "A recurring review cycle for each pier",
+      "paragraphs": [1, 3],
+      "decision": "Considered as an archive-centered layout with field findings feeding the next review. It highlights continuity between reviews, but gives less space to the independent evidence roles and could suggest that every disposition generates field findings."
+    },
+    {
+      "title": "Three complementary indicators of potential pier scour",
+      "paragraphs": [2, 3],
+      "decision": "Considered as an evidence-centered comparison of what each modality contributes. It explains the distinctions among the modalities but gives less prominence to timing, data quality and the inspection decision."
+    }
+  ],
+  "layout": "Four columns, read left to right. (1) Event and data quality: the shared event window and pier ID index observations; align to the window and flag missing, delayed or incompatible records before branching. The three flags are co-listed states, and the window and ID are co-listed identifiers. (2) Three independent, equally weighted lanes: river level and flow characterize hydraulic loading; repeated acoustic profiles compare the bed around the pier; pier or deck motion is screened for structural response changes. (3) One joint review receives all three lanes and checks agreement in timing, location and direction plus observation sufficiency. (4) A single review outlet fans out to continued monitoring, analyst review or a targeted inspection request, each with its own condition. Only the inspection request leads to field findings. A dashed return beneath the main flow links findings to the same-pier evidence record and then to the next joint review.",
+  "caption": "Flood-event workflow for multi-evidence screening of potential bridge-pier scour and inspection triage. Observations for the same pier are aligned to a shared event window and flagged for data quality before hydraulic loading, bed change and structural response are screened in parallel. No single evidence stream confirms scour. Joint review checks agreement in timing, location and direction and assesses observation sufficiency. Supported concerns prompt a targeted inspection request, missing or conflicting evidence prompts analyst review, and evidence that does not support escalation leads to continued monitoring. Field inspection findings are added to the same pier’s evidence record for the next review. All engineering scenes and signals are schematic and convey neither measured outcomes nor numerical alarm thresholds.",
+  "primary_reference": "applied-energy-fig1.jpg",
+  "reference_match": {
+    "primary": {
+      "source": "Cao et al., Applied Energy, Fig. 1",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0306261926004757",
+      "verification": "Opened the supplied full-resolution figure and checked the publisher's indexed methodology excerpt against it. The publisher full page returned HTTP 403, so the original caption was unavailable.",
+      "left": "The reference groups inputs at the left. One shared flood-event and data-quality column replaces the reference's branch-specific inputs.",
+      "center_left": "The vertically stacked extraction regions and compact domain graphics inform three aligned and equally sized evidence lanes with schematic profiles and traces.",
+      "center_right": "The adaptive fusion region sits just after the branches. The corresponding joint review has one shared entrance and explicitly checks consistency and sufficiency.",
+      "right": "The reference groups multiple outputs at the right. Here the outputs are alternative dispositions after a common review, and the optimization band is omitted.",
+      "visual_details": "Muted fills identify roles, lightly rounded boundaries enclose modules, and short solid line arrows carry the main flow. Compact domain drawings accompany labels. Bold headers preserve the reference's typographic hierarchy, with near-black Arial throughout for consistency and legibility at publication width."
+    },
+    "supporting": [
+      {
+        "file": "sam2-fig3.png",
+        "source": "Ravi et al., SAM 2, Fig. 3",
+        "url": "https://arxiv.org/html/2408.00714#S4.F3",
+        "verification": "Figure and original caption checked.",
+        "match": "The upper memory return paths inform the separate return channel. In this figure the channel runs below the right-hand modules from field findings to the same-pier record and up to the next review."
+      },
+      {
+        "file": "pointnet-fig2.png",
+        "source": "Qi et al., PointNet, Fig. 2",
+        "url": "https://arxiv.org/pdf/1612.00593#page=3",
+        "verification": "Figure and original caption checked.",
+        "match": "The pale classification and segmentation envelopes inform the visual boundaries and alignment of the evidence lanes. PointNet shares features between its networks; the evidence lanes have no cross-lane dependency."
+      }
+    ],
+    "access": "Used the mounted reference-discovery images, source notes and the supplied attachments. The Skill's relative library path was unavailable, and the mounted input index was empty. Used publisher indexing and arXiv to supplement the accessible materials."
+  }
+}

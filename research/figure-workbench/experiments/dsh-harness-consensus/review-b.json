@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "criterion_id": "L1",
+      "name": "布局丰满度",
+      "status": "达标",
+      "candidate_evidence": "按约 150 mm 等宽折算，本稿两行约高 86 mm。左上由梁墩与挠度曲线分占两侧，右上两条识别链分别占一行，左下由交通时程和网格重建上下分带，右下由猫道、挠度和回路占据主体。左下两带之间的留白用于隔开两个独立案例。",
+      "reference": "SAM 图 1",
+      "reference_evidence": "同宽下，SAM 单行约高 38 mm。左侧由提示示例、输入照片和掩膜输出填充，中间编码器之间的空白容纳连接，右侧循环和数据集块之间的留白分开两种信息。",
+      "judgment": "本稿第一眼比 SAM 更高，四个顶部粗标题也更显眼。四面板的新增高度主要由并行案例和反馈路径使用，有效信息占位与各面板任务相称。",
+      "countercheck": "检查了最可能显空的左下两案例之间，以及右下输入清单下方。前者形成两条独立阅读带，后者为状态分支与回接留位，均未形成明显失衡的空框。"
+    },
+    {
+      "criterion_id": "L2",
+      "name": "布局合理性",
+      "status": "达标",
+      "candidate_evidence": "整体为 2×2，编号按行排列。左上从梁墩向右读至挠度曲线，右上和左下各有两条独立的横向阅读带，右下以猫道为主体，沿右侧向下读至挠度，再向左读到校核状态。四个面板之间没有跨栏连接。",
+      "reference": "SAM 图 1",
+      "reference_evidence": "SAM 从左至右并列任务、模型、数据三个面板。左侧任务由下方提示与图像汇入模型并向上出结果，中间架构向上汇聚，右侧数据引擎用环路组织。",
+      "judgment": "本稿的并列关系可从独立面板和各自的工程主体辨认，面板内部也随案例采用横向路径、上下分带或局部回路。",
+      "countercheck": "检查了按列误读的可能。左上监测图与左下交通输入既无对齐的接口，也无跨面板连线，编号和各自标题支持按行阅读。"
+    },
+    {
+      "criterion_id": "L3",
+      "name": "边距与间距",
+      "status": "需改",
+      "candidate_evidence": "在约 150 mm 等宽下，本稿四边有可见外边距，左右栏之间白缝清楚。垂直分行较紧，(b) 底部的「joint」「sound」第二行贴近 (d) 标题。面板内，(d) 右下的「Deflection」与挠度线可分辨，但「Revise geometry」下沿靠近红色回线。",
+      "reference": "SAM 图 1",
+      "reference_evidence": "SAM 左右边缘留有窄白边，三个横向面板之间有连续白带。左侧提示与图像标签、中部输入标签下方各有净空，底部三个分面标题有共同基线。中面板输入箭头虽出框，仍与底部标题分开。",
+      "judgment": "本稿外边距和横向分栏足以分组。右栏的上下分行净空偏紧，削弱了 (b) 末端标签与 (d) 起始标题之间的分隔。应优先增大此处净空，再拉开右下反馈标签与回线的距离。",
+      "countercheck": "检查左栏是否同样拥挤。左上警报块与左下标题之间的净空更明显，因此主要问题定位在右栏分行和右下反馈局部。"
+    },
+    {
+      "criterion_id": "S1",
+      "name": "配色",
+      "status": "达标",
+      "candidate_evidence": "白底覆盖全画布，四个面板均无整块底色。(b) 的 Bayesian matching 与 (d) 的 Code check 使用局部淡黄操作底，淡绿、淡红标出结果状态，蓝灰主要覆盖梁、道路、车辆和网格等对象。常见叠层是白画布上的局部底块或对象填充，车辆叠在道路、网格面叠在线框内均有工程含义。第一眼主要看到深色标题、工程图形和曲线。",
+      "reference": "SAM 图 1",
+      "reference_evidence": "白底贯穿画布。左面板用局部淡黄 model 块，中面板用覆盖架构主体的浅黄色组底，内部再叠橙色解码器、紫色提示编码器和绿色图像编码器。右面板只有局部模型、数据节点及数据集底块。照片、编码器和数据集示例仍易定位。",
+      "judgment": "本稿的填色集中在操作、结果和技术对象上，面板分组已经由对齐和留白承担。局部底色有编码用途，大面积填色或多层叠色均未主导整图。",
+      "countercheck": "检查最容易产生卡片堆叠感的 (d)。计划、分析、校核和状态色块分散在白底上，猫道、挠度和回线仍保有独立轮廓，未形成覆盖整面板的色层。"
+    },
+    {
+      "criterion_id": "S2",
+      "name": "框样式",
+      "status": "达标",
+      "candidate_evidence": "四个面板靠留白分组。(b) 的道路输入、WIM 输入和交通图以细直角轮廓界定各自对象，操作块为浅色矩形，未另套外框。(d) 的猫道及挠度以对象轮廓表现，回线沿面板外缘连接。",
+      "reference": "SAM 图 1",
+      "reference_evidence": "左侧提示样例用细直角框并由括线归组，中部浅黄直角组框包围三个模块，右侧数据节点和数据集用圆角轮廓区分。组框、模块框与照片的边界可辨。",
+      "judgment": "本稿的边界分别用于界定输入、操作或工程对象。四面板无需外围组框，现有框体的视觉重量未压过工程图形。",
+      "countercheck": "检查了右上重复出现的道路矩形和右下多块操作底。道路边线界定具体图示，操作底未额外加重描边，未出现无技术含义的套框。"
+    },
+    {
+      "criterion_id": "S3",
+      "name": "字体与标签",
+      "status": "需改",
+      "candidate_evidence": "四个顶部标题统一使用近黑粗体无衬线字，是同宽总览中最醒目的文字；(a) 的「Threshold alert」也有加粗。普通标签多贴近对象，但 (b) 的「Expansion joint」「Impact sound」上下两行加重了行间拥挤，右上交通图的 W₁、W₂ 下标比常规标签更细小。",
+      "reference": "SAM 图 1",
+      "reference_evidence": "SAM 的分面标题位于底部，主要加粗 Task、Model、Data 等角色词及部分关键词。输入标签贴近提示例图和图像，中部编码器文字居框，右下数据集只对关键数量加粗。",
+      "judgment": "本稿标签大多可定位，但整行粗标题使第一眼重心偏离工程图形。应降低分面标题权重，并在约 150 mm 出图中复核右上权重下标和右栏跨行标签的净空。",
+      "countercheck": "检查了挠度、时程、猫道及交通图等主要标签，均可定位到对应对象。因此问题主要是标题层级与少数局部标签，实际出版样张中的细字表现仍未核验。"
+    },
+    {
+      "criterion_id": "C1",
+      "name": "内容完整性",
+      "status": "达标",
+      "candidate_evidence": "(a) 画出编码靶标、相机、挠度曲线、预设限值和警报，对应正文第 19–21 段。(b) 画出轨迹与 WIM 匹配、带权重的交通图，以及伸缩缝冲击声与状态识别，对应第 25–28 段。(c) 由实测轨迹生成时程，并画出骨料图像、GAN、掩膜、TripoSR 和网格，对应第 36–38 段。(d) 由工程文件和规范进入猫道建模、分析及规范校核，对应第 48 段。",
+      "reference": "SAM 图 1",
+      "reference_evidence": "左侧以具体提示、图像和掩膜交代输入输出，中部展开编码器和解码器，右侧同时给出数据循环和数据集实例。",
+      "judgment": "四个范式都画出了可辨认的工程对象、动作和结果，代表案例与正文对应。时程、网格和初步猫道验算的画法符合概述图的详略层级。",
+      "countercheck": "复核了两处容易被误解的概括。伸缩缝的 Normal / Faulty 是级联流程的最终状态，图中没有把它写成级联内部的全部类别。猫道的 Within limits 紧邻 Code check，只指图示校核结论，未宣称完成桥梁整体安全验证。"
+    },
+    {
+      "criterion_id": "C2",
+      "name": "箭头与技术逻辑",
+      "status": "需改",
+      "candidate_evidence": "(a) 靶标跟踪进入挠度图，红线从阈值高度转向警报，但与虚线限值等高相接，触发线起点容易被读成限值本身。(b) 两路输入明确汇入 Bayesian matching；下排伸缩缝与冲击波形相邻，声源至波形的关系由邻接表达，波形之后的分类链有明确箭头。(c) 两条主链分别抵达时程和 3D 网格。(d) 挠度流向 Code check，超限红线确实回到猫道模型右端。",
+      "reference": "SAM 图 1",
+      "reference_evidence": "左侧提示括线和图像箭头分别进入模型，模型再输出掩膜。中部两编码器的箭头明确止于解码器。右侧 annotate 与 train 以相反方向连接 model 和 data，数据集关联另用虚线。",
+      "judgment": "(c) 的生成链和 (d) 的超限回路与正文一致，范式之间也没有伪造必经的数据流。优先明确 (a) 警报连接的起点，让它从测量值达到或越过预设限值的判定处接出，并与限值线区分。",
+      "countercheck": "追踪了最可能支持通过的红色标记与警报线。标记位于曲线和限值交会附近，足以提示事件，但连接在标记右侧仍沿阈值高度延伸后才下折，起点歧义仍在。另核对 (b) 的声源识别链与 (d) 的回接方向，未发现与正文相反的连接。"
+    }
+  ],
+  "runtime": {
+    "model": "gpt-6.2-sol",
+    "accepted_tier_setting": "ultrafast",
+    "thread": "01a22fde-4ca5-7e41-9a1f-7c0ce2b0acec",
+    "confirmed_inputs": [
+      "/workspace/scratch/dsh-harness-consensus.aKaDVr/candidate.png",
+      "/workspace/scratch/dsh-harness-consensus.aKaDVr/references/参考图/01-Segment-Anything-ICCV2023-Fig1.png",
+      "/workspace/scratch/dsh-harness-consensus.aKaDVr/references/参考图/02-Latent-Diffusion-CVPR2022-Fig3.png"
+    ],
+    "inline_text_sources": [
+      "/workspace/scratch/dsh-harness-consensus.aKaDVr/SKILL.md",
+      "/workspace/scratch/dsh-harness-consensus.aKaDVr/user-task.txt",
+      "/workspace/scratch/dsh-harness-consensus.aKaDVr/references/样式说明.md",
+      "/workspace/scratch/dsh-harness-consensus.aKaDVr/manuscript.txt"
+    ]
+  }
+}

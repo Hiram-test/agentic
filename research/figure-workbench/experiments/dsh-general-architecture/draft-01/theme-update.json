@@ -1,0 +1,20 @@
+{
+  "title": "A General Architecture for Bridge Engineering Intelligence",
+  "claim": "Across design, construction, and maintenance, bridge engineering intelligence connects observations and project records to task-specific representations and structural calculations. Engineering objectives and applicable requirements guide model setup and evaluation. The resulting evidence informs engineering decisions and, where needed, model revision or further checks.",
+  "paragraphs": [
+    7,
+    10,
+    15,
+    19,
+    23,
+    31,
+    39,
+    41,
+    43,
+    45,
+    48,
+    50,
+    55
+  ],
+  "caption": "Figure 1. A general architecture for bridge engineering intelligence in design, construction, and maintenance. Observations and project records are encoded in task-specific representations that supply inputs to engineering models and calculations. Applicable specifications, code provisions, and assessment criteria guide model setup and engineering checks. Calculated results or directly derived indicators support decisions. Intermediate findings can prompt model revision or additional checks. Rule-based checks, discriminative inference, generative modeling, and agentic coordination can be selected and combined according to the engineering task."
+}

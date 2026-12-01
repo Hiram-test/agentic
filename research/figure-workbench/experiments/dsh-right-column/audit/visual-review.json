@@ -1,0 +1,68 @@
+{
+  "fullness": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 整图以绿色 Latent Space 和其中的去噪模块为重心，左侧 Pixel Space 与右侧 Conditioning 分担两端的视觉重量。底部走线和图例各占一条可辨区域。",
+    "candidate_observation": "四个主框沿画面中部连续铺开。上左图例平衡上右要求框，右下决策框与中下反馈相呼应。桥梁示意、表征、建模及证据与限值比较均有图示。左下输入框下方是最明显的无功能空区，反馈下方及右上方的部分留白承担折线、端口与标签。",
+    "difference": "成图上下分布比样图更不对称，右侧叠放约束、校核和决策，左下较疏。主排仍占画布宽约 95%，重心由中部主线稳定，空区未割裂读序。框内逐项检查中，右侧局部净空另见 spacing。",
+    "test": "先查看 fullness.png 两张保留四周边界的等宽整图，再核对 150 × 77 mm PDF。主框最左、最右分别距画布边 4 mm，主排 y=24–57 mm，决策框底边距画布底边 4 mm。期刊实排版心未提供，按当前 150 mm 成品画布比较。",
+    "overall_balance": "pass",
+    "overall_evidence": "样图由中央大区统领左右分区，底部有连续图例和跨区走线。成图由横贯画面的四框主排统领，上行由左侧图例和右侧要求框分担，下行由中部反馈和右侧决策占用。成图左下空区较大、重心稍偏右，上下空隙多数服务走线和说明。四框之间的连续轴线和宽度覆盖足以维持整体平衡。"
+  },
+  "module_alignment": {
+    "status": "pass",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png 图 1(b) 的两个异高编码器共用下沿，各自按竖轴接入横跨两者的解码器。解码器与父框共用中轴并向上输出。",
+    "candidate_observation": "主排依次为 Bridge Inputs、Representations、Models & Computation、Engineering Checks，上沿 y=24 mm、下沿 y=57 mm、水平中轴及三段主箭头均为 y=40.5 mm，偏移为零。右列 Engineering Checks 与 Decision Support 共用 x=115、146 mm 两侧边和 x=130.5 mm 中轴，下行箭头共轴。跨列 Objectives & Requirements 覆盖 Models & Computation 与 Engineering Checks，共用组合外缘 x=73、146 mm，框中轴 x=109.5 mm 对准组合中轴。其 Model setup 入口在模型中轴 x=91.5 mm，Criteria 入口在 x=124 mm，较校核中轴左移 6.5 mm。校核顶部的 Direct indicators 入口在 x=141 mm，较中轴右移 10.5 mm。两个入口分置以区分约束与直达信息。其余主框无同列框。上左图例左缘与输入框左缘相应。",
+    "difference": "样图用同底异高编码器形成横向组合，成图主排等高共轴，右列和跨列框各有共同边。校核顶边的两端口分置，下行决策仍保持中轴。改前决策框左缘内缩 4 mm，下行线轴偏右 2 mm，两处偏移已消失。",
+    "test": "查看 module_alignment.png 共同边，并用整图补查局部裁切之外的 Decision Support。对照同尺寸改前改后图及源几何，核对主排、右列、跨列外缘和各实际入口。"
+  },
+  "inside_alignment": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 的去噪框标题水平居中，左右蓝色块形成镜像，四个 Q/K/V 小块沿共同水平带排布。",
+    "candidate_observation": "Representations 和 Models & Computation 各有三行，标题在框中心，三行图示共享图示列，三行文字分别齐起点。图标和对应标签按行视觉居中，图形自身轮廓略有变化。整图中 Bridge Inputs 两组图文沿框中轴，Engineering Checks 的 Evidence 与 Limit 处于同一水平带并居于对应标记上方，底部标签居中。要求框和决策框的标题与副行均按各自框中轴排布。",
+    "difference": "样图以并排同层操作块建立共同基线，成图以两列图文和逐行对位实现同级可扫读性。图示列的实心节点与线形轮廓形成自然的可见边界差异，标题、图示与标签可辨。",
+    "test": "在 inside_alignment.png 顺看两框各三行图标列、文字起点和行中心，再用整图补查其余四框。以成品字形和图示轮廓确认组内位置。"
+  },
+  "spacing": {
+    "status": "revise",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 右边 Conditioning 自成一列，与 Latent Space 之间保留白缝，底下跨区线使用独立高度。部分内部标签有重叠，外侧边界仍清楚。",
+    "candidate_observation": "主排三个组间通道各宽 5 mm，校核到决策的垂直通道高 7 mm。校核框标题与底行的可见左右内隙约 1.2 mm。右侧直达线从要求框外侧折回，线中心离框右侧 2.5 mm，距成品右边仅 1.5 mm。右下修订反馈竖线与决策框左侧扣除笔画后约 1.75 mm，距 Repeat analysis 字形约 1.4 mm。输入框下方大块空白只部分邻接反馈通道。",
+    "difference": "右下改后框、线和字仍能分辨。右上直达线把外缘走线余量压至全图最小，校核框长标题和底行也比主排其他框更贴边，缩印时局部偏紧。左下无功能空区与右侧拥挤并存。",
+    "test": "在 spacing.png 查右侧外缘、校核框内隙及右下反馈，结合整图辨认各空隙的用途。以 150 mm PDF、源坐标和 1359 px 成图估算距离，成品画布边界作为当前可查的外缘基准。"
+  },
+  "module_connections": {
+    "status": "pass",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png 图 1(b) 编码器通过各自垂直端口进入解码器，解码器沿中轴向上离框。连接在模块间空隙中可连续追踪。",
+    "candidate_observation": "要求框底部两条短竖线分别接入模型和校核顶边，模型到校核从两框侧边中点直连，校核从底边中心到决策顶边中心直连。校核底边另在 x=119、126 mm 引出两路反馈，和 x=130.5 mm 的决策出口分开。成图底部各折线走向框外，未穿过决策框。",
+    "difference": "与样图的局部直线端口相近，右下决策改后与校核同轴且保留独立反馈走廊。右上直达支路的整体绕行及语义问题见 arrow_flow。",
+    "test": "在 module_connections.png 逐条追到实际框边，用整图补查裁切外的回线终点。对照同尺寸改前改后图，确认决策框拉齐后相邻反馈、文字和箭头仍可追读。"
+  },
+  "arrow_flow": {
+    "status": "revise",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 的底部跨区路线由 Conditioning 接近 switch 后分接相关节点，黑实线和灰虚线用不同样式表达连接，箭头按实际操作入口收束。",
+    "candidate_observation": "主线四框向右，校核向下到 Decision Support。要求向下分接 Model setup 与 Criteria。Direct indicators 从表征顶边上行，绕过要求框右侧再入校核。实线 Candidate input 从计算底边折回表征，虚线 Repeat analysis 从校核返回计算，虚线 Revise model 从校核折回表征。当前右下三路未交叉，线型与左上图例相符。",
+    "difference": "直达线约有 101.5 mm 的顶部横走并绕过要求框，读者须跨较长距离追到校核。Revise model 的箭头实际落在表征框，图上未交代修订的是表征，还是经表征再触发模型修订。正文支持用中间结果调整任务和以设计要求生成方案，但现有摘要性论述不足以唯一确定每条返回的触发条件。Candidate input 的回流方向可追踪，是否指把生成方案重新表征仍需文字确认。 另有交付前须处理的正文对应差异。当前稿件第 12、14 行仍把图 1 描述为四范式的演进和 (a)–(d) 分图，与本图的通用架构及实际结构不符。",
+    "test": "从 arrow_flow.png 的下部三个返回箭头逆向追溯起点，再在整图查所有前向箭头、顶部绕行和图例。用稿件第 10、15、50、55 行核对通用信息到计算、评估和行动链，逐条区分可见路径与仍需定稿确认的语义。"
+  },
+  "color": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 用粉红、浅绿和浅灰标示三大区域，蓝色和橙色区分内部对象，文字多为黑色或近黑色。",
+    "candidate_observation": "主排按浅蓝、浅绿、浅紫、浅黄区分输入、表征、模型和校核，图示用对应的较深色，边框与标题及标签在近黑色范围。要求框为中性浅灰，决策框为浅蓝灰。主箭头深灰，条件箭头蓝灰，虚线同时编码回路性质。",
+    "difference": "成图用较低饱和度及较少的内部色块，仍能辨认类别与工程动作。输入和决策的浅蓝近似，两者通过首末位置、名称和箭头清楚分开。未见连续数据色标或装饰性渐变。",
+    "test": "在 color.png 逐框核对底色、图示和标题，结合整图检查要求、决策及两类走线。校核图为证据相对限值的位置示意，图中未声明数值映射。"
+  },
+  "style": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 通过去噪框标题、细描边、重复 Q/K/V 块和箭头形成层次，具体运算对象有形状或标记。",
+    "candidate_observation": "Models & Computation 用近黑粗体标题、细矩形框及常规近黑行标签。结构网格、预测曲线及备选轮廓分别对应三项操作。整图中桥梁、测点及限值示意同样有可说明的工程作用。PPTX 含原生分组、形状和文本，包内未见媒体文件。",
+    "difference": "样图展开去噪运算，成图用简图表达通用能力，标题与正文层次在 150 mm 等宽对照下仍清楚。未见样图库图片或第三方标志直接复用。出版方实排样张和外部授权文件未提供。",
+    "test": "在 style.png 检查三行图标、标签及细框，再查整图中较细的图例、预测虚线与反馈。对照 PDF 画幅及 PPTX 包结构核对可编辑对象，未进行期刊实排测试。"
+  },
+  "fill_hierarchy": {
+    "status": "pass",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png 图 1(b) 的白底上有一个浅黄父框与浅黄描边，内部橙色解码器、浅紫提示编码器和浅绿图像编码器各有描边与填充，输入输出箭头穿过父框边界。",
+    "candidate_observation": "白底上并列浅绿表征、浅紫模型和浅黄校核，边界均由细深灰描边表示。浅灰要求框是独立上游模块，横跨两个目标框并通过两条箭头接入。表征和模型内部由同色图标与文字成行分组，校核内部由证据、限值与比较线组成，均直接使用对应父框底色。",
+    "difference": "样图的嵌套子框表示分别具有进出端口的独立运算。成图的框内行表示对象或能力，采用图文组即可区分，对应其通用架构任务。上方要求框的独立底色也与其约束角色相符。",
+    "test": "在 fill_hierarchy.png 同时检查外白底、父框填色、可见描边、内部分组及要求框和目标框之间的白缝。核对任务简述与样式说明后，未发现影响层级且两者均无依据的填充差异。",
+    "unsupported_difference": false
+  }
+}

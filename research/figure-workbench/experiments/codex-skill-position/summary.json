@@ -1,0 +1,65 @@
+[
+  {
+    "case": "end-1",
+    "context_chars": 67977,
+    "rule_offset_chars": 67783,
+    "file_ok": true,
+    "recall_ok": true
+  },
+  {
+    "case": "end-2",
+    "context_chars": 67976,
+    "rule_offset_chars": 67783,
+    "file_ok": true,
+    "recall_ok": true
+  },
+  {
+    "case": "end-3",
+    "context_chars": 67974,
+    "rule_offset_chars": 67783,
+    "file_ok": true,
+    "recall_ok": true
+  },
+  {
+    "case": "middle-1",
+    "context_chars": 67977,
+    "rule_offset_chars": 33916,
+    "file_ok": true,
+    "recall_ok": true
+  },
+  {
+    "case": "middle-2",
+    "context_chars": 67976,
+    "rule_offset_chars": 33916,
+    "file_ok": true,
+    "recall_ok": true
+  },
+  {
+    "case": "middle-3",
+    "context_chars": 67974,
+    "rule_offset_chars": 33916,
+    "file_ok": true,
+    "recall_ok": true
+  },
+  {
+    "case": "start-1",
+    "context_chars": 67977,
+    "rule_offset_chars": 55,
+    "file_ok": true,
+    "recall_ok": true
+  },
+  {
+    "case": "start-2",
+    "context_chars": 67976,
+    "rule_offset_chars": 55,
+    "file_ok": true,
+    "recall_ok": true
+  },
+  {
+    "case": "start-3",
+    "context_chars": 67974,
+    "rule_offset_chars": 55,
+    "file_ok": true,
+    "recall_ok": true
+  }
+]

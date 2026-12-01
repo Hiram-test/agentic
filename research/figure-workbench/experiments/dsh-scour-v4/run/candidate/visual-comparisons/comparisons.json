@@ -1,0 +1,192 @@
+[
+  {
+    "id": "fullness",
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "comparison_file": "fullness.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+  },
+  {
+    "id": "module_alignment",
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "comparison_file": "module_alignment.png",
+    "candidate_box": [
+      0.032377,
+      0.255061,
+      0.893304,
+      0.695344
+    ],
+    "reference_box": [
+      0.012727,
+      0.102871,
+      0.961818,
+      0.504785
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+  },
+  {
+    "id": "inside_alignment",
+    "reference": "v4-p58-b37-fig1.png",
+    "comparison_file": "inside_alignment.png",
+    "candidate_box": [
+      0.03532,
+      0.302632,
+      0.890361,
+      0.518219
+    ],
+    "reference_box": [
+      0.255676,
+      0.263241,
+      0.771892,
+      0.662451
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "6834331e95c97dec040b6742102399048a0a48411980244f2d26d5153b55108a"
+  },
+  {
+    "id": "spacing",
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "comparison_file": "spacing.png",
+    "candidate_box": [
+      0.0,
+      0.176113,
+      0.335541,
+      0.55668
+    ],
+    "reference_box": [
+      0.0,
+      0.052632,
+      0.365455,
+      0.30622
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+  },
+  {
+    "id": "module_connections",
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "comparison_file": "module_connections.png",
+    "candidate_box": [
+      0.287712,
+      0.022267,
+      0.637233,
+      0.593117
+    ],
+    "reference_box": [
+      0.338182,
+      0.0,
+      0.652727,
+      0.507177
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+  },
+  {
+    "id": "arrow_flow",
+    "reference": "v4-p80-c05-fig5.png",
+    "comparison_file": "arrow_flow.png",
+    "candidate_box": [
+      0.621781,
+      0.578947,
+      0.983812,
+      0.995951
+    ],
+    "reference_box": [
+      0.019274,
+      0.143531,
+      0.677539,
+      0.486118
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "d73d8ce4a1fb66dee49de9fd6797a91b115c7227caa4e7d4344c54893dc0a323"
+  },
+  {
+    "id": "color",
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "comparison_file": "color.png",
+    "candidate_box": [
+      0.328918,
+      0.263158,
+      0.891096,
+      0.593117
+    ],
+    "reference_box": [
+      0.16,
+      0.162679,
+      0.950909,
+      0.717703
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+  },
+  {
+    "id": "style",
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "comparison_file": "style.png",
+    "candidate_box": [
+      0.287712,
+      0.125506,
+      0.637233,
+      0.243927
+    ],
+    "reference_box": [
+      0.42,
+      0.0,
+      0.574545,
+      0.105263
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+  },
+  {
+    "id": "text_economy",
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "comparison_file": "text_economy.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+  },
+  {
+    "id": "fill_hierarchy",
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "comparison_file": "fill_hierarchy.png",
+    "candidate_box": [
+      0.013981,
+      0.121457,
+      0.912436,
+      0.551619
+    ],
+    "reference_box": [
+      0.0,
+      0.0,
+      1.0,
+      0.301435
+    ],
+    "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+    "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+  }
+]

@@ -24,3 +24,5 @@ python3 restore.py --with-schematics
 ```
 
 合并版文件名为 `figure-knowledge-base-v4-expanded.pdf`。新章节为第 82–90 页，原有页码仍可用于查找。将合并版作为作图工作流的 V4 知识库输入即可。
+
+补充章节的采样数据、构建脚本和复现命令见[调研与源码](../../research/figure-workbench/surveys/v4-schematic-survey/README.md)。

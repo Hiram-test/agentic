@@ -1,0 +1,42 @@
+{
+  "accepted": false,
+  "package": "/workspace/scratch/dsh-frame-rerun.pyowRY/candidate",
+  "checks": [
+    [
+      "fullness",
+      "pass"
+    ],
+    [
+      "module_alignment",
+      "pass"
+    ],
+    [
+      "inside_alignment",
+      "pass"
+    ],
+    [
+      "spacing",
+      "pass"
+    ],
+    [
+      "module_connections",
+      "pass"
+    ],
+    [
+      "arrow_flow",
+      "revise"
+    ],
+    [
+      "color",
+      "pass"
+    ],
+    [
+      "style",
+      "pass"
+    ],
+    [
+      "fill_hierarchy",
+      "pass"
+    ]
+  ]
+}

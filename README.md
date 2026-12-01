@@ -1,5 +1,17 @@
 # agentic
 
+## 科研作图、DSH 与 Codex
+
+从 [科研作图工作档案](research/figure-workbench/README.md)可查维护版代码、历史实验、可编辑图稿、复现资料和逐文件清单。
+
+| 任务 | 入口 |
+| --- | --- |
+| 用 DSH 调用 Codex，画主图并按样图审改 | [运行说明](skills/academic-figure-review/workflow/README.md) · [审改 Skill](skills/academic-figure-review/SKILL.md) |
+| 查看 DSH 运行时改动和原生循环验证 | [源码改动与对照实验](skills/academic-figure-review/DSH-CHANGES.md) |
+| 查看作图与稿件审改 Skill | [作图](skills/academic-figure-design/SKILL.md) · [接入 Codex](skills/dsh-codex-ultrafast/SKILL.md) · [Word 审改](skills/dsh-bridge-review-loop/SKILL.md) |
+| 查看框架主图、对象表达和小示意 | [作图知识库 V4](release/figure-knowledge-base-v4/README.md) · [新增画法及原图](release/figure-knowledge-base-v4/SCHEMATIC-REFERENCES.md) |
+| 查看历史结果、脚本及原件归属 | [实验索引](research/figure-workbench/README.md#实验与图件) · [逐文件清单](research/figure-workbench/INVENTORY.tsv) |
+
 ## 猫道静力复核
 
 已核对的六工况 INP、配套对照表与计算结果统一放在 [猫道静力固定入口](source-inputs/catwalk-static-20260826/README.md)。后续复核请从此处读取，并核验 SHA256SUMS；不要混用 model 仓库旧版同名 INP。

@@ -1,0 +1,68 @@
+{
+  "fullness": {
+    "status": "revise",
+    "overall_balance": "revise",
+    "overall_evidence": "同宽整图中，Latent Diffusion 以占主导的中央绿色区建立重心，两侧模块支撑，上层过程、中央运算和底部图例各占明确区域。成图的视觉重量集中在中部主排及右侧上下两端，左侧高框单独上伸。顶部折线和底部反馈、左下图例所需的通道均有功能，但 Bridge Inputs 右侧至约束框左侧、主排上方留下较大空区，底部中央在反馈标签以下仍有连续空带。第一优先重排主模块与上方约束、下方输出及反馈通道，缩小两处空带。",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 完整图中，绿色主区横跨中部，左侧输入输出区和右侧条件区靠近主体，底边空间用于图例及回线。",
+    "candidate_observation": "完整成图从 x≈36 到 1322 展开，最高走线 y≈36，底边输出 y≈684。主排集中在 y≈226–516，左侧输入上伸至 y≈72，上方约束集中在中右，输出独占右下角。",
+    "difference": "外围四侧最小余量相近，主要差距在主体包络内部的空间分配。顶端通道内只有 Direct indicators 折线和标签占用部分面积，底部中段的留白在最后一行反馈文字下继续延伸。",
+    "test": "以 fullness.png 两幅保留四边的完整图同宽比较，再核对原图像素坐标。出版宽度和指定版心未提供，物理距离未核验。重排后用同宽整图复查主体分布及全部外侧走线。"
+  },
+  "module_alignment": {
+    "status": "revise",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png 的 SAM 面板中，两编码器底沿共线而顶沿错开。横跨两列的解码器左右沿与两编码器组合外缘近齐，两条竖线分别对准编码器轴线。",
+    "candidate_observation": "原图像素约值。Representations、Models & Computation、Engineering Checks 的上沿 y=226、下沿 y=516、阅读轴 y=371 共线。Bridge Inputs 下沿与主排齐，顶沿高 154 px，框中轴 y=294 比输出轴高 77 px，输出对准主排阅读轴。Objectives & Requirements 跨 Models 和 Checks，左沿 x=661 齐，右沿 x=1150 比组合右沿内收 172 px，中心 x≈906 比组合中心 x≈992 左偏 86 px。Model setup 端口 x=824 与 Models 中轴相接，Criteria x=1114 和 Direct indicators x=1259 分居 Checks 中轴 x=1177 两侧，相差约 −63 与 +82 px。Checks 和 Decision Support 左沿 x=1032、右沿 x=1322、中轴及共用端口 x=1177 都齐。Representations 与 Checks 顶沿齐，Direct indicators 从前者偏左约 23 px 的顶端出发，进入后者右侧端口。底部 Candidate input 从 Models 偏左约 100 px 出发、进入 Representations 中轴右方约 95 px。Repeat analysis 从 Checks 偏左约 127 px 进入 Models 中轴右方约 54 px。Revise model 从 Checks 偏左约 72 px 进入 Representations 中轴左方约 60 px。左下图例两排箭头同起点 x≈36，与 Bridge 左沿齐，两行文字同起点 x≈109。",
+    "difference": "主排、右侧纵列和图例对齐。输入高框容纳两组桥梁输入，偏轴出口维持主线直通。底边偏置把反馈入口和输出通道分开。跨列约束框右沿明显内收，空出的右侧承载 Direct indicators，但当前框和下方两列的覆盖对应偏弱。",
+    "test": "结合 module_alignment.png 和完整成图逐组对照上沿、下沿、左右沿、中心及端口。重排时以 Models 入口和 Checks 双入口的位置复核约束框跨度，并维持输出列的共轴及反馈分流。"
+  },
+  "inside_alignment": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 的 U-Net 标题居中，四个 Q/K/V 子块同排，子块上、下沿基本一致，两侧楔形相向排列。",
+    "candidate_observation": "Representations 标题居中，三行图标保持同一列的占位，文字从 x≈423 开始。Models 三行紫色图示及文字分别共列，文字由 x≈768 起。Bridge 的上下两组图示和标签围绕 x≈154 排布。Checks 的 Evidence 和 Limit 在同一水平位置，各自靠近标记，结果标签居中。顶部约束框和底部输出框的标题与副标题各自共用框中轴。图例两行的线样和标签各自成列。",
+    "difference": "样图用同形子块的边缘表达同级，成图用图示列与文字列组织不同形状的条目。Representations 的网络节点轮廓比上两行略内缩，重复文字起点和居中标题仍建立清楚的对齐。",
+    "test": "在 inside_alignment.png 对照框内可见字形与图示轮廓，再用完整成图查看各框的内容轴和图例两列。"
+  },
+  "spacing": {
+    "status": "revise",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 左侧红绿框紧邻，中间间隔约 8 原图 px，短水平线跨隙，图例在框下另占一行，底部标注仍和外沿分开。",
+    "candidate_observation": "在 1359 px 原图上，外缘左、顶、右、底约 36、35、37、32 px，主排三处间隔均约 45 px，容纳主线箭头。Bridge 下缘至第一条图例箭头中轴约 45 px。Models 标题与首行长标签接近右沿，Structural analysis 右端净空约 10 px。Decision Support 的 Alert or action 字形底至框底仅约 6 px。底部中央另有未被走线或图例占用的空带。",
+    "difference": "主排间隔和左下图例区有明确用途。输出框内底垫偏紧，与外围及底部中央的宽松空间并存。Models 右侧内垫也小于其左侧图示的约 20 px 内垫。",
+    "test": "在 spacing.png 看画布左沿、跨框箭头、框内图文与图例距离，再从整图估量右侧和底部局部净空。出版宽度未提供，记录原图 px。重排后按实际报送宽度量输出副标题与边框净空。"
+  },
+  "module_connections": {
+    "status": "revise",
+    "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png 的两个编码器以各自的竖直短线进入解码器底边，箭头与内部文字分开。",
+    "candidate_observation": "Bridge → Representations → Models → Checks 三段穿过各约 45 px 框间走廊。Objectives 分别以竖线入 Models 和 Checks。Representations 顶沿的 Direct indicators 沿顶部折返至 Checks 右上端口，顶部横段约 815 px。Checks 向下居中接 Decision Support。Models 底部发出 Candidate input 到 Representations。Checks 底边左侧两个分开端口发出 Repeat analysis 到 Models 及 Revise model 到 Representations，进入各自底边。",
+    "difference": "两条约束线与样图同样采用各自的直入端口。Direct indicators 的长跨越拉高上部包络。下方最长虚线距离 Candidate input 和 Repeat analysis 的标签底部约 14 px，两反馈出口只隔约 55 px，形成比外围更紧的通道。",
+    "test": "先看 module_connections.png 的入线与字框净空，再在整图追查十条模块间连接的出口和入口。重排时比较独立上方通道的长度，并复核两个 Checks 顶端入口、三个底部出口及其邻线。"
+  },
+  "arrow_flow": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 的 U-Net 局部以黑色实箭头区分连接，以浅灰虚箭头区分跳连，反向箭头和回折线的终点可见。",
+    "candidate_observation": "下方 Candidate input 为向左折返后向上实箭头。Repeat analysis 与 Revise model 分别用短、长虚线折返并向上入框。Checks 至 Decision Support 的粗实箭头向下，和两条虚线分开。整图还可见三条向右主线和三条向下顶端入线。桥梁小图内三个蓝色箭头均向下指示作用方向，与框间箭头分属图示和流程。",
+    "difference": "两图都可凭线型和箭头头部追踪方向。成图的底部折返没有线线交叉，有单独的线段及文字对应关系。Direct indicators 的长度在连接项记录。",
+    "test": "在 arrow_flow.png 从箭尖回溯各折返起点，再用整图核对图例和裁切外端口。箭头业务含义与原文的一致性缺少原文依据。"
+  },
+  "color": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 用浅绿主区、蓝色楔形、浅橙注意力块及深色文字区分对象类别和层次。",
+    "candidate_observation": "Representations 用淡青底配深青图示，Models 用淡紫底配深紫图示，Checks 用浅黄底配棕色阈值刻度。约束框浅灰，输入与决策框浅蓝。标题和条目近黑，主线和反馈的区别还由粗细、实虚和箭头表达。",
+    "difference": "成图色彩分配到同级功能区及对应图示，样图在嵌套层中用更饱和的色块。成图的浅色底保持文字层级，阈值图使用线和标记表达，未见无数值映射的渐变。",
+    "test": "以 color.png 核对青、紫两框底色及对应图示线色，再查看整图中的黄、灰、蓝框和黑色文字。"
+  },
+  "style": {
+    "status": "unverified",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 的 U-Net 区有居中的深色标题、细外框和较强的图形轮廓，Q/K/V 使用清楚的符号字形。",
+    "candidate_observation": "Models 采用粗体近黑标题、常规近黑标签、细紫色图示和细深灰矩形边。三行长标签在提供的同宽比较中可读，预测线的细虚段仍可识别。整图标题、标签和线型图例的视觉权重有区分。",
+    "difference": "成图依赖小型细线图示和较长文字，样图依赖更大的图形和短符号。成图的相对层级可见，细线和小字在最终缩印时的表现待核验。",
+    "test": "查看 style.png 和 fullness.png 的实际显示字形，并检查长标题与细线。缺少报送宽度、出版规格和 PPT 源件，字号实值、最终缩印、对象分组和可编辑性均未核验。"
+  },
+  "fill_hierarchy": {
+    "status": "pass",
+    "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png 为白色画布。浅绿圆角外框界定 Latent Space，内部同系边框界定 U-Net，再用浅蓝楔形与浅橙小框区分更深一层。右侧 Conditioning 用浅灰外框和多色内部标签表达容纳关系。",
+    "candidate_observation": "近白画布上，约束为浅灰独立矩形，Representations、Models、Checks 分别为浅青、浅紫、浅黄的同级深灰矩形外框。内部通过同列的图标文字、阈值标记和结果标签分组。顶部约束通过箭头作用于两个框，未画成包围它们的父框。",
+    "difference": "样图使用区域、内部运算组和小功能块的多层填充。成图以一层模块底色和框内图文行表达平级条目，约束关系由定向连线表达。可见结构支持这种层数差异。",
+    "test": "在 fill_hierarchy.png 比较画布、框面、外轮廓及两图的内层分组，再用整图核对约束框与其他模块的关系。未见影响层级且缺少可见结构依据的填充差异。",
+    "unsupported_difference": false
+  }
+}

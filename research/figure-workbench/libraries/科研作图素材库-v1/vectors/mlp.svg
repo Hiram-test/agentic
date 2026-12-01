@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72">
+<polyline points="38.00,25.00 80.00,15.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="38.00,25.00 80.00,35.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="38.00,25.00 80.00,55.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="38.00,46.00 80.00,15.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="38.00,46.00 80.00,35.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="38.00,46.00 80.00,55.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.00,15.00 122.00,35.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.00,35.00 122.00,35.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.00,55.00 122.00,35.00" fill="none" stroke="#9B8DB4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="38.0" cy="25.0" rx="5.0" ry="5.0" fill="#EAE3F4" stroke="#584886" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="38.0" cy="46.0" rx="5.0" ry="5.0" fill="#EAE3F4" stroke="#584886" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="80.0" cy="15.0" rx="5.0" ry="5.0" fill="#EAE3F4" stroke="#584886" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="80.0" cy="35.0" rx="5.0" ry="5.0" fill="#EAE3F4" stroke="#584886" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="80.0" cy="55.0" rx="5.0" ry="5.0" fill="#EAE3F4" stroke="#584886" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="122.0" cy="35.0" rx="5.0" ry="5.0" fill="#EAE3F4" stroke="#584886" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

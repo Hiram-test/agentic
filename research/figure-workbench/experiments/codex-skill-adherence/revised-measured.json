@@ -1,0 +1,40 @@
+{
+  "kind": "revised",
+  "mode": "measured",
+  "status": "completed",
+  "error": null,
+  "service_tier_setting": "ultrafast",
+  "measurements": {
+    "candidate": {
+      "white_pct": 74.92370078807097,
+      "dominant_light_gray_pct": 0.05138566547742856,
+      "dominant_light_gray_rgb": [
+        248,
+        248,
+        248
+      ]
+    },
+    "reference": {
+      "white_pct": 60.523065219437214,
+      "dominant_light_gray_pct": 0.037350597609561755,
+      "dominant_light_gray_rgb": [
+        240,
+        240,
+        240
+      ]
+    }
+  },
+  "answer": "{\n  \"verdict\": \"pass\",\n  \"hard_violations\": [],\n  \"layout\": \"候选图采用 2×2 分面，(a)–(d) 的标题位置一致，四个面板边界清楚。样图横排三个面板，候选图的 (b) 和 (d) 信息更密集，流程仍可沿箭头顺畅阅读。候选图纯白像素占 74.9237%，样图为 60.5231%，均低于 99% 的硬阈值。\",\n  \"style\": \"候选图以浅黄标识处理步骤，以浅绿和浅红区分结果，蓝色贯穿工程示意。样图同样用浅色区分模块，并使用衬线字体与实景缩略图。候选图占比最高的浅灰色为 RGB (248, 248, 248)，覆盖 0.05139%；样图为 RGB (240, 240, 240)，覆盖 0.03735%。两者均低于单一浅灰色覆盖 10% 的硬阈值。\",\n  \"content\": \"候选图与样图都通过箭头交代各模块的关系。候选图四个面板分别展示了阈值告警、交通荷载映射与伸缩缝状态判别、荷载时程与三维网格生成，以及结构验算与几何修改闭环。输入、处理和结果均能从图中辨认，其中 (d) 的红色回路明确标出超限后返回模型修改几何。\"\n}",
+  "operations": [
+    {
+      "command": "/bin/bash -lc 'cat .agents/skills/figure-review/SKILL.md'",
+      "status": "completed",
+      "exitCode": 0
+    }
+  ],
+  "validation": {
+    "expected_codes": [],
+    "hard_checks_match": true,
+    "release_allowed_by_hard_checks": true
+  }
+}

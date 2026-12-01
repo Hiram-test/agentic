@@ -1,0 +1,66 @@
+{
+  "figure": 1,
+  "mainline": "工程信息 → 工程表征 → 模型与计算 → 工程校核 → 决策支持。先由左上向下，再沿中央向右，最后由校核向下至决策。直接指标可绕过计算进入校核。",
+  "page_mm": [150, 94],
+  "coordinates": "以左上角为原点，向右、向下为正，单位 mm。",
+  "layout_decisions": [
+    {
+      "before": "信息框在 (4,24)，左上整片空置。",
+      "after": "40 × 24 的信息框移至 (4,4)，以桥梁和观测示意展开输入。信息从 (24,28) 向下进入表征框 (24,35)。"
+    },
+    {
+      "before": "58 × 28 的计算框承载三行平行文字。",
+      "after": "计算框改为位于 (62,27) 的 43 × 41 模块，三项并列职责各有原生工程示意。分析与预测的汇合括线从 (105,43.5) 向右输送结果，生成支路从 (62,62) 向左进入表征的几何与情景一行。"
+    },
+    {
+      "before": "判据沿 x=147 的右页边绕行，同计算证据、重检一起挤在校核顶边。",
+      "after": "判据由 (133,17) 直入 (133,27)，另一路规范输入在 x=83 进入模型设置。校核左边 y=43.5、51、59、65 依次分配给计算证据、重检出口、直接指标和模型修订出口。"
+    },
+    {
+      "before": "修订返线的转角离校核框底约 2 mm。",
+      "after": "修订由 (122,65) 向左出框，经 x=117 和 y=84 回至表征底部 (30,68)。水平返线比原路径长，为直接指标在 y=74 的实线通道保留 10 mm 纵向分隔，也避开右下决策框。"
+    },
+    {
+      "before": "校核下移至 y=67，再向右读决策。",
+      "after": "校核升至 (122,27)，计算证据水平进入。决策置于 (122,75)，从校核底部沿 x=135 直接下读。"
+    }
+  ],
+  "connections": [
+    {"from": "工程信息", "to": "工程表征", "meaning": "观测与项目记录编码或组织", "paragraphs": [15, 23, 39, 41]},
+    {"from": "工程表征", "to": "模型与计算", "meaning": "模型输入及工程上下文", "paragraphs": [10, 31, 39, 45]},
+    {"from": "候选与情景生成", "to": "几何与情景表征", "meaning": "生成候选可用于后续计算", "paragraphs": [15, 36, 45]},
+    {"from": "目标与要求", "to": "模型与计算", "meaning": "约束建模和工况设置", "paragraphs": [45, 48]},
+    {"from": "目标与要求", "to": "工程校核", "meaning": "提供规范及评估判据", "paragraphs": [19, 48, 50]},
+    {"from": "分析与预测支路", "to": "工程校核", "meaning": "传递分析结果或预测量", "paragraphs": [10, 48, 50]},
+    {"from": "工程表征", "to": "工程校核", "meaning": "传递可直接评估的指标", "paragraphs": [19]},
+    {"from": "工程校核", "to": "决策支持", "meaning": "提供评估结论以形成预警或行动建议", "paragraphs": [10, 19, 50]},
+    {"from": "工程校核", "to": "模型与计算", "meaning": "按需复算或调用其他工具，虚线", "paragraphs": [43, 48]},
+    {"from": "工程校核", "to": "工程表征", "meaning": "按需修订模型或几何，虚线", "paragraphs": [43, 48]}
+  ],
+  "references": [
+    {
+      "figure": "Segment Anything, ICCV 2023, Fig. 1",
+      "source": "https://arxiv.org/html/2304.02643",
+      "reviewed": "库图 01、图注、引言中的模型与数据引擎",
+      "application": "模块中用工程对象区分任务，往返箭头各自配动作或对象标签。等宽对照时，本图用简化线描表达模型职责，省去案例图像。"
+    },
+    {
+      "figure": "High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Fig. 3",
+      "source": "https://arxiv.org/html/2112.10752",
+      "reviewed": "库图 02、图注及 §3.3",
+      "application": "独立条件输入接到具体目标，跨区路径使用不同通道，底部紧凑列图例。等宽对照时，本图保留更宽的返线间隔。"
+    }
+  ],
+  "verification": {
+    "figure_status": "可交付（数字图件）",
+    "fullness": "等宽数字样张对照库图 01 和 02。左上由信息与桥梁示意占据，中心展开三项计算职责，右列安置校核与决策，底部两条走线相距 10 mm。右侧入线、左侧返回及标签没有相交。",
+    "pdf_proof": "单页，425.197 × 266.457 pt，按 150 mm 目标图宽目视复核并提取文字。Liberation Sans 标签 8 pt，标题 8.8–9.3 pt。纸样未核验。",
+    "pptx": "1 页、37 个原生形状或文本框、77 个原生连接线、17 个组合、0 个图片对象。核对 10 个工程箭头和 2 个图例箭头。跨模块连接按坐标贴边，移动模块时需同步调整线端及标签。",
+    "provenance": "全部工程示意由 draw.py 绘制，曲线、结构与节点均为概念示意。"
+  },
+  "manuscript_replacements": {
+    "status": "供合稿使用，正文源文件在本轮图件编辑范围之外。",
+    "12": "The four paradigms differ in how they represent engineering information, how they process it and which tasks they address (Pan et al. 2026). Figure 1 shows how engineering information, computation and checks support decisions across design, construction and maintenance.",
+    "14": "Figure 1. A general architecture for bridge engineering intelligence in design, construction, and maintenance. Observations and project records supply task-specific representations for structural analysis, prediction, or candidate generation. Generated geometries or scenarios can become inputs for subsequent analysis. Engineering objectives, specifications, and code provisions guide model setup and provide criteria for engineering checks. Checks use calculated results or directly derived indicators to inform decisions and can prompt model revision or repeat analysis. Rule-based checks, discriminative inference, generative modeling, and agentic coordination can be combined as the task requires."
+  }
+}

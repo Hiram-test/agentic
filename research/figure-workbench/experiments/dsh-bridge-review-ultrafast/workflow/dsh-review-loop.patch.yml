@@ -1,0 +1,15 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      openai-codex: {}
+- id: agent-default-model
+  config:
+    provider: openai-codex
+    model: gpt-5.6-luna
+- id: credentials
+  disabled: false
+  config:
+    watch: false
+- insert:
+    - id: bridge-review-loop
+      name: ./tool.mjs

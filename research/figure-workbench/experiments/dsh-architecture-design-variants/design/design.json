@@ -1,0 +1,150 @@
+{
+  "title": "A General Architecture for Bridge Engineering Intelligence",
+  "构图": {
+    "a": "横向工作台。信息、表征和模型计算以同一条横轴展开，下折到校核，再向右进入决策。要求置于右上方，分别进入计算和校核。下部的直检与回路使用不同高度，复算紧邻计算出口，修订由下缘返回表征。",
+    "b": "纵向汇流。顶端为通栏工程信息，左侧向下展开表征、计算，右侧为与之并行的要求区，几路证据汇入底部校核，再横向进入决策。直检和模型修订沿左侧两条窄廊运行，复算在计算与校核之间就地折返。"
+  },
+  "参照": [
+    {
+      "图": "Segment Anything，ICCV 2023，图 1",
+      "文件": "参考图/01-Segment-Anything-ICCV2023-Fig1.png",
+      "正文与图注": "https://arxiv.org/html/2304.02643",
+      "具体做法": "左面板用点、框、掩膜和文本小样呈现提示；中面板用两个编码器汇入同一个解码器；右面板将 annotate 和 train 放在方向相反且分开的边上。A 借鉴同一读序中对对象及往返动作分别编码，两版都用可辨认的工程表征示意。"
+    },
+    {
+      "图": "High-Resolution Image Synthesis with Latent Diffusion Models，CVPR 2022，图 3",
+      "文件": "参考图/02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "正文与图注": "https://arxiv.org/html/2112.10752",
+      "具体做法": "像素空间、潜空间、条件输入使用浅色分区；右侧条件经独立入口接入潜空间；底部图例区分虚线跳接与实线操作。B 借鉴侧向条件区和可定位的汇入端点，两版都在底部解释线型。"
+    },
+    {
+      "图": "Depth Anything，CVPR 2024，图 1",
+      "文件": "参考图/03-Depth-Anything-CVPR2024-Fig1.png",
+      "具体做法": "已看实图。上排场景和下排深度通过严格同宽对齐建立一一对应。图 1 的主体是跨模块架构，采用前两张实图作为主要验收对照。"
+    }
+  ],
+  "图注": "Figure 1. A general architecture for bridge engineering intelligence in design, construction, and maintenance. Observations and project records supply task-specific representations for structural analysis, prediction, or candidate generation. Generated geometries or scenarios can become inputs for subsequent analysis. Engineering objectives, specifications, and code provisions guide model setup and provide criteria for engineering checks. Checks use calculated results or directly derived indicators to inform decisions and can prompt model revision or repeat analysis. Rule-based checks, discriminative inference, generative modeling, and agentic coordination can be combined as the task requires.",
+  "审查": {
+    "布局": {
+      "a": "可交付。150 × 94 mm。先读横向三块，再读下方校核与右侧决策。参照 SAM 图 1 的局部往返组织，候选回流紧贴表征与计算的邻接边。上左留白把要求集中在其作用范围附近，下方留白分隔直接指标、复算和修订，也承载图例。相比 SAM 的三个等重分面，A 的面积集中于模型计算，右侧校核入口较密，三个入端使用分离端口。",
+      "b": "可交付。150 × 112 mm。先读通栏输入，再沿左侧纵轴读表征与计算；右侧要求与主轴并列，底部汇合后进入决策。对照潜扩散图 3，使用独立条件入口和连续分区；B 省略算子内部展开，左侧留白的宽度由三条分开的路径决定，计算与校核间的空隙用于分离双向箭头。"
+    },
+    "样式": "两版可交付。按 150 mm 页面用 LibreOffice 转 PDF 并在同一像素宽度与附件实图对照，检查文字、轮廓和箭头。正文标签 8 pt，标题 9–9.3 pt。浅蓝标信息和表征，浅绿标计算，浅黄标要求，浅紫标校核与决策，文字均为 #222222；实线传递信息，虚线用于条件性反馈。重读 PPTX 确认每份一页、150 mm 宽，模块与技术示意图为原生组合，文字、形状和连接线可编辑。最终纸样和 Microsoft PowerPoint 渲染未核验。",
+    "内容": {
+      "状态": "两版可交付。共同骨架以第 7、10 段为依据，通用机制覆盖正文中的直接指标校核、模型计算及迭代。第 19 段检验直检，第 45 和 48 段检验模型设置与复算，第 50 段检验评估与行动建议。第 15、55 段支持按任务组合能力，四范式名称留在图注，图内体现各自承担的功能。",
+      "图注与正文衔接": "上方图注用于替换第 14 段旧图注。第 12 段末句仍写图 1 是范式演进，可替换为 “Figure 1 shows how these paradigms can support a general engineering architecture that links project information, structural calculations, checks, and decisions.”",
+      "素材": "信号折线、结构网格及关联节点均由脚本用 PPT 线段与形状自绘，为概念示意。附件样图用于版式与可读性对标。",
+      "箭头": [
+        {
+          "关系": "工程信息 → 工程表征",
+          "正文段号": [
+            10,
+            15,
+            23,
+            39,
+            41
+          ],
+          "线型": "实线",
+          "a": "输入右边至表征左边",
+          "b": "输入底边至表征顶边"
+        },
+        {
+          "关系": "工程表征 → 模型与计算",
+          "正文段号": [
+            10,
+            31,
+            39,
+            45
+          ],
+          "线型": "实线",
+          "a": "表征右边上端至计算左边上端",
+          "b": "表征底边至计算顶边"
+        },
+        {
+          "关系": "候选生成 → 工程表征",
+          "正文段号": [
+            15,
+            36,
+            38,
+            45
+          ],
+          "线型": "实线",
+          "a": "计算左边生成行至表征右边",
+          "b": "计算左边生成列经左侧最内廊至表征左边"
+        },
+        {
+          "关系": "目标与要求 → 模型设置",
+          "正文段号": [
+            45,
+            48
+          ],
+          "线型": "实线",
+          "a": "要求底边至计算顶边",
+          "b": "要求左边至计算右边"
+        },
+        {
+          "关系": "目标与要求 → 校核准则",
+          "正文段号": [
+            19,
+            48,
+            50
+          ],
+          "线型": "实线",
+          "a": "要求右边经外缘至校核顶边右端",
+          "b": "要求底边经短折线至校核顶边右端"
+        },
+        {
+          "关系": "计算证据 → 工程校核",
+          "正文段号": [
+            10,
+            48,
+            50
+          ],
+          "线型": "实线",
+          "a": "计算底边至校核顶边左端",
+          "b": "计算底边至校核顶边"
+        },
+        {
+          "关系": "直接指标 → 工程校核",
+          "正文段号": [
+            19
+          ],
+          "线型": "实线",
+          "a": "表征底边折向校核左边",
+          "b": "表征左边经外侧长廊至校核左边"
+        },
+        {
+          "关系": "工程校核 → 决策支持",
+          "正文段号": [
+            10,
+            19,
+            50
+          ],
+          "线型": "实线",
+          "a": "校核右边至决策左边",
+          "b": "校核右边至决策左边"
+        },
+        {
+          "关系": "工程校核 → 复算或换用工具",
+          "正文段号": [
+            43,
+            48
+          ],
+          "线型": "虚线",
+          "a": "校核顶边向上返回计算底边",
+          "b": "校核顶边向上返回计算底边"
+        },
+        {
+          "关系": "工程校核 → 模型或几何修订",
+          "正文段号": [
+            43,
+            48
+          ],
+          "线型": "虚线",
+          "a": "校核底边经图下回至表征底边",
+          "b": "校核顶边经左侧中廊回至表征左边"
+        }
+      ]
+    }
+  }
+}

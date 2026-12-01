@@ -1,0 +1,196 @@
+{
+  "theme": "pass",
+  "theme_evidence": "整图以桥梁输入、表征、模型计算、校核与决策组织通用机制，要求框引入规范和判据，两条条件反馈回到表征和计算。桥图、信号、结构模型与比较标尺均为通用示意。四种范式未画成固定流水线。主题符合最新图件要求及正文第 10、15、19、43、45、48、50、55 段。布局和稿件衔接的交付判定见下。",
+  "checks": [
+    {
+      "stage": "layout",
+      "status": "revise",
+      "evidence": "整图交付需改，首要是重排主模块及上下层附属框。四个主框占原图宽约 95%，集中于中段，右侧同时承载要求和决策，重心偏右。左上图例、上方支路和中下方回线附近的留白有用途。左下 x36–397、y518–662 约 361×144 px 的空区缺少对应图文或走线。在 150 mm 等宽下约为 40×16 mm。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png 整图的左、中、右分区沿近似同一上沿展开，中部为视觉主体，底边由图例和条件通道分担。",
+      "test": "先将当前 PDF 按页面宽 150 mm 渲染并与样图等宽并排，再回原图测量。原图坐标均以 1359×698 px 为基准。未给目标栏宽或版心，未确认 150 mm 即正式出版宽度。"
+    },
+    {
+      "stage": "layout",
+      "status": "pass",
+      "evidence": "主排上下沿和阅读轴连续，三个横向间隔各约 44–45 px。顶层要求框齐两列组合外缘，决策框齐右沿且入线落在其中心。组内偏置与支路、反馈端口的关系见分组记录。",
+      "reference": "03-Depth-Anything-CVPR2024-Fig1.png 左侧前三列共用行边界。01-Segment-Anything-ICCV2023-Fig1.png (b) 跨两路的解码器用分开端口收线。",
+      "test": "在整图复核主排、跨列上层、右侧下游、回线相关框和图例。"
+    },
+    {
+      "stage": "layout",
+      "status": "pass",
+      "evidence": "表征和计算各有三行，约在 y309、390、471 排开，图示列与文字起点分别对齐。输入框内桥图、尺寸图与标签居中。校核框中 Evidence 与 Limit 同基线并对准各自标记，要求框、决策框标题和副标签各沿框中心线。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png 中央 U-Net 的四个 Q/KV 卡片共用上下沿，标签位于卡片中部。",
+      "test": "核对六个框内的可见图文边界、分组中心和标签间距。"
+    },
+    {
+      "stage": "layout",
+      "status": "revise",
+      "evidence": "主框距左右画布约 36–37 px（约 4 mm），主排框间通道约 4.9 mm。右侧外绕距画布约 14 px（1.5 mm），要求框副标签距下边约 7 px（0.8 mm），校核标题和底部标签侧余量约 10 px（1.1 mm）。长反馈折点距决策框左沿约 18 px（2.0 mm）。主排间距承担连接功能，局部拥挤集中在右列及顶部支路。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (a) 提示组和 model 间有独立汇线空间，(c) 往返通道上下分开。",
+      "test": "以 PDF 页宽折算像素距离。重排后按相同图宽复查逐条端口、折点、框边、标签、邻线与外缘净空。"
+    },
+    {
+      "stage": "style",
+      "status": "pass",
+      "evidence": "白底，各功能框浅蓝、淡青、浅紫、淡黄或浅灰，无深色标题条。PDF 取出的全部文字为 #222222，标题约 8.5 pt 粗体，标签约 8 pt。框体为实色，图形颜色跟随所属功能，外框和内图文层级清楚。无渐变或色标。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png 中央浅绿 Latent Space、浅蓝组件和浅橙 Q/KV 区分嵌套技术对象。当前要求框与下游功能用独立边界和箭头表达，框内工程图示与标签沿用各区底色。",
+      "test": "在 PDF 页面 150 mm 宽画面检查字形和层级，并读取 PDF 字号、颜色与路径填充。正式栏宽若不同，缩印可读性待查。"
+    },
+    {
+      "stage": "style",
+      "status": "pass",
+      "evidence": "PPTX 顶层有 13 个原生组合，六个技术模块、主链、支路、要求连线、回线及图例均有分组记录。表征和计算各行图示与文字各成子组。原生文本、形状、自由路径及连接线可分别编辑。PPTX 无媒体文件，PDF 无图像对象，未见照片、标志或样图图像复用。箭头文件中未见起终点绑定，移动框后须联动调整。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (a) 各提示和图像分别有可辨边界，源件是否原生组合以当前 PPTX 为依据。",
+      "test": "检查 slide1.xml 的分组、文本、形状与连接元素，检查媒体清单及 PDF 图像对象。未独立核验图示创作来源或授权。"
+    },
+    {
+      "stage": "content",
+      "status": "pass",
+      "evidence": "图中文字和工程图示对应正文第 10、15、19、23、31、39、41、43、45、48、50 段支持的关系。测量及图纸进入表征，计算结果或直接指标进入校核，要求输入分别作用于建模与判定。计算框三行平行陈列，候选输入与条件复查回线分立。Evidence–Limit 图为未标数值的概念比较示意。图内使用对象或动作短标签。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (a) 用技术对象表示输入和输出，(b) 用独立箭头表达输入关系，(c) 将 annotate 和 train 各自命名。",
+      "test": "逐字核对 PDF 标签，逐线与任务和正文对照。三阶段应用可由拟定图注说明，四范式标签按任务为可选。"
+    },
+    {
+      "stage": "content",
+      "status": "revise",
+      "evidence": "当前稿件第 12 段仍称图 1 展示范式演进，第 14 段旧图注仍列四个 (a)–(d) 案例面板。当前画面是单幅通用架构，拟定新图注与画面相符。送稿前应将图引和图注同步为通用架构表述。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png 图 1 底部的 (a) Task、(b) Model、(c) Data 与实际三个面板一一对应。当前图只有一个架构，按实际结构核查正文与题注。",
+      "test": "核对 manuscript.txt 第 12、14 段、用户提供的新图注和当前 PDF。"
+    }
+  ],
+  "alignment_groups": [
+    {
+      "modules": [
+        "Bridge Inputs",
+        "Representations",
+        "Models & Computation",
+        "Engineering Checks"
+      ],
+      "status": "pass",
+      "evidence": "四框横排共用上沿 y217、下沿 y516、连接阅读轴 y367，三个间隔约 44–45 px，四框中心落在阅读轴。",
+      "reference": "03-Depth-Anything-CVPR2024-Fig1.png 上下两排各自共用上、下沿。"
+    },
+    {
+      "modules": [
+        "Objectives & Requirements",
+        "Models & Computation",
+        "Engineering Checks"
+      ],
+      "status": "pass",
+      "evidence": "跨两列框左右沿 x661、1322，与下游组合外缘一致，中心约 x992。Model setup 端口 x829 落在 Models 轴；Criteria x1123 比 Checks 中轴 x1182 左偏约 59 px，右侧另留 x1277 给 Direct indicators。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (b) 解码器跨两路，分别与各编码器用单独的输入轴对接。"
+    },
+    {
+      "modules": [
+        "Engineering Checks",
+        "Decision Support"
+      ],
+      "status": "pass",
+      "evidence": "纵列右沿均 x1322，决策框左沿较上游右移约 36 px，中轴右移约 18 px。连接沿 x1200 落在决策框中心，校核底边 x1077、1141 可供两个反馈出口。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (c) data 与下方数据集为独立大小的对象，虚线以边缘端口接入。"
+    },
+    {
+      "modules": [
+        "Representations",
+        "Models & Computation",
+        "Engineering Checks"
+      ],
+      "status": "pass",
+      "evidence": "上沿、下沿、主线轴同主排。候选从 Models x724 出并在表征 x561 入，重复分析走 Checks x1077 → Models x887，修订走 Checks x1141 → 表征 x407。底部偏置端口区分各走线，具体邻线净空另判。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png 中央 U-Net 下方多条线各自接到独立入口。"
+    },
+    {
+      "modules": [
+        "Representations",
+        "Engineering Checks",
+        "Objectives & Requirements"
+      ],
+      "status": "pass",
+      "evidence": "表征和校核共用主排水平轴，直接指标走表征 x425 顶部出口和校核 x1277 顶部入口。入口和要求框下接的 x1123 相隔约 154 px。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png 中央上方 Diffusion Process 与右侧条件入口各有独立的走线层。"
+    },
+    {
+      "modules": [
+        "Information flow 图例",
+        "Conditional feedback 图例",
+        "Bridge Inputs"
+      ],
+      "status": "pass",
+      "evidence": "两行图例箭尾约 x36，文字起点约 x117；图例箭尾与输入框左沿 x36 同轴，两行间隔约 54 px。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png 底部按符号与标签成组安排图例。"
+    }
+  ],
+  "connections": [
+    {
+      "source": "Bridge Inputs",
+      "target": "Representations",
+      "status": "pass",
+      "evidence": "从右沿 x271 至左沿 x317，沿 y367 的短实心右箭头，连接两框中心。正文第 10、23、39 段。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png 左侧 Pixel Space 向 Latent Space 的水平跨区线。"
+    },
+    {
+      "source": "Representations",
+      "target": "Models & Computation",
+      "status": "pass",
+      "evidence": "从右沿 x616 到左沿 x661，沿 y367 右接，穿越单一框间通道。正文第 10、31、39 段。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png 左中两个处理区间的水平连接。"
+    },
+    {
+      "source": "Models & Computation",
+      "target": "Engineering Checks",
+      "status": "pass",
+      "evidence": "右沿 x996 至左沿 x1041，沿 y367 平直右接，Checks 图示留在框内。正文第 10、48、50 段。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png Denoising U-Net 两个组件间的短水平接线。"
+    },
+    {
+      "source": "Representations",
+      "target": "Engineering Checks",
+      "status": "revise",
+      "evidence": "Direct indicators 从 x425 顶部出，沿 y81 横跨到 x1345，右侧下折后左转，在 x1277 向下入 Checks。端点和含义明确，外绕段距右边仅约 14 px，绕线远。正文第 19 段支持此支路。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (b) 两路在解码器附近分端口接入。"
+    },
+    {
+      "source": "Objectives & Requirements",
+      "target": "Models & Computation",
+      "status": "pass",
+      "evidence": "Model setup 从 x829 垂直向下约 42 px，正入 Models 顶沿中心，标签在右侧。正文第 45、48 段。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (b) image encoder 的短垂直连接直抵解码器。"
+    },
+    {
+      "source": "Objectives & Requirements",
+      "target": "Engineering Checks",
+      "status": "pass",
+      "evidence": "Criteria 从 x1123 垂直向下约 42 px，入 Checks 顶沿偏左端口，右侧直接指标另入。正文第 48、50 段。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (b) prompt encoder 和 image encoder 各自拥有明确端口。"
+    },
+    {
+      "source": "Engineering Checks",
+      "target": "Decision Support",
+      "status": "pass",
+      "evidence": "x1200 的粗向下箭头穿越约 63 px 间隔，入决策框顶边中心，独立于左侧虚线。正文第 10、19、50 段。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (a) model 正对 valid mask 的输出箭头。"
+    },
+    {
+      "source": "Models & Computation",
+      "target": "Representations",
+      "status": "pass",
+      "evidence": "Candidate input 从 x724 下行至 y555，向左后从 x561 上入。实线和标签区分候选回送与两条虚线复查。正文第 15、45 段。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (c) train 从下方回入 model 并独立命名。"
+    },
+    {
+      "source": "Engineering Checks",
+      "target": "Models & Computation",
+      "status": "pass",
+      "evidence": "Repeat analysis 从 x1077 下行，沿 y548 向左转，在 x887 上入计算框。箭头清楚，入点与 x724 的候选出点分开。正文第 43、48 段。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png U-Net 内回接线与前向线以走向和箭头区分。"
+    },
+    {
+      "source": "Engineering Checks",
+      "target": "Representations",
+      "status": "revise",
+      "evidence": "Revise model 由 x1141 下行至 y568，再左折到 x1059、下行至 y616，最后向左到 x407 并向上入表征框。可追读，两个短折点集中在决策框左上，最近侧向净空约 18 px。正文第 43、48 段支持修订回路。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png (c) data 右侧虚线出框后沿独立外侧通道绕至数据集。"
+    }
+  ]
+}

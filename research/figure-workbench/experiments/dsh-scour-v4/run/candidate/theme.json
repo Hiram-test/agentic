@@ -1,0 +1,85 @@
+{
+  "title": "Multi-evidence screening and inspection decisions for bridge-pier scour during floods",
+  "claim": "Time-aligned, quality-flagged observations for the same pier support three parallel evidence assessments. A joint review checks agreement and sufficiency and routes the pier to one of three actions. Field inspection findings update the same-pier evidence record for the next review.",
+  "paragraphs": [
+    1,
+    2,
+    3
+  ],
+  "alternatives": [
+    {
+      "title": "Multi-evidence screening and inspection decisions for bridge-pier scour during floods",
+      "paragraphs": [
+        1,
+        2,
+        3
+      ],
+      "main_line": "Event and pier context → observation alignment and quality flags → three independent evidence assessments → joint review → three conditional actions, with inspection findings returned for the next review.",
+      "decision": "Selected. The review and its three outcomes answer the operator's immediate decision question in paragraph 1, while the parallel branches and inspection feedback carry the distinctions in paragraphs 2 and 3."
+    },
+    {
+      "title": "Pier-specific evidence updating across flood reviews",
+      "paragraphs": [
+        1,
+        2,
+        3
+      ],
+      "main_line": "Put the same-pier evidence record at the center of a review cycle. The current flood window contributes observations, and the inspection arm returns field findings to the record for subsequent review.",
+      "decision": "The record-centered view highlights how knowledge carries across reviews. It gives less visual weight to the three independent assessments and the three possible actions within the current event."
+    }
+  ],
+  "layout": "Five functional parts on a top-down reading axis. (1) Two serial nodes establish the shared flood event window and common pier ID, then align observations and flag missing, delayed or incompatible records. (2) One fan-out enters three same-size, parallel evidence modules. River level and flow characterize hydraulic loading, repeated acoustic profiles screen for changes in the bed around the same pier, and pier or deck motion independently screens for structural response changes. Curves and the pier cross-section illustrate their own modules and have no data-flow connections. (3) Three separate arrows enter one common review spanning the evidence row. It checks agreement in timing, location and direction and assesses evidence sufficiency. (4) Three condition-labelled exits lead to targeted inspection, analyst review or continued monitoring. (5) The inspection request leads to field inspection findings. Two dashed arrows carry the findings to the same-pier evidence record and feed that record to the next joint review. The feedback returns via the right margin.",
+  "caption": "Framework for screening potential scour at bridge piers during floods and deciding whether to request a targeted inspection. Observations for the same pier are aligned to a shared flood window. Missing, delayed, or incompatible records are flagged. River level and flow characterize hydraulic loading, repeated acoustic bed profiles screen for bed change, and pier or deck motion is screened independently for changes in structural response. No single evidence branch confirms scour. Joint review assesses agreement in timing, location, and direction and checks whether the evidence is sufficient. Supported concerns prompt a targeted inspection request. Missing or conflicting evidence goes to analyst review. Monitoring continues when the evidence provides no basis to escalate. Field findings update the evidence record for the same pier and inform the next review. All drawings and signals are schematic and represent no measurements or numerical alarm thresholds.",
+  "primary_reference": "v4-p39-b10-fig1.jpeg",
+  "reference_match": {
+    "library": {
+      "version": "GitHub V4, runtime mount at FIGURE_REFERENCE_LIBRARY",
+      "index": "V4 页码索引.txt",
+      "pdf": "figure-knowledge-base-v4.pdf",
+      "selection": "Searched the V4 page index for parallel inputs, shared downstream modules, decision branches and feedback, then compared the actual figures on PDF pages 39, 80 and 58. The supplied skill and reference notes point to this V4 index. B10 is the closest whole-figure match for a shared inlet and three peer branches. C05 offers conditional routing and B37 offers a strong feedback convention."
+    },
+    "primary": {
+      "pdf_page": 39,
+      "entry": "B10",
+      "paper": "Luigi Pallante et al., An Integrated Data-Driven System for Digital Bridge Management, Buildings 14(1), 253 (2024)",
+      "figure": "Fig. 1",
+      "url": "https://doi.org/10.3390/buildings14010253",
+      "verification": "Opened the V4 figure and the journal figure and caption. Fig. 1 presents the bridge management methodology from data sources to digital twin.",
+      "by_region": {
+        "top_and_evidence_row": "The centered source and warm-colored fan-out to three pale, rounded peer nodes inside a fine warm frame map to the centered event and quality nodes and the three aligned evidence cards. The new branches originate at the quality node. Orthogonal routing gives each card a vertical inlet clear of the group label.",
+        "center": "The source figure uses a central vertical reading axis through the database and modelling steps, with some lateral contributions entering further downstream. The new review remains centered, but spans the three evidence cards so all three have their own direct vertical inlet to a single node.",
+        "outputs": "The source figure has a GIS side output and a digital-twin endpoint. Paragraph 3 sets the new layout of three same-level conditional actions below the shared review.",
+        "visual_details": "White canvas, fine warm enclosure, shallow rounded nodes, subdued fills, centered near-black sans-serif labels and triangular arrowheads follow the source treatment. Flat pale fills distinguish evidence roles. Warm arrows denote the fan-out, dark arrows denote the forward flow, and slate dashed arrows denote archived feedback. The three native schematics occupy equal areas inside the cards."
+      }
+    },
+    "supporting": [
+      {
+        "file": "v4-p80-c05-fig5.png",
+        "pdf_page": 80,
+        "entry": "C05",
+        "paper": "Paolo S. Valvo, Erika Davini and Fabio Ricci, The European Project SUREBridge: Analysis of a Case Study Bridge, International CAE Conference and Exhibition (2017)",
+        "figure": "Fig. 5",
+        "url": "https://surebridge.eu/wp-content/uploads/sites/4/2022/05/2017-CAE-Valvo_Davini_Ricci-paper2.pdf#page=5",
+        "verification": "Viewed V4 Fig. 5 and checked the structural-analysis flowchart caption on original PDF page 5.",
+        "use": "The conditions next to routed exits guide placement of the three condition labels. The two binary checks in the source are replaced by the single review with three outcomes specified in paragraph 3."
+      },
+      {
+        "file": "v4-p58-b37-fig1.png",
+        "pdf_page": 58,
+        "entry": "B37",
+        "paper": "Matteo Torzoni et al., A digital twin framework for civil engineering structures, Computer Methods in Applied Mechanics and Engineering 418, 116584 (2024)",
+        "figure": "Fig. 1",
+        "url": "https://re.public.polimi.it/retrieve/45927eb4-202c-451e-9bec-9aaf787ba984/1-s2.0-S0045782523007089-main.pdf#page=2",
+        "verification": "Viewed V4 Fig. 1 and checked the journal-version caption on PDF page 2 in the Politecnico di Milano repository. The publisher DOI route was inaccessible.",
+        "use": "The perimeter loop and compact response traces guide the outer feedback route and schematic motion trace. The new arrows carry inspection findings to the same-pier record and the record to the next joint review."
+      }
+    ],
+    "review": {
+      "result": "Ready for delivery at the checked width.",
+      "width": "Compared the PPTX export and B10 at 1050 px overall width, representing an assumed 180 mm two-column figure. A target journal width was not supplied.",
+      "overall_and_style": "The reference's shared upper inlet and grouped peers read at the same level in the new figure. The common review has its own full-width aligned node below the row. Pale fills, dark sans-serif labels, shallow rounded corners and differentiated arrows are visible at the checked width. Schematic traces were redrawn as native lines and freeforms.",
+      "alignment_and_spacing": "The evidence and action rows share three column centers. Their outer card edges line up with the review. The two upper boxes share left and right edges and the center axis. The evidence headings, source labels, sketches and evidence-role labels share rows. Each outcome and its condition are centered on its arrow. Field findings and the same-pier record share their top and bottom edges. An outer right channel keeps the return clear of the monitoring box. After first render, removed inherited shadows and increased visible inset at the inspection and archive labels.",
+      "routing_and_editability": "Traced all three evidence inlets and all three review exits in the PPTX render. Only the inspection exit reaches field findings. The two dashed arrows show write-back and later retrieval. The slide contains native grouped modules, editable text and vector shapes. Visual review used LibreOffice's PPTX export to PDF."
+    }
+  }
+}

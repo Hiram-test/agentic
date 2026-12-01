@@ -1,0 +1,2 @@
+figures/SAM-Fig1.png
+figures/Bridge-VQA-Fig1.png

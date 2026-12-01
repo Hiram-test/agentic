@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72">
+<polygon points="12.00,18.00 50.00,27.00 50.00,43.00 12.00,52.00" fill="#EAE3F4" stroke="#584886" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="75" y="26" width="10" height="18" fill="#DDEEE8" stroke="#1E6E61" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="110.00,27.00 148.00,18.00 148.00,52.00 110.00,43.00" fill="#EAE3F4" stroke="#584886" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="51.00,35.00 66.00,35.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="73.00,35.00 66.00,38.50 68.00,35.00 66.00,31.50" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="87.00,35.00 101.00,35.00" fill="none" stroke="#584886" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="108.00,35.00 101.00,38.50 103.00,35.00 101.00,31.50" fill="#584886" stroke="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29" y="35" fill="#233447" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="central">Enc.</text>
+<text x="129" y="35" fill="#233447" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="central">Dec.</text>
+<text x="80" y="57" fill="#233447" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="central">z</text>
+</svg>

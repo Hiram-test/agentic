@@ -1,0 +1,11 @@
+{
+  "historical_outcome": "需改",
+  "historical_color": {
+    "name": "配色",
+    "status": "有分歧",
+    "first": "需改",
+    "second": "达标"
+  },
+  "only_disagreement_outcome": "待裁决",
+  "unanimous_pass_outcome": "达标"
+}

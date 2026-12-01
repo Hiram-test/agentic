@@ -1,0 +1,692 @@
+{
+  "scope": "Framework main figures",
+  "figures": [
+    {
+      "id": "SAM",
+      "title": "Segment Anything",
+      "venue": "ICCV 2023",
+      "figure": "图 1｜(a) 任务、(b) 模型、(c) 数据",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1",
+      "image": "原图/sam.png",
+      "size": [
+        2008,
+        508
+      ],
+      "palette": [
+        {
+          "role": "模型分区底",
+          "hex": "#FFF2CC",
+          "pixel_box": [
+            715,
+            70,
+            730,
+            115
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "掩膜解码器底",
+          "hex": "#FBD497",
+          "pixel_box": [
+            755,
+            90,
+            815,
+            119
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "提示编码器底",
+          "hex": "#E0D5E7",
+          "pixel_box": [
+            750,
+            328,
+            778,
+            350
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "图像编码器底",
+          "hex": "#D5E8D4",
+          "pixel_box": [
+            950,
+            200,
+            975,
+            232
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "模型分区描边",
+          "hex": "#FFE699",
+          "pixel_box": [
+            694,
+            62,
+            695,
+            63
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        },
+        {
+          "role": "掩膜解码器描边",
+          "hex": "#F5A748",
+          "pixel_box": [
+            738,
+            81,
+            739,
+            82
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        },
+        {
+          "role": "提示编码器描边",
+          "hex": "#C091D4",
+          "pixel_box": [
+            737,
+            325,
+            738,
+            326
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        },
+        {
+          "role": "图像编码器描边",
+          "hex": "#8EBA76",
+          "pixel_box": [
+            945,
+            182,
+            946,
+            183
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        }
+      ]
+    },
+    {
+      "id": "LDM",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "venue": "CVPR 2022",
+      "figure": "图 3｜像素空间、潜空间与条件输入",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4",
+      "image": "原图/latent-diffusion.png",
+      "size": [
+        976,
+        488
+      ],
+      "palette": [
+        {
+          "role": "像素域底",
+          "hex": "#F8CECC",
+          "pixel_box": [
+            27,
+            151,
+            57,
+            203
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "潜空间底",
+          "hex": "#D5E8D4",
+          "pixel_box": [
+            221,
+            102,
+            255,
+            134
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "编解码器填充",
+          "hex": "#DAE8FC",
+          "pixel_box": [
+            112,
+            84,
+            134,
+            106
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "Q/K/V 单元底",
+          "hex": "#FFE6CC",
+          "pixel_box": [
+            335,
+            227,
+            348,
+            250
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "潜变量条填充",
+          "hex": "#547856",
+          "pixel_box": [
+            176,
+            41,
+            193,
+            61
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "像素域描边",
+          "hex": "#B7534F",
+          "pixel_box": [
+            38,
+            18,
+            39,
+            19
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        },
+        {
+          "role": "潜空间描边",
+          "hex": "#81B265",
+          "pixel_box": [
+            192,
+            18,
+            193,
+            19
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        },
+        {
+          "role": "编解码器描边",
+          "hex": "#6C8DBE",
+          "pixel_box": [
+            103,
+            28,
+            104,
+            29
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        }
+      ]
+    },
+    {
+      "id": "SLAM",
+      "title": "Crack assessment using multi-sensor fusion SLAM and image super-resolution for bridge inspection",
+      "venue": "Automation in Construction",
+      "figure": "图 1｜采集、检测与分割、定量、定位",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926580523003072",
+      "image": "原图/bridge-crack-slam.png",
+      "size": [
+        2368,
+        521
+      ],
+      "palette": [
+        {
+          "role": "框架浅灰底",
+          "hex": "#F3F3F3",
+          "pixel_box": [
+            105,
+            60,
+            165,
+            95
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "步骤框内底",
+          "hex": "#FFFFFF",
+          "pixel_box": [
+            128,
+            260,
+            167,
+            285
+          ],
+          "method": "RGB mode"
+        }
+      ]
+    },
+    {
+      "id": "BIM",
+      "title": "Automating inspection data from bridge management system into bridge information model",
+      "venue": "Automation in Construction",
+      "figure": "图 3｜几何工作流、数据融合、运维工作流",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926580525001682",
+      "image": "原图/bridge-bim.png",
+      "size": [
+        3544,
+        3062
+      ],
+      "palette": [
+        {
+          "role": "几何工作流蓝线",
+          "hex": "#134D7B",
+          "pixel_box": [
+            21,
+            582,
+            847,
+            1010
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.52,
+            0.67
+          ]
+        },
+        {
+          "role": "融合工作流绿线",
+          "hex": "#2C721A",
+          "pixel_box": [
+            939,
+            582,
+            2605,
+            873
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.22,
+            0.47
+          ]
+        },
+        {
+          "role": "运维工作流橙线",
+          "hex": "#BE4802",
+          "pixel_box": [
+            2729,
+            582,
+            3533,
+            796
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.015,
+            0.14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SYN",
+      "title": "Unified data synthesis for automated 3D Visual Inspection and digital twinning of bridges",
+      "venue": "Automation in Construction",
+      "figure": "图 1｜地面真值生成、模拟不完整扫描",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926580525007812",
+      "image": "原图/bridge-synthesis.png",
+      "size": [
+        2939,
+        3066
+      ],
+      "palette": [
+        {
+          "role": "第二模块蓝紫轮廓",
+          "hex": "#4463C0",
+          "pixel_box": [
+            426,
+            1318,
+            2910,
+            1594
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.57,
+            0.78
+          ]
+        },
+        {
+          "role": "验证面板蓝紫字或线",
+          "hex": "#657688",
+          "pixel_box": [
+            1117,
+            245,
+            2866,
+            950
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.53,
+            0.77
+          ]
+        },
+        {
+          "role": "桥体模型源图中灰",
+          "hex": "#797873",
+          "pixel_box": [
+            1064,
+            394,
+            1065,
+            395
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        },
+        {
+          "role": "桥体模型源图深灰",
+          "hex": "#535353",
+          "pixel_box": [
+            1389,
+            616,
+            1390,
+            617
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        },
+        {
+          "role": "桥体模型源图较浅中灰",
+          "hex": "#7F7E7A",
+          "pixel_box": [
+            1063,
+            459,
+            1064,
+            460
+          ],
+          "method": "Exact RGB pixel in marked original region"
+        }
+      ]
+    },
+    {
+      "id": "VQA",
+      "title": "Visual question answering for bridge damage inspection using a multi-modal large language model",
+      "venue": "Automation in Construction",
+      "figure": "图 1｜输入、视觉编码、融合编码、多模态解码",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926580526003663",
+      "image": "原图/bridge-vqa.png",
+      "size": [
+        3544,
+        1417
+      ],
+      "palette": [
+        {
+          "role": "视觉编码区域蓝色块",
+          "hex": "#D1E0F3",
+          "pixel_box": [
+            567,
+            808,
+            1595,
+            1318
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.54,
+            0.72
+          ]
+        },
+        {
+          "role": "融合编码区域橙色块",
+          "hex": "#F6DCCD",
+          "pixel_box": [
+            709,
+            43,
+            1985,
+            638
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.015,
+            0.15
+          ]
+        },
+        {
+          "role": "多模态解码区域绿块",
+          "hex": "#D8E5C7",
+          "pixel_box": [
+            2162,
+            142,
+            3367,
+            822
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.21,
+            0.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AE",
+      "title": "A joint deterministic and probabilistic wind power forecasting method integrating wide-area meteorological representation learning",
+      "venue": "Applied Energy",
+      "figure": "图 1｜输入、气象特征提取、预测与联合优化",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0306261926004757",
+      "image": "原图/wind-energy-model.png",
+      "size": [
+        2699,
+        889
+      ],
+      "palette": [
+        {
+          "role": "局部输入与特征分支底",
+          "hex": "#FFF9E6",
+          "pixel_box": [
+            10,
+            95,
+            67,
+            245
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "蓝色处理模块填充",
+          "hex": "#4883BB",
+          "pixel_box": [
+            669,
+            177,
+            710,
+            228
+          ],
+          "method": "RGB mode"
+        },
+        {
+          "role": "右侧预测与优化分区底",
+          "hex": "#F9EDED",
+          "pixel_box": [
+            2350,
+            155,
+            2390,
+            211
+          ],
+          "method": "RGB mode"
+        }
+      ]
+    },
+    {
+      "id": "RSER",
+      "title": "Datasets for wind energy forecasting applications: A comprehensive review and benchmarking perspective",
+      "venue": "Renewable and Sustainable Energy Reviews",
+      "figure": "图 1｜天气预报与发电预测的数据流程",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1364032126002406",
+      "image": "原图/wind-energy-data.png",
+      "size": [
+        1715,
+        1271
+      ],
+      "palette": [
+        {
+          "role": "天气预报区标题底",
+          "hex": "#DD81C4",
+          "pixel_box": [
+            823,
+            6,
+            1681,
+            92
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.78,
+            0.98
+          ]
+        },
+        {
+          "role": "流程卡片浅青底",
+          "hex": "#B5F1F1",
+          "pixel_box": [
+            343,
+            127,
+            686,
+            458
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.43,
+            0.57
+          ]
+        },
+        {
+          "role": "流程节点深蓝标签底",
+          "hex": "#0B2A6A",
+          "pixel_box": [
+            377,
+            330,
+            669,
+            407
+          ],
+          "method": "RGB mode in source region and hue band",
+          "hue": [
+            0.56,
+            0.68
+          ]
+        }
+      ]
+    }
+  ],
+  "object_index": [
+    {
+      "object": "桥梁",
+      "form": "真实照片",
+      "source": "BIM",
+      "location": "顶端 Bridge Asset",
+      "function": "指明实际管理资产；两侧工作流从同一对象开始",
+      "use_in_our_figures": "对象仅需定名时可写 Bridge asset；需要关联特定工程时才引入真实照片。"
+    },
+    {
+      "object": "桥梁",
+      "form": "三维实体与点云",
+      "source": "SYN",
+      "location": "上半部 3D Bridge Model Generation 与 Point Cloud Sampling",
+      "function": "三维几何进入采样，点云是该几何生成的数据",
+      "use_in_our_figures": "扫描、遮挡、几何或构件关系是流程的一环时，才保留三维视角。"
+    },
+    {
+      "object": "构件",
+      "form": "照片内空间位置或数字模型图窗",
+      "source": "BIM",
+      "location": "左侧 Bridge Drawings、3D Modeling、IFC 及右侧 Inspection Task",
+      "function": "图纸、模型、巡检资料分别是工作流的输入或产物",
+      "use_in_our_figures": "若仅罗列对象类别，用短标签；构件间空间关系要被读到时才画形状。"
+    },
+    {
+      "object": "构件",
+      "form": "按部件着色的三维形状",
+      "source": "SYN",
+      "location": "上半部 Validation for Semantic Segmentation",
+      "function": "颜色服务于部件类别或分割结果，整体系保留装配关系",
+      "use_in_our_figures": "仅在构件分类或几何对应是图意时采用，色类随稿件定义。"
+    },
+    {
+      "object": "裂缝与病害",
+      "form": "文字矩形",
+      "source": "SLAM",
+      "location": "Crack Detection and Segmentation、Crack Quantification、Crack Localization",
+      "function": "告诉读者工作流有哪些阶段",
+      "use_in_our_figures": "若主图只交代步骤，不为裂缝、定量、定位各配一个图标。"
+    },
+    {
+      "object": "裂缝与病害",
+      "form": "原图与模型输出配对",
+      "source": "VQA",
+      "location": "左下 Image 与右侧图像、热区及回答",
+      "function": "保留模型回答需要对应的现场位置",
+      "use_in_our_figures": "主图承诺定位、形貌或实际结果时，用对应原始图与有来源的输出。合成示意须明确。"
+    },
+    {
+      "object": "编码器",
+      "form": "有文字的平面矩形",
+      "source": "SAM",
+      "location": "图 1(b) image encoder、prompt encoder",
+      "function": "区分图像与提示两类输入和两条编码支路",
+      "use_in_our_figures": "编码器内部不是读图任务时，用矩形、标签和真实端口即可。"
+    },
+    {
+      "object": "编码器",
+      "form": "梯形／楔形",
+      "source": "LDM",
+      "location": "左侧像素域与潜空间之间的编码器 ℰ",
+      "function": "编码器与潜变量直接相接；形状辅助读者辨认变换角色",
+      "use_in_our_figures": "需要强调跨表示边界时可用；涉及实际压缩比例时另用维度标注。"
+    },
+    {
+      "object": "编码器",
+      "form": "立体张量＋文字模块",
+      "source": "AE",
+      "location": "下半部 Wide-Area Feature Extraction Branch",
+      "function": "编码、量化、代码本和离散表示属于不同对象",
+      "use_in_our_figures": "立体图主要用于多维表示或分块；编码器本身仍可用文字块或楔形。"
+    },
+    {
+      "object": "解码器",
+      "form": "横向文字矩形",
+      "source": "SAM",
+      "location": "图 1(b) 顶部 lightweight mask decoder",
+      "function": "接收两种编码并输出有效掩膜",
+      "use_in_our_figures": "要读懂的是汇合对象与结果，形状可以简单。"
+    },
+    {
+      "object": "解码器",
+      "form": "与编码器呼应的楔形",
+      "source": "LDM",
+      "location": "左下像素空间 ℰ 下方的 𝒟",
+      "function": "从潜变量返回像素空间",
+      "use_in_our_figures": "仅在图上确有编码—表示—解码关系时采用成对画法。"
+    },
+    {
+      "object": "神经网络",
+      "form": "文字模块",
+      "source": "AE",
+      "location": "上部 minLSTM Encoder / Decoder 与 DRN",
+      "function": "命名算法角色、交代串接次序",
+      "use_in_our_figures": "整图只介绍方法组成时，用文字模块；内部网络细节交给需要读它的图。"
+    },
+    {
+      "object": "神经网络",
+      "form": "可见子结构与端口",
+      "source": "LDM",
+      "location": "中央 U-Net 及内部 Q/K/V 单元",
+      "function": "表达条件实际进入哪些操作、以及跳接关系",
+      "use_in_our_figures": "输入位置、共享、反馈或拓扑决定读图时，用少量内部结构说明具体机制。"
+    },
+    {
+      "object": "神经网络",
+      "form": "标签、特征块与层序列",
+      "source": "VQA",
+      "location": "Vision encoder 与多模态编码／解码分区",
+      "function": "文字标明算子，特征序列承担读图关系",
+      "use_in_our_figures": "只有 token 流或多模态拼接是主张时才展开。"
+    },
+    {
+      "object": "风",
+      "form": "天气符号＋文字；风机剪影＋文字",
+      "source": "AE",
+      "location": "左上 Wind Farm Data Inputs",
+      "function": "天气符号标识天气数据，风机标识风电，不分别编码风速或风向",
+      "use_in_our_figures": "天气是多个输入组之一时可考虑一个组级图标；风速、风向仍以变量名或数值交代。"
+    },
+    {
+      "object": "风",
+      "form": "气象组符号、风机剪影和操作流程",
+      "source": "RSER",
+      "location": "Observed Meteorology、NWP、System Observations",
+      "function": "符号帮助辨认数据来源和阶段；风场没有用一个装饰图标代替",
+      "use_in_our_figures": "综述总览面向广泛读者时可用，科研方法框架里只有名称时优先短标签。"
+    },
+    {
+      "object": "监测数据",
+      "form": "曲线、点云、热区或文字标签",
+      "source": "SYN",
+      "location": "扫描模拟与点云完成模块",
+      "function": "区分完整点云、部分扫描和补全结果",
+      "use_in_our_figures": "真实数据关系要被比较时用相应结果；只列采集项时用变量名。"
+    },
+    {
+      "object": "输入与输出",
+      "form": "同场景图像＋结果／掩膜",
+      "source": "SAM",
+      "location": "图 1(a) 输入图像与有效掩膜",
+      "function": "同一任务的输入、提示和输出各自可见",
+      "use_in_our_figures": "示意可自绘配对；宣称实际能力时用实际模型输出。"
+    }
+  ]
+}

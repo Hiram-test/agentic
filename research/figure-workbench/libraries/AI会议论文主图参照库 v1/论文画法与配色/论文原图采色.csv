@@ -1,0 +1,36 @@
+﻿source,figure,role,hex,x0,y0,x1,y1,method,url
+SAM,图 1｜(a) 任务、(b) 模型、(c) 数据,模型分区底,#FFF2CC,715,70,730,115,RGB mode,https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+SAM,图 1｜(a) 任务、(b) 模型、(c) 数据,掩膜解码器底,#FBD497,755,90,815,119,RGB mode,https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+SAM,图 1｜(a) 任务、(b) 模型、(c) 数据,提示编码器底,#E0D5E7,750,328,778,350,RGB mode,https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+SAM,图 1｜(a) 任务、(b) 模型、(c) 数据,图像编码器底,#D5E8D4,950,200,975,232,RGB mode,https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+SAM,图 1｜(a) 任务、(b) 模型、(c) 数据,模型分区描边,#FFE699,694,62,695,63,Exact RGB pixel in marked original region,https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+SAM,图 1｜(a) 任务、(b) 模型、(c) 数据,掩膜解码器描边,#F5A748,738,81,739,82,Exact RGB pixel in marked original region,https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+SAM,图 1｜(a) 任务、(b) 模型、(c) 数据,提示编码器描边,#C091D4,737,325,738,326,Exact RGB pixel in marked original region,https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+SAM,图 1｜(a) 任务、(b) 模型、(c) 数据,图像编码器描边,#8EBA76,945,182,946,183,Exact RGB pixel in marked original region,https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+LDM,图 3｜像素空间、潜空间与条件输入,像素域底,#F8CECC,27,151,57,203,RGB mode,https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+LDM,图 3｜像素空间、潜空间与条件输入,潜空间底,#D5E8D4,221,102,255,134,RGB mode,https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+LDM,图 3｜像素空间、潜空间与条件输入,编解码器填充,#DAE8FC,112,84,134,106,RGB mode,https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+LDM,图 3｜像素空间、潜空间与条件输入,Q/K/V 单元底,#FFE6CC,335,227,348,250,RGB mode,https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+LDM,图 3｜像素空间、潜空间与条件输入,潜变量条填充,#547856,176,41,193,61,RGB mode,https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+LDM,图 3｜像素空间、潜空间与条件输入,像素域描边,#B7534F,38,18,39,19,Exact RGB pixel in marked original region,https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+LDM,图 3｜像素空间、潜空间与条件输入,潜空间描边,#81B265,192,18,193,19,Exact RGB pixel in marked original region,https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+LDM,图 3｜像素空间、潜空间与条件输入,编解码器描边,#6C8DBE,103,28,104,29,Exact RGB pixel in marked original region,https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+SLAM,图 1｜采集、检测与分割、定量、定位,框架浅灰底,#F3F3F3,105,60,165,95,RGB mode,https://www.sciencedirect.com/science/article/pii/S0926580523003072
+SLAM,图 1｜采集、检测与分割、定量、定位,步骤框内底,#FFFFFF,128,260,167,285,RGB mode,https://www.sciencedirect.com/science/article/pii/S0926580523003072
+BIM,图 3｜几何工作流、数据融合、运维工作流,几何工作流蓝线,#134D7B,21,582,847,1010,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S0926580525001682
+BIM,图 3｜几何工作流、数据融合、运维工作流,融合工作流绿线,#2C721A,939,582,2605,873,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S0926580525001682
+BIM,图 3｜几何工作流、数据融合、运维工作流,运维工作流橙线,#BE4802,2729,582,3533,796,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S0926580525001682
+SYN,图 1｜地面真值生成、模拟不完整扫描,第二模块蓝紫轮廓,#4463C0,426,1318,2910,1594,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S0926580525007812
+SYN,图 1｜地面真值生成、模拟不完整扫描,验证面板蓝紫字或线,#657688,1117,245,2866,950,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S0926580525007812
+SYN,图 1｜地面真值生成、模拟不完整扫描,桥体模型源图中灰,#797873,1064,394,1065,395,Exact RGB pixel in marked original region,https://www.sciencedirect.com/science/article/pii/S0926580525007812
+SYN,图 1｜地面真值生成、模拟不完整扫描,桥体模型源图深灰,#535353,1389,616,1390,617,Exact RGB pixel in marked original region,https://www.sciencedirect.com/science/article/pii/S0926580525007812
+SYN,图 1｜地面真值生成、模拟不完整扫描,桥体模型源图较浅中灰,#7F7E7A,1063,459,1064,460,Exact RGB pixel in marked original region,https://www.sciencedirect.com/science/article/pii/S0926580525007812
+VQA,图 1｜输入、视觉编码、融合编码、多模态解码,视觉编码区域蓝色块,#D1E0F3,567,808,1595,1318,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S0926580526003663
+VQA,图 1｜输入、视觉编码、融合编码、多模态解码,融合编码区域橙色块,#F6DCCD,709,43,1985,638,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S0926580526003663
+VQA,图 1｜输入、视觉编码、融合编码、多模态解码,多模态解码区域绿块,#D8E5C7,2162,142,3367,822,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S0926580526003663
+AE,图 1｜输入、气象特征提取、预测与联合优化,局部输入与特征分支底,#FFF9E6,10,95,67,245,RGB mode,https://www.sciencedirect.com/science/article/pii/S0306261926004757
+AE,图 1｜输入、气象特征提取、预测与联合优化,蓝色处理模块填充,#4883BB,669,177,710,228,RGB mode,https://www.sciencedirect.com/science/article/pii/S0306261926004757
+AE,图 1｜输入、气象特征提取、预测与联合优化,右侧预测与优化分区底,#F9EDED,2350,155,2390,211,RGB mode,https://www.sciencedirect.com/science/article/pii/S0306261926004757
+RSER,图 1｜天气预报与发电预测的数据流程,天气预报区标题底,#DD81C4,823,6,1681,92,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S1364032126002406
+RSER,图 1｜天气预报与发电预测的数据流程,流程卡片浅青底,#B5F1F1,343,127,686,458,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S1364032126002406
+RSER,图 1｜天气预报与发电预测的数据流程,流程节点深蓝标签底,#0B2A6A,377,330,669,407,RGB mode in source region and hue band,https://www.sciencedirect.com/science/article/pii/S1364032126002406

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "fullness",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "fullness.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "module_alignment",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "module_alignment.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "inside_alignment",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "inside_alignment.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "spacing",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "spacing.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "module_connections",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "module_connections.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "arrow_flow",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "arrow_flow.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "color",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "color.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "style",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "style.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "fill_hierarchy",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "fill_hierarchy.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  }
+]

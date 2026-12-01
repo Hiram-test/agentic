@@ -1,0 +1,99 @@
+{
+  "title": "A General Architecture for Bridge Engineering Intelligence",
+  "claim": "Across design, construction, and maintenance, bridge engineering intelligence connects observations and project records to task-specific representations and structural calculations. Engineering objectives and applicable requirements guide model setup and evaluation. The resulting evidence informs engineering decisions and, where needed, model revision or further checks.",
+  "paragraphs": [
+    7,
+    10,
+    15,
+    19,
+    23,
+    31,
+    39,
+    41,
+    43,
+    45,
+    48,
+    50,
+    55
+  ],
+  "alternatives": [
+    {
+      "title": "A General Architecture for Bridge Engineering Intelligence",
+      "paragraphs": [
+        10,
+        15,
+        19,
+        31,
+        39,
+        41,
+        43,
+        45,
+        48,
+        50,
+        55
+      ],
+      "selected": true,
+      "assessment": "Organizes the figure by engineering functions shared across tasks. Paragraph 10 gives the information–calculation–decision backbone. Paragraphs 19, 43, 48, and 50 explain how criteria and intermediate results affect evaluation and next actions. Paragraphs 15 and 55 support composing capabilities as needed."
+    },
+    {
+      "title": "The Evolution of Intelligence Paradigms in Bridge Engineering",
+      "paragraphs": [
+        10,
+        12,
+        15,
+        55
+      ],
+      "selected": false,
+      "assessment": "Organizes the figure by the development of rule-based, discriminative, generative, and agentic capabilities. It explains the review’s progression and differences in representation and processing. Shared interfaces, engineering constraints, and feedback would be secondary to the comparison of paradigms."
+    },
+    {
+      "title": "Intelligence Across the Bridge Life Cycle",
+      "paragraphs": [
+        7,
+        10,
+        45,
+        48,
+        50,
+        52,
+        55
+      ],
+      "selected": false,
+      "assessment": "Organizes the figure around design, construction, and maintenance responsibilities. The manuscript supports these application settings and envisages linked life-cycle records in paragraph 52. A figure organized by phase would chiefly explain where capabilities apply and would give less space to the mechanism that makes them reusable."
+    }
+  ],
+  "layout": {
+    "composition": "Use one landscape architecture diagram. Place four groups from left to right labelled Engineering information, Engineering representations, Models and computation, and Evaluation and decisions. Place Objectives and requirements above the middle and right groups. Add a conditional feedback loop below. Use Design, Construction, and Maintenance as three applications of the same architecture in the caption.",
+    "groups": {
+      "Engineering information": "Observations and measurements, drawings and project records.",
+      "Engineering representations": "Signals and features, geometry and component models, structured records and knowledge graphs. Use a trace, a small structural geometry sketch, and linked component identifiers as compact visual anchors.",
+      "Models and computation": "Structural analysis and simulation, estimation and prediction, and candidate or scenario generation as task-dependent branches.",
+      "Objectives and requirements": "Engineering objectives, technical specifications, code provisions, and assessment criteria.",
+      "Evaluation and decisions": "Show Engineering checks and Decision support as distinct nodes. Use compliance status, assessment results, or a recommended action as output labels where space permits."
+    },
+    "connections": [
+      "Engineering information → Engineering representations, to encode and structure evidence (paragraphs 15, 23, 39, 41).",
+      "Engineering representations → Models and computation, to supply model inputs and engineering context (paragraphs 10, 31, 39, 45).",
+      "Models and computation → Engineering checks, to evaluate calculated or predicted quantities (paragraphs 10, 48, 50). Where a generated candidate needs analysis, connect its geometry or scenario back to Engineering representations as a model input (paragraphs 15, 45).",
+      "Engineering representations → Engineering checks via a short bypass, for indicators that can be evaluated directly against prescribed criteria (paragraph 19).",
+      "Objectives and requirements → Models and computation, to guide model setup and load combinations. Objectives and requirements → Engineering checks, to supply criteria for evaluating results (paragraphs 45, 48, 50).",
+      "Engineering checks → Decision support, to inform an alert or recommended action (paragraphs 10, 19, 50).",
+      "When another check is warranted, use thin dashed return arrows from Engineering checks to Engineering representations for model or geometry revision and to Models and computation for a repeat calculation or another tool call (paragraphs 43, 48)."
+    ],
+    "optional_capabilities": "If labels fit at publication width, place small unnumbered labels next to the functions they support. Place Rule-based checks by Engineering checks, Discriminative inference by estimation and prediction, and Generative modeling by candidate or scenario generation. Place Agentic coordination beside the conditional return paths to indicate optional tool selection and coordination. Keep the labels independent.",
+    "visual_style": "Use pale fills to distinguish information roles, near-black labels, and a compact legend for forward information flow versus conditional feedback. Group the contents of each region and keep equivalent nodes at the same visual weight.",
+    "references": [
+      {
+        "figure": "Segment Anything, ICCV 2023, Figure 1",
+        "source": "https://arxiv.org/html/2304.02643",
+        "application": "Use recognizable technical objects within groups and explicitly name the directions of the feedback links."
+      },
+      {
+        "figure": "High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Figure 3",
+        "source": "https://arxiv.org/html/2112.10752",
+        "application": "Use bounded regions and a distinct external requirements input with arrows to the specific functions it governs."
+      }
+    ],
+    "verification": "Reference images and local style notes reviewed. Publication-width legibility and editable-object grouping await artwork."
+  },
+  "caption": "Figure 1. A general architecture for bridge engineering intelligence in design, construction, and maintenance. Observations and project records supply task-specific representations for structural analysis, prediction, or candidate generation. Generated geometries or scenarios can become inputs for subsequent analysis. Engineering objectives, specifications, and code provisions guide model setup and provide criteria for engineering checks. Checks use calculated results or directly derived indicators to inform decisions and can prompt model revision or repeat analysis. Rule-based checks, discriminative inference, generative modeling, and agentic coordination can be combined as the task requires."
+}

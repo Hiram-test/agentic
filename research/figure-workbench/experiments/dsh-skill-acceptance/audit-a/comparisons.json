@@ -1,0 +1,173 @@
+[
+  {
+    "id": "fullness",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "fullness.png",
+    "candidate_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference_box": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "module_alignment",
+    "reference": "03-Depth-Anything-CVPR2024-Fig1.png",
+    "comparison_file": "module_alignment.png",
+    "candidate_box": [
+      0.020603,
+      0.299427,
+      0.978661,
+      0.752149
+    ],
+    "reference_box": [
+      0.0,
+      0.016667,
+      0.5,
+      0.988095
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "f46ecdd7dc777cc08b54cda1d93402d64dbf46f5fb98e55780b091d426c225d2"
+  },
+  {
+    "id": "inside_alignment",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "inside_alignment.png",
+    "candidate_box": [
+      0.226637,
+      0.297994,
+      0.459161,
+      0.750716
+    ],
+    "reference_box": [
+      0.297131,
+      0.223361,
+      0.753074,
+      0.754098
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "spacing",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "spacing.png",
+    "candidate_box": [
+      0.0,
+      0.30086,
+      0.459897,
+      0.752149
+    ],
+    "reference_box": [
+      0.0,
+      0.332677,
+      0.299303,
+      0.889764
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "module_connections",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "module_connections.png",
+    "candidate_box": [
+      0.479029,
+      0.133238,
+      0.980132,
+      0.550143
+    ],
+    "reference_box": [
+      0.340637,
+      0.088583,
+      0.623008,
+      0.818898
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "arrow_flow",
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "comparison_file": "arrow_flow.png",
+    "candidate_box": [
+      0.292127,
+      0.729226,
+      0.977925,
+      0.959885
+    ],
+    "reference_box": [
+      0.668327,
+      0.029528,
+      0.988546,
+      0.883858
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+  },
+  {
+    "id": "color",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "color.png",
+    "candidate_box": [
+      0.22443,
+      0.296562,
+      0.74025,
+      0.752149
+    ],
+    "reference_box": [
+      0.171107,
+      0.221311,
+      0.811475,
+      0.770492
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "style",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "style.png",
+    "candidate_box": [
+      0.759382,
+      0.299427,
+      0.978661,
+      0.95702
+    ],
+    "reference_box": [
+      0.811475,
+      0.022541,
+      0.98668,
+      0.963115
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  {
+    "id": "fill_hierarchy",
+    "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+    "comparison_file": "fill_hierarchy.png",
+    "candidate_box": [
+      0.479029,
+      0.131805,
+      0.978661,
+      0.753582
+    ],
+    "reference_box": [
+      0.171107,
+      0.020492,
+      0.8125,
+      0.770492
+    ],
+    "candidate_sha256": "6add043e83f7b327e5043d898ac65c590bf84544fbc5adbae4cf153478ffa35b",
+    "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  }
+]

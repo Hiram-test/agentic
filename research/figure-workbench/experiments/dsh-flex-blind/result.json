@@ -1,0 +1,225 @@
+{
+  "accepted": false,
+  "visual_checks": [
+    {
+      "status": "revise",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。完整图以中部宽大的潜空间及去噪网络为重心，左右分别放像素空间和条件输入。下沿的算子图例和回路线占用大部分横向空间，分区之间的窄缝用于过线。",
+      "candidate_observation": "四个等高主体横贯中部。上面左侧放图例，右半部放目标与要求，顶侧长线传递直接指标。下方反馈从表征框下方延伸至检查框右侧，决策支持独占右下角。左下桥梁输入下方约 370 × 145 px 的区域只有白底。",
+      "difference": "图 1 判为需改。第一优先重排主要模块并缩短下方回路，处理右下集中与左下空带。保留图例、端口和反馈线实际所需的净空。当前正文第 12、14 行仍指向旧四范式图和 (a)–(d) 分图，须与最新通用架构任务同步更正。",
+      "test": "先看 fullness.png 中保留四边的完整图。以候选 PDF 的 150 mm 页面宽度折算，左下无走线空带约 41 × 16 mm。项目最终印刷宽度未单列，150 mm 是当前报送 PDF 的核对基准。重排后按同宽对照前后成图并复验端口。",
+      "overall_balance": "revise",
+      "overall_evidence": "样图最大面积和最密集细节集中在中部，左右技术分区承接输入与输出，底部图例和回线共同填充下沿。成图主体横向占位充分，上方图例和直接指标走线对应明确用途，下方反馈走廊也有用途。三条回线与末端输出集中在中部至右侧，左下留下明显无功能空带。四个近似等权重的大框进一步削弱模型与检查汇合处的重心，形成下方一侧疏空、一侧图文与回线叠置的差距。",
+      "model_status": "revise",
+      "id": "fullness",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "fullness.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png。(a) 底排的四个提示示例框和输入照片共用上沿、下沿，照片与提示组之间另留横向间隔。",
+      "candidate_observation": "Bridge Inputs、Representations、Models & Computation、Engineering Checks 四框共用上沿 y≈217、下沿 y≈516 和主线中轴 y≈366。宽度依内容变化。上方 Objectives & Requirements 横跨模型和检查的两个端口。右下 Decision Support 与 Engineering Checks 右缘同在 x≈1322，中心向右偏约 18 px，其中心接到检查框在 x≈1200 的下行出口。",
+      "difference": "主排四框共线，主线在共同中轴上。上下支路偏移均可由已画出的输入或输出解释。目标框中心 x≈892 由两个下行端口的覆盖范围决定，未与单个主框共轴。",
+      "test": "在 module_alignment.png 核对五个样图对象及四个成图主框的共线边界，在完整成图复核上下支路和右侧列。坐标取成图像素。",
+      "id": "module_alignment",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "module_alignment.png",
+      "candidate_box": [
+        0.019868,
+        0.299427,
+        0.978661,
+        0.750716
+      ],
+      "reference_box": [
+        0.008964,
+        0.604331,
+        0.297311,
+        0.826772
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png。(c) 底部 SA-1B 框内标题居上，条目沿同一左起点排列，配图放在右列并与列表主体并排。",
+      "candidate_observation": "Representations 的 Signal features、Geometry、Linked records 三行文字共用 x≈432 的起点，左侧图标共享约 x=336–424 的列带。连点图按可见圆点边缘略内收。标题居中，首行图标及标签与标题有明显间隔，末行下方仍有内边距。",
+      "difference": "样图左文字右图，成图左图右标签。成图左对齐使横向入口先遇到图形列，三行读序稳定。完整成图中 Models & Computation 也沿同一图标列和同一文字起点排列，Bridge Inputs 的上下图文沿各自模块中轴排列。",
+      "test": "在 inside_alignment.png 沿标题、三行标签起点和图标列检查，结合完整图核对相邻模块的视觉边界。",
+      "id": "inside_alignment",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "inside_alignment.png",
+      "candidate_box": [
+        0.228109,
+        0.297994,
+        0.459161,
+        0.750716
+      ],
+      "reference_box": [
+        0.699203,
+        0.442913,
+        0.943227,
+        0.879921
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。Pixel Space 左侧留出窄页边，和 Latent Space 之间保留紧凑过线缝，内部图形明显内收。",
+      "candidate_observation": "主排左右外缘分别距图边约 35、37 px，三个横向过线缝约 44–45 px。Bridge Inputs 内桥形图与框边分开，Representations 的 Signal features 右侧约余 14 px。完整图中 Engineering Checks 和 Decision Support 的粗体标题距侧边仅约 10 px，目标框副标题底部离框线约 4–6 px。",
+      "difference": "主排组间距规律且有走线功能，左下余白缺少对应内容或连接。右端标题与目标框副标题较紧。优先随整体重排重新分配框宽和内边距。",
+      "test": "在 spacing.png 查看外边界、横向箭头缝及框内留白，并以 fullness.png 补核右端和底部。按 150 mm 报送 PDF 折算，左右外边距约 3.9 和 4.1 mm，主排组间距约 4.9 mm，右端标题侧边约 1.1 mm，目标框副标题底部约 0.4–0.7 mm。",
+      "id": "spacing",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "spacing.png",
+      "candidate_box": [
+        0.0,
+        0.293696,
+        0.487859,
+        0.759312
+      ],
+      "reference_box": [
+        0.0,
+        0.016393,
+        0.306352,
+        0.770492
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png。(b) 提示编码器和图像编码器各以独立竖线连到上方解码器，两个接点的横向 间隔清楚。",
+      "candidate_observation": "Objectives & Requirements 的两个底部出口分别直下到模型框和检查框，Model setup 与 Criteria 标签位于各自竖线右侧。Direct indicators 从 Representations 顶部绕过目标框，在检查框顶边独立入框，距 Criteria 的入口约 177 px。",
+      "difference": "三处顶边接点分开，局部标签与线可区分，主排横向端口也互相对正。直接指标走大外环是当前排布的结果，重排时需保留独立端口并复核净空。",
+      "test": "在 module_connections.png 逐一从供给框下沿追到两个目标上沿，再在 fullness.png 追查顶侧旁路的真实起点，核对旁路未接入目标框。",
+      "id": "module_connections",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "module_connections.png",
+      "candidate_box": [
+        0.420898,
+        0.133238,
+        0.977925,
+        0.385387
+      ],
+      "reference_box": [
+        0.341633,
+        0.106299,
+        0.62251,
+        0.883858
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。去噪网络内浅灰虚线与黑色实线区分跳接和主传递，箭头对着可辨认的节点，完整版下方图例解释不同符号。",
+      "candidate_observation": "实线主排从 Inputs 经 Representations、Models 到 Checks，再下达 Decision Support。顶部规则分接模型与检查，表征另经 Direct indicators 到检查。底部实线 Candidate input 从模型回到表征，Repeat analysis 虚线从检查回到模型，Revise model 虚线也从检查出发，却终止在 Representations 底边。",
+      "difference": "实虚线和箭头方向可追踪，未见交叉误连。Revise model 的字面对象与实际入口存在歧义，且两条返回 Representations 的线都接在框底，未指明回送何种工程对象。正文支持根据中间结果继续检查，对这条具体回送的落点仍需明确。",
+      "test": "用 arrow_flow.png 逐条从检查底边追踪两个虚线箭头，并在 fullness.png 对照图例和上方三条入口线。按正文第 15、19、50 行核对规则、结果与后续动作。明确 Revise model 的接收对象后，再复核标注与端口是否相符。",
+      "id": "arrow_flow",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "arrow_flow.png",
+      "candidate_box": [
+        0.226637,
+        0.485673,
+        0.979397,
+        0.959885
+      ],
+      "reference_box": [
+        0.17623,
+        0.22541,
+        0.835041,
+        0.790984
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。Conditioning 用灰浅底包住有不同填色的条件类别和蓝色算子，黑色文字保持各小类可读。",
+      "candidate_observation": "Representations 用浅青底及青色图标，Models & Computation 用浅紫底及紫色线图，Engineering Checks 用浅黄底及深赭色比较图。三框的标题和标签近黑，连接仍用中性深灰。检查框把证据与限值区分为点和竖线。",
+      "difference": "底色和图标色随工程类别变化，主线保持统一。证据点和限值线无需仅凭颜色区分。这些对象的填色均匀，未见承担数值映射的渐变或色标。",
+      "test": "在 color.png 对照具体框、文字、图标和箭头，再在完整图确认输入和决策等其余分区延续浅底近黑文字。",
+      "id": "color",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "color.png",
+      "candidate_box": [
+        0.228109,
+        0.30086,
+        0.977925,
+        0.750716
+      ],
+      "reference_box": [
+        0.809426,
+        0.022541,
+        0.98668,
+        0.961066
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "02-Latent-Diffusion-CVPR2022-Fig3.png。Conditioning 以粗体标题、常规标签和克制边线区分区域与内容，输入子类和算子均有可辨形状。",
+      "candidate_observation": "Engineering Checks 和 Decision Support 使用相同的深灰细边、直角框、近黑粗体标题和常规正文。点与竖线的线型、Alert or action 的字形在同缩尺局部仍可辨。右侧粗体标题较贴边。",
+      "difference": "两图以标题字重和清楚的轮廓建立层级。当前导出尺寸下小标签可读，标题侧边余量归入间距修订。工程示意图承担测量、几何、关联、计算和限值比较等可见作用。",
+      "test": "查看 style.png 和 fullness.png，并以 150 mm PDF 报送页宽为当前基准。PPTX 幻灯片 XML 有 62 个形状、26 个连接线、28 个组，无嵌入图片，支持对象级编辑。其中文字和图形分组的逐对象编辑操作及第三方来源授权未实测或核实。",
+      "id": "style",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "style.png",
+      "candidate_box": [
+        0.760118,
+        0.299427,
+        0.978661,
+        0.958453
+      ],
+      "reference_box": [
+        0.809426,
+        0.022541,
+        0.98668,
+        0.961066
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "01-Segment-Anything-ICCV2023-Fig1.png。(b) 白底上是一个浅黄、细黄边的模型外框，内部橙色解码器、紫色提示编码器、绿色图像编码器各有独立填充和描边，竖向箭头串接子模块。",
+      "candidate_observation": "白底上 Models & Computation 是带细深灰外框的浅紫区域，内部三行工程图示与标签共用父框底色，依靠标题、列对齐和行距形成次级组。右侧可见独立的 Engineering Checks 相邻边线。",
+      "difference": "样图用子框区分有独立端口和连接的部件。成图三行表示同一模型区的能力，浅底父框与三行图文已建立可辨层级。任务说明允许将范式作为能力或可选路径，此处所见的扁平分组有依据。",
+      "test": "在 fill_hierarchy.png 对照外框、区域底色、内层边界和子项语义，再在完整图确认相邻检查框属于独立同级分区。",
+      "unsupported_difference": false,
+      "id": "fill_hierarchy",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "fill_hierarchy.png",
+      "candidate_box": [
+        0.4805,
+        0.30086,
+        0.769684,
+        0.750716
+      ],
+      "reference_box": [
+        0.341633,
+        0.106299,
+        0.62251,
+        0.801181
+      ],
+      "candidate_sha256": "3ef014c0cae70a2d2d4dca5d951332c3815ff540333f737a5ee591733a28fa4e",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    }
+  ]
+}

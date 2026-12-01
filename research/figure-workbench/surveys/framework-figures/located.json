@@ -1,0 +1,172 @@
+{
+  "mae": [
+    [
+      0,
+      [
+        308.86199951171875,
+        341.4111022949219,
+        545.1155395507812,
+        427.17230224609375
+      ],
+      "Figure 1. Our MAE architecture. During pre-training, a large random subset of image patches (e.g., 75%) is masked out. The encoder is applied to the small subset of visible patches. Mask tokens are introduced a"
+    ]
+  ],
+  "blip2": [
+    [
+      0,
+      [
+        306.93798828125,
+        331.20831298828125,
+        542.9336547851562,
+        405.9953918457031
+      ],
+      "Figure 1. Overview of BLIP-2\u2019s framework. We pre-train a lightweight Querying Transformer following a two-stage strat- egy to bridge the modality gap. The first stage bootstraps vision- language representation "
+    ]
+  ],
+  "clip": [
+    [
+      1,
+      [
+        54.9379997253418,
+        253.36599731445312,
+        541.4442749023438,
+        295.2093811035156
+      ],
+      "Figure 1. Summary of our approach. While standard image models jointly train an image feature extractor and a linear classi\ufb01er to predict some label, CLIP jointly trains an image encoder and a text encoder to p"
+    ]
+  ],
+  "detr": [
+    [
+      6,
+      [
+        34.0159912109375,
+        132.1814727783203,
+        379.9129333496094,
+        207.33155822753906
+      ],
+      "Fig. 2: DETR uses a conventional CNN backbone to learn a 2D representation of an input image. The model \ufb02attens it and supplements it with a positional encoding before passing it into a transformer encoder. A t"
+    ]
+  ],
+  "nerf": [
+    [
+      4,
+      [
+        34.01599884033203,
+        147.66702270507812,
+        379.9075622558594,
+        229.3605499267578
+      ],
+      "Fig. 2: An overview of our neural radiance \ufb01eld scene representation and di\ufb00er- entiable rendering procedure. We synthesize images by sampling 5D coordinates (location and viewing direction) along camera rays ("
+    ]
+  ],
+  "pointnet": [
+    [
+      2,
+      [
+        50.111968994140625,
+        239.2324676513672,
+        545.11474609375,
+        281.2823486328125
+      ],
+      "Figure 2. PointNet Architecture. The classi\ufb01cation network takes n points as input, applies input and feature transformations, and then aggregates point features by max pooling. The output is classi\ufb01cation scor"
+    ]
+  ],
+  "meshgraphnets": [
+    [
+      2,
+      [
+        108.0,
+        210.7384796142578,
+        504.0033264160156,
+        264.5370178222656
+      ],
+      "Figure 2: Our model can predict dynamics of vastly different physical systems, from structural mechanics over cloth to \ufb02uid dynamics. We demonstrate this by simulating (a) a \ufb02ag waving in the wind, (b) a deform"
+    ]
+  ],
+  "graphcast": [],
+  "vit": [
+    [
+      2,
+      [
+        108.0,
+        266.32147216796875,
+        504.00335693359375,
+        320.1190490722656
+      ],
+      "Figure 1: Model overview. We split an image into \ufb01xed-size patches, linearly embed each of them, add position embeddings, and feed the resulting sequence of vectors to a standard Transformer encoder. In order t"
+    ]
+  ],
+  "dino": [
+    [
+      1,
+      [
+        308.53900146484375,
+        228.3690948486328,
+        546.6838989257812,
+        357.96539306640625
+      ],
+      "Figure 2: Self-distillation with no labels. We illustrate DINO in the case of one single pair of views (x1, x2) for simplicity. The model passes two different random transformations of an input image to the stu"
+    ]
+  ],
+  "dreamfusion": [
+    [
+      3,
+      [
+        108.0,
+        146.97030639648438,
+        504.004150390625,
+        179.00962829589844
+      ],
+      "Figure 2: Comparison of 2D sampling methods from a text-to-image diffusion model with text \u201ca photo of a tree frog wearing a sweater.\u201d For score distillation sampling, as an example we use an image generator th"
+    ]
+  ],
+  "grounding-dino": [
+    [
+      1,
+      [
+        238.51400756835938,
+        590.0609130859375,
+        480.51361083984375,
+        599.1958618164062
+      ],
+      "Fig. 2: Extending closed-set detectors to open-set scenarios."
+    ]
+  ],
+  "sam2": [
+    [
+      4,
+      [
+        70.16100311279297,
+        169.0189208984375,
+        541.4839477539062,
+        222.88897705078125
+      ],
+      "Figure 3 The SAM 2 architecture. For a given frame, the segmentation prediction is conditioned on the current prompt and/or on previously observed memories. Videos are processed in a streaming fashion with fram"
+    ]
+  ],
+  "controlnet": [
+    [
+      2,
+      [
+        308.86199951171875,
+        189.3129119873047,
+        545.2766723632812,
+        271.2370910644531
+      ],
+      "Figure 2: A neural block takes a feature map x as input and outputs another feature map y, as shown in (a). To add a ControlNet to such a block we lock the original block and create a trainable copy and connect"
+    ]
+  ],
+  "flamingo": [
+    [
+      2,
+      [
+        108.0,
+        214.52304077148438,
+        504.0009460449219,
+        268.3750915527344
+      ],
+      "Figure 2: Flamingo results overview. Left: Our largest model, dubbed Flamingo, outperforms state-of-the-art \ufb01ne-tuned models on 6 of the 16 tasks we consider with no \ufb01ne-tuning. For the 9 tasks with published f"
+    ]
+  ],
+  "alphafold3": []
+}

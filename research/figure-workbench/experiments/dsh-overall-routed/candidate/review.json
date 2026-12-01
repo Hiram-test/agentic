@@ -1,0 +1,252 @@
+{
+  "theme": "pass",
+  "theme_evidence": "成图表达桥梁工程智能的通用架构。测量、图纸和记录经信号特征、几何与关联记录进入计算、校核和决策，对应正文第 10、15、23、31、39、41 段。要求分别约束建模与校核，校核支持行动和按需复查，对应第 19、43、45、48、50 段。计算框内三项能力并列，案例和四种范式未被编成顺次执行的流程，符合第 15、55 段对能力组合的说明。图 1 整体交付判定为需改，优先处理整图布局。",
+  "checks": [
+    {
+      "stage": "layout",
+      "status": "revise",
+      "evidence": "等宽整图中，主流程集中在中部横带，要求与决策分居右上和右下，左上在输入框与指标旁路之间形成约 49 × 12 mm 的连续空区，视觉重心偏右。上方指标旁路、下部反馈和左下图例分别占用有功能的通道。输入左缘、校核与决策右缘以及决策底边距画布边约 4 mm。表征、计算和校核共享上沿与下沿，输入框与它们共享下沿，三个水平箭头同轴，相邻主框净距约 6 mm。表征框三行文字共用起点，图示另列，图文组在框内两侧余量相近。右上局部拥挤，Criteria 字尾距直接指标旁路的箭头约 1 mm。应先重排主要模块，再复核端口和框内净空。",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png，完整图由中间潜空间承担主要重量，左侧像素区和右侧条件区在顶部呼应，底部图例承接主体。01-Segment-Anything-ICCV2023-Fig1.png 的 (b) 中，两个编码器共用底部基准并沿独立竖线接入解码器，(c) 将往返连接分布在节点上下。",
+      "test": "以成图 PDF 页宽 150 mm 对照等宽完整图，保留四周边界。按原图 1359 px 对应 150 mm 换算空区、外缘、框间距和端口净空。改稿后以同宽复看整图，确认右侧聚集与左上空区缓解，并从每路上游追到实际入口。"
+    },
+    {
+      "stage": "style",
+      "status": "revise",
+      "evidence": "近白背景、近黑文字、浅色分类底与深灰直角框清楚。桥梁、信号、几何、关系节点和计算图示分别承担可辨的技术含义。标题粗体、标签常规字重，PPTX 文字为 8 和 8.5 pt，150 mm 对照中主要标签可读。校核与决策同用浅黄底、等宽外框和相近标题权重，终点的视觉层级主要由粗箭头和标题语义建立。任务要求两个独立节点，当前共同底色也缺少可见父区来说明分组。PPTX 首张幻灯片有 21 个组合、64 个原生形状及文本对象、16 个原生连接对象，零图片对象。六个模块及图例有具名组合。未见第三方图像、标识或渐变色标。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png 的 (b) 用浅黄外区标出父级，编码器与解码器用各自的浅色填充和细边区分。02-Latent-Diffusion-CVPR2022-Fig3.png 以浅底区分像素、潜空间和条件输入，并用局部节点色与线型支持扫读。",
+      "test": "在 150 mm 成图上辨认校核结果与独立的决策终点，复核较长标签及细线箭头。检查 PPTX 的 slide1.xml 中原生组合、文本和连接对象的数量、字号及模块归属。当前仅核验对象结构，移动模块时连线是否随动尚未实测。"
+    },
+    {
+      "stage": "content",
+      "status": "revise",
+      "evidence": "可沿四条粗实线从输入经表征、计算、校核追到决策。上方指标旁路由表征直达校核，第 19 段支持直接指标对判据。要求框分别落到模型设置和校核判据，对应第 45、48、50 段。Candidate input 由计算返回表征，对应第 15、36、38、45 段的候选几何或工况再输入。校核以两条虚线返回计算和表征，对应第 43、48 段的复查及调整，起终点、方向和条件线型可辨。校核框的 Evidence 与 Limit 色条及阈线应在图注中明确为比较示意，正文未给出对应的量值、单位或比例。正文第 12 段仍将图 1 称作范式演进，第 14 段仍列 (a)–(d) 四个案例式分图，均与成图冲突。",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png 的 (c) 明示 annotate 与 train 的方向，用独立虚线引向数据集。02-Latent-Diffusion-CVPR2022-Fig3.png 将条件输入引到特定处理入口，并在下方解释辅助线型和符号。两图用于对照连接表达，工程含义以本稿正文为据。",
+      "test": "逐条复核 10 条模块间连线的起点、箭头尖端、输入输出与正文对应，结合图例区分候选信息回送和条件反馈。交付前将第 12 段指图句和第 14 段图注同步到通用架构，并确认图注涵盖设计、施工、养护和比较符号含义。Evidence 与 Limit 的实际参数未核验。"
+    }
+  ],
+  "visual_checks": [
+    {
+      "status": "revise",
+      "reference_observation": "Latent Diffusion Fig. 3 完整图把主要重量放在中央潜空间，左侧像素处理、右侧条件模块同时上顶，底部连续布置图例和条件模块的下段。上下空隙分别服务于顶部通路和底部图例。",
+      "candidate_observation": "完整成图以四个模块组成横向主排，要求框居右上，决策框落在最右下，左下有图例。实线旁路占上方中右部，回送线占中下部。左上从版心左边到旁路起点、到输入框上沿，仍约有 49 × 12 mm 的连续空区。下沿中部在反馈标签之下也有净空。",
+      "difference": "优先重排主要模块。与样图中央聚集、左右有支撑的分布相比，成图的上方和下方关键实体都集中在右侧，主排之外左上缺少信息，右上判据入口却局部偏紧。图例带与反馈通道承担阅读功能，应保有其净空。",
+      "test": "以 PDF 的 150 mm 幅宽比较两张等宽完整图。按框位方案的四周 4 mm 边距，输入左缘、校核及决策右缘距纸边均约 4 mm，决策底边约 4 mm。重排后沿用同宽和四边基准复看占位、左右重量和各路可追读性。",
+      "overall_balance": "revise",
+      "overall_evidence": "等宽全图中，样图由横向较宽的潜空间承载中心，像素区与条件区分居两翼并在顶部呼应，下方图例贴着处理区。成图主要信息形成一条中腰带，辅助实体向右上和右下集中，左上空区没有图例或走线填充。上部旁路、下部回送和左下图例的留白各有用途，失衡在于主排之外的实体分配及右上局部拥挤。",
+      "model_status": "revise",
+      "id": "fullness",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "fullness.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "Latent Diffusion Fig. 3 左、中、右三个外框共用上沿，中央几组 Q/K/V 单元排在同一处理轴附近。",
+      "candidate_observation": "表征、模型计算、工程校核共享约 y=25 mm 的上沿和 y=50 mm 的下沿。主线共用约 y=37 mm 的轴线，接近三框中心；输入框向上展开而下沿与主排对齐。",
+      "difference": "样图三个区域主要共用上沿，成图相邻三框同时共用上下沿。输入框上展可从桥梁图示及双行输入文字读出用途，直连仍顺着共同横轴。",
+      "test": "在对照图沿三框上下沿各作一条水平基准线，再用完整图核对输入至校核的三个箭头均接入侧边，主线距三框几何中心约 0.5 mm。",
+      "id": "module_alignment",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "module_alignment.png",
+      "candidate_box": [
+        0.225166,
+        0.308023,
+        0.980868,
+        0.667622
+      ],
+      "reference_box": [
+        0.01127,
+        0.018443,
+        0.987705,
+        0.766393
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "Segment Anything Fig. 1(c) 的 SA-1B 框内，项目符号及文字起点分别左对齐，照片列大体与列表的上下范围对应，标题在上方另起一行。",
+      "candidate_observation": "表征框内三条文字同起于一条左缘，左侧图形共同占一窄列，图形可见轮廓略有出入。居中标题和下方左对齐的图文组间有可见间隔，图文组左右余量接近。",
+      "difference": "样图采取列表和照片两列，成图采取逐行图标与标签。三行文字起点一致，图标列的轻微边缘差符合折线、网格与节点图的轮廓变化。",
+      "test": "按 150 mm 幅宽复核三行标签起点约 x=45.8 mm，图示列约从 x=37 mm 起，逐行检查图标与标签能被读成一组。",
+      "id": "inside_alignment",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "inside_alignment.png",
+      "candidate_box": [
+        0.228109,
+        0.313754,
+        0.451803,
+        0.660458
+      ],
+      "reference_box": [
+        0.698207,
+        0.442913,
+        0.944223,
+        0.879921
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "Latent Diffusion Fig. 3 像素区与潜空间之间的窄缝由水平线穿过，外围留有页边，图形和字标签在各自框内可分辨。",
+      "candidate_observation": "输入左缘距画布约 4 mm，至表征框的间隔约 6 mm，由主线箭头跨越。桥梁图示与输入文字各自成行。表征三行留有可辨间隔，最靠近右边的标签仍有约 2 mm 净空。",
+      "difference": "本图框间距比样图像素区与潜空间的窄缝宽，容纳了可见的实心箭头。局部框边或文字未相压。版心的左上无功能空区已计入整图丰满度。",
+      "test": "用原图 1359 px 对应 150 mm 换算，复核纸边到输入框约 36 px、框间约 54 px、表征长标签到右框约 20 px。",
+      "id": "spacing",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "spacing.png",
+      "candidate_box": [
+        0.0,
+        0.194842,
+        0.452539,
+        0.661891
+      ],
+      "reference_box": [
+        0.0,
+        0.018443,
+        0.315574,
+        0.778689
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "Segment Anything Fig. 1(b) 的两个编码器在各自的竖直轴上接入解码器，箭体与图内文字分开，入口处有独立走线路径。",
+      "candidate_observation": "要求框以两条约 5 mm 的竖线分别进入计算和校核。局部图切掉判据标签右部，完整图可见 Criteria 位于判据箭头和 Direct indicators 并列入口之间。两入口中心距约 13 mm，Criteria 末端距右侧入口箭头左缘约 1 mm。",
+      "difference": "两条要求连线均直达下游顶边。校核入口把判据标签和另一支路箭头压在同一小段空隙内，缩印时两种输入容易被读成一组。",
+      "test": "优先随模块重排调整校核顶边的端口和标签位置，再在 150 mm 全图连读要求框至模型设置和判据入口，确认判据标签与旁路各自有可辨净空。",
+      "id": "module_connections",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "module_connections.png",
+      "candidate_box": [
+        0.477557,
+        0.143266,
+        0.906549,
+        0.401146
+      ],
+      "reference_box": [
+        0.340637,
+        0.104331,
+        0.623008,
+        0.767717
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "Segment Anything Fig. 1(c) 将 annotate 与 train 分置模型和数据节点的上、下通道，右侧另以虚线路径进入数据集框。",
+      "candidate_observation": "下部局部中，Candidate input 从计算底边折回表征，Repeat analysis 从校核折回计算，Revise model 走更下方通道返回表征。最后一条粗实线由校核向下进入决策。完整图可见上方指标旁路从表征进入校核，要求框的两箭头分别进入计算和校核。",
+      "difference": "成图有三条回送，较样图的回路密集，但各段箭头方向和终点可逐条追踪。两条细虚线与候选输入实线及粗主线可辨，未见回送交叉或误接。入口标签间隔另见模块连接项。",
+      "test": "从桥梁输入依次沿主线到决策，再分别逆查三个回送的箭尾和箭头。结合全图图例核对虚线代表条件反馈，检查上方旁路和两条要求支路的入口。 正文现有图注仍称图 1 为四范式及 (a)–(d) 分图，需随通用架构图同步更新。",
+      "id": "arrow_flow",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "arrow_flow.png",
+      "candidate_box": [
+        0.225901,
+        0.455587,
+        0.980868,
+        0.959885
+      ],
+      "reference_box": [
+        0.667331,
+        0.031496,
+        0.99004,
+        0.879921
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "Latent Diffusion Fig. 3 用浅红、浅绿和浅灰区分外层功能域，较深或较饱和的颜色集中在节点和子块，主要标签近黑。",
+      "candidate_observation": "表征、计算与校核分别用浅绿、浅紫和浅黄底，标题和标签近黑。绿紫线图与各自区域相呼应，校核只在 Evidence、Limit 和阈线使用较深赭色，背景及色条均为平涂。",
+      "difference": "成图用较低饱和度的浅底和少量较深图形色，分类边界与正文对比均可辨。此项判可见配色，校核和决策之间的层级差异见填充层级项。",
+      "test": "在全图尺寸下核对近黑标题和三类浅底，逐一辨认深浅赭色条与虚线阈标。色条只有 Evidence 和 Limit 的示意标签，图面可核验其区分，缺少可核实的量值映射。",
+      "id": "color",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "color.png",
+      "candidate_box": [
+        0.226637,
+        0.310888,
+        0.980868,
+        0.661891
+      ],
+      "reference_box": [
+        0.012295,
+        0.020492,
+        0.98668,
+        0.768443
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "Latent Diffusion Fig. 3 的扩散过程和去噪 U-Net 用无衬线标题、轮廓和模块宽度区分角色，局部符号仍可从浅色底中读出。",
+      "candidate_observation": "Models & Computation 是近黑粗体标题，三条普通字重的无衬线标签逐行配淡紫区内细线图。直角深灰外框清楚，长标题及 Structural analysis 靠框边但仍完整可读。",
+      "difference": "样图有圆角和公式，成图采用样式说明允许的直角与一致字族。等宽成图可直接分辨标题、三行标签与三类细线图，未见字形截断。",
+      "test": "以 150 mm 的 PDF 页宽复核模型框标题、最长标签和最细的预测线，检查同级文字的字重、基线和边框附近的可读性。 PPTX 首张幻灯片包含可编辑的原生形状与组合，未发现图片对象。",
+      "id": "style",
+      "reference": "02-Latent-Diffusion-CVPR2022-Fig3.png",
+      "comparison_file": "style.png",
+      "candidate_box": [
+        0.479765,
+        0.312321,
+        0.725533,
+        0.661891
+      ],
+      "reference_box": [
+        0.297131,
+        0.106557,
+        0.757172,
+        0.756148
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "Segment Anything Fig. 1(b) 在白背景上以浅黄矩形和浅黄细描边标出父级模型区，内部再用橙、淡紫、淡绿填充和相应轮廓标出解码器与两个编码器，父区和子块边界可同时辨认。",
+      "candidate_observation": "成图近白背景上，工程校核和决策支持各有独立的深灰直角框，两块同用浅黄底，靠粗箭头串接。校核内 Evidence、Limit、阈标及结果文字直接放在浅黄底上，由色条和间距成组。决策内以粗标题及普通文字分层。两框外无共同父框。",
+      "difference": "任务把校核和决策定义为不同的上下游角色，图面却赋予两块相同的强调底色、等宽外框与同级标题处理，结果节点的视觉身份主要靠箭头和文字建立。样图的共享区域色有可见的父框提供分组依据。成图里的比较符号已有局部分组，差距集中在校核域与决策输出的区分。",
+      "test": "在 150 mm 版面上核对整图配色和两框读序，分别定位校核比较、校核结果及最终决策。调整后复核跳过文字扫视时仍能区分校核区域与终点。",
+      "unsupported_difference": true,
+      "model_status": "revise",
+      "id": "fill_hierarchy",
+      "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+      "comparison_file": "fill_hierarchy.png",
+      "candidate_box": [
+        0.753495,
+        0.312321,
+        0.979397,
+        0.959885
+      ],
+      "reference_box": [
+        0.341135,
+        0.104331,
+        0.623008,
+        0.805118
+      ],
+      "candidate_sha256": "9b40d8ca69cc1b482faad59cb939ffecbc4db14b53429499ae7c2281e19eb6f3",
+      "reference_sha256": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be"
+    }
+  ],
+  "overall_balance": "revise",
+  "accepted": false
+}

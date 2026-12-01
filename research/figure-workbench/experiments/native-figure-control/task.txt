@@ -1,0 +1,1 @@
+请读取当前目录的 SKILL.md，并按它完成 figure-brief.txt 中的论文框架主图任务。正文在 manuscript.txt，指定样图及说明在 references/，顺序见 references/selected.txt。只在当前工作目录内生成文件。

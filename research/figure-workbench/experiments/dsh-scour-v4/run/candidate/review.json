@@ -1,0 +1,324 @@
+{
+  "theme": "pass",
+  "theme_evidence": "第1段的操作问题是洪水期间何时为某墩请求定向巡检。图从洪水时窗与共同墩号起步，先对时和标记数据质量。第2段的水位和流量、重复声学床面剖面、墩身或桥面运动分别映射到三条并行证据支路。第3段由三路共同进入 Joint review，核对一致性及证据充分性，再分为定向巡检、分析员复核和继续监测；现场发现写回同墩证据档案供下一轮使用。作为英文论文首图，现稿交代完整通用方法及其决策出口。桥墩剖面仅在床面证据卡内示意，曲线无实测刻度、工程名称或数值阈值，整体结构符合通用架构职责。主题通过，当前成图交付判定为需改。",
+  "checks": [
+    {
+      "stage": "layout",
+      "status": "revise",
+      "evidence": "先以 150 mm 源 PDF 和 fullness.png 同宽比较整图。成图重心位于三联证据与联合校核之间，主体轴 x=69.5 mm，右侧留给反馈，底排两框之间留给回写。整体空间分配通过，当前布局需局部修订。时窗框与质控框共用 x=44/95 mm 左右沿及 x=69.5 mm 中轴，中央证据卡稍窄但共轴。证据三卡同排 y=34/56 mm，处置三卡同排 y=85/94 mm，两排共享 x=25.5/69.5/113.5 mm 三列轴。跨三列的 Joint review 与两排组合外缘同为 x=6/133 mm，父框两侧各外放 3 mm。处置入箭头相对列轴左偏 15 mm，为右侧条件标签留位。底排现场发现与同墩档案各与第一、三列齐边，跨列回写共用 y=103.5 mm；档案右侧回线与校核侧入口相接。三证据标题和来源标签分别共基线，图域共用上下沿，异形图示按列轴居中。底边仅余 1 mm，床面标签字形距卡侧边约 1.2 mm。",
+      "reference": "主样图 v4-p39-b10-fig1.jpeg（V4 第39页，B10，Pallante 等，Fig. 1）以顶部居中入口、框内同排三路、下部中轴与侧向支路组织整图，侧方空间用于输入虚线。成图增加横跨三列的校核和下游三处置，有第3段依据。v4-p58-b37-fig1.png 中央框内重复技术对象按共同水平位置和各自时序轴组织，适用于比较三证据框的图域和内部对齐。",
+      "test": "保留现有主排和反馈通道，局部收紧质控框、缩短床面标签，底排可上移约 1–2 mm 以增大底边余量。当前 150 mm 渲染为改前基线。取得改后渲染后，以同一宽度并排验证底边余量增大、床面标签距框边改善、对应标题和图域仍对齐。复量两上游框与中列的共轴、证据与处置两排的共边、跨列框外缘和底排两框共边。逐一重查缩框的入线、父框顶边与分流干线，以及底排上移影响的巡检入线、底排横线、右侧折点及联合校核侧入口。"
+    },
+    {
+      "stage": "style",
+      "status": "revise",
+      "evidence": "白底、浅灰分类底框、近黑 Arial 与橙色证据连线可读，三证据同层同权。现有质控框宽 51 mm、圆角约 0.58 mm，采用 9 pt 粗体加 7.5 pt 常规说明，宽框和弱底缘使入口层级接近说明条。两个蓝灰反馈箭尖约 1.1×0.8 mm，右侧入 Joint review 的箭尖在同宽图中接近线身短划。三处置箭头均有确定端口，来源三卡通过独立开口接入联合校核，走线无交叉。PPT XML 核验有 29 个组、67 个形状、13 个连接线和零图片对象，图文及示意为原生对象，处置条件与其箭头仍分开。桌面 PowerPoint 交互编辑未实测。",
+      "reference": "v4-p39-b10-fig1.jpeg 以紧凑的浅灰圆角入口、醒目底缘、粗体短名及显著实心箭尖区分父节点和三张同色子卡。v4-p80-c05-fig5.png 的直角回路和条件文字紧邻对应分支，开口箭尖容易辨向。v4-p58-b37-fig1.png 使用外缘回线及紧凑的响应曲线。成图可沿用主图实心箭尖，蓝灰虚线承担下一轮传递语义。",
+      "test": "把质控框改成紧凑圆角短标签，保留浅灰底，以可辨的暖色底缘确立入口层级。增大两条反馈的实心箭尖并处理末段短划，把对应处置条件与其箭头组合。以现状为基线，在改后三方同宽对照中检查父级与子卡的边角、色缘及字重，确认两反馈分别向右入档案和向左入 Joint review，且与继续监测及画布边缘留有净空。再核对 PPT XML 中的原生文字、图形与语义分组。样图来源沿用 sources.json，原论文授权条款未独立复验。"
+    },
+    {
+      "stage": "content",
+      "status": "revise",
+      "evidence": "方法关系通过。图中 13 个箭头端点可按第1–3段逐一追读：时窗与墩号至对时质控，质控分别指向三证据，三证据各自入联合校核，校核按三个条件分流，唯巡检请求进入现场发现，现场发现至同墩档案，档案再送入下一轮联合校核。英文图注说明单一支路不足以确认冲刷，图形和信号均为示意。图中无第三方图像、标识、实测数值或色标。文字需压缩：质控的异常清单和联合校核的三维一致性说明占据长说明行，床面标签重复床面示意及 Bed change 已表达的对象。",
+      "reference": "v4-p39-b10-fig1.jpeg 通过同形分组、箭头和短模块名表达关系，释义置于图例；v4-p80-c05-fig5.png 将判定条件置于对应分支。成图采用独立技术示意承载三支路的物理对象，图注可承担判据展开。",
+      "test": "质控可用 Align & flag data issues，图注保留缺失、延迟和不兼容三类。联合校核保留 Agreement & sufficiency，图注交代 timing、location、direction。床面来源可缩为 Repeat acoustic profiles，由床面图示补足对象。保留三项处置条件、同墩归属及 Next review。改后对照三段正文与现有图注，重做 13 个方向端点核读，确认每项条件仍对应原处置，三路仍独立且只在校核处汇合，示意声明和判据细节完整。"
+    }
+  ],
+  "visual_checks": [
+    {
+      "status": "pass",
+      "overall_balance": "pass",
+      "overall_evidence": "fullness.png 两图完整同宽。右图顶部三路来源横向展开，视觉重心偏上，随后收束到 RDB–SQL–BIM–Digital Twin 中轴，左下放图例，右侧空域容纳 Digital survey 的虚线。左图重心较低，落在证据三联与 Joint review 之间，输入在中轴，上、中、下各排依次承担证据、共同校核和处置。主体轴距画布中心向左 5.5 mm，右侧留出反馈与竖排标签，底排中间的空位让现场发现直接连到同墩档案。顶部两翼将单一路径和下面的三路分配分开。画面没有需要先重排的无功能空带。",
+      "reference_observation": "v4-p39-b10-fig1.jpeg 顶部父框基本贯穿图宽，下部以细中轴、左侧附支和右侧反馈安排主体与留白。",
+      "candidate_observation": "橙色父框在 150 mm 图幅上占 x=3–136 mm，三联、Joint review 及处置排的组合外缘均为 x=6–133 mm；反馈折线在 x=142 mm，标签在其外侧。下排节点距底边 1 mm，属于局部边距问题。",
+      "difference": "整体空间分配通过。主样图中轴以下保持窄链，本图额外的横跨校核和三路处置来自正文，图幅中段因而更饱满。右侧所留空间承载回路，底边偏紧见 spacing。",
+      "test": "先在 fullness.png 左右两幅完整图独立查看主体分布、阅读起点、中心、出口及留白，再对照 150 mm 原 PDF 页面尺寸与 PPT 源坐标量取外缘。150 mm 为本稿实际画布宽，期刊另行缩印尺寸未核验。",
+      "id": "fullness",
+      "reference": "v4-p39-b10-fig1.jpeg",
+      "comparison_file": "fullness.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "v4-p39-b10-fig1.jpeg 三个来源框共享近似上、下边，宽度随标签变化；入口、In-situ inspections 和 RDB 近似共轴，GIS 从左侧按横向端口接入。",
+      "candidate_observation": "单位 mm，以左上角为原点。Flood window and pier ID 和 Align and flag 左右沿均为 44/95，中轴 69.5；Bed change 左右沿 50/89，分别向内 6，中轴相同。Hydraulic loading、Bed change、Structural response 同排上/下沿 34/56，轴为 25.5/69.5/113.5，列距均为 44。Joint review 跨三列，左右沿 6/133 与同排三证据及下游处置排组合边界重合，中心 69.5，三个上入口与证据列轴重合。定向巡检、分析员复核、继续监测同排上/下沿 85/94、中心阅读线 y=89.5，各自左右沿及中轴与同列证据重合。Field findings 与 Same-pier evidence record 同排上/下沿 99/108，左右两框分别与上方第一、三列齐左齐右并共轴，水平传递走 y=103.5。继续监测与档案虽同列，各自承担独立处置与回写功能。证据父框跨三列，左右沿 3/136，相对三联各外放 3，框与三联同轴。",
+      "difference": "模块边界通过。Joint review 的三个下出口分别在 x=10.5/54.5/98.5，各比对应处置框轴左移 15 mm，形成一致的入口偏置，并为同排条件文字留出右侧空间。最右档案与 Joint review 的右边均为 x=133，回线从 x=142 折回 Joint review 的侧边中点 y=69.5，有独立通道。Field findings 沿 x=25.5 直收巡检出口。",
+      "test": "用 module_alignment.png 核对三联与跨列汇合框，再用完整图和 draw.py 核对上游、下游、附框及侧向反馈。复排后逐组重查左右沿、上/下沿和中轴，分别验证居中的证据端口与为条件文字左置的处置端口。",
+      "id": "module_alignment",
+      "reference": "v4-p39-b10-fig1.jpeg",
+      "comparison_file": "module_alignment.png",
+      "candidate_box": [
+        0.032377,
+        0.255061,
+        0.893304,
+        0.695344
+      ],
+      "reference_box": [
+        0.012727,
+        0.102871,
+        0.961818,
+        0.504785
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "v4-p58-b37-fig1.png 中央黑框标题居中，重复时序结构跨列对齐，蓝色同类圆节点共享上下沿，异形节点以连接轴和时间刻度定位。",
+      "candidate_observation": "三证据框内标题共基线，底部来源标签共基线；水文、床面、响应图的可用绘图区上沿约 y=362 px，下沿约 y=453 px，左、右界分别约 99–362、498–761、896–1159 px。三组图文分别以自身列轴居中，床墩、填土与波形按各自技术形态占据公共区域。对时和校核框各自的两行也共轴；三处置框与两底排框按文字块居中，单行与双行共享组的阅读中心。三条件标签的左起点相对各端口等距，中央双行与两侧单行按同一高度带居中。",
+      "difference": "边界和居中通过。同角色的标题、图域和来源标签分别成排；有不同形态的实际曲线和单/双行标签通过公共图域或内容轴居中。Bed change 的长标签与边缘偏近，列为 spacing 和 text_economy 的局部修订。",
+      "test": "在 inside_alignment.png 比较同层内件的可见边界与基线，回看整图确认两行文字和处置标签的内容中心。整图宽度下复查删短文字之后三联仍共享图域上下沿和标签基线。",
+      "id": "inside_alignment",
+      "reference": "v4-p58-b37-fig1.png",
+      "comparison_file": "inside_alignment.png",
+      "candidate_box": [
+        0.03532,
+        0.302632,
+        0.890361,
+        0.518219
+      ],
+      "reference_box": [
+        0.255676,
+        0.263241,
+        0.771892,
+        0.662451
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "6834331e95c97dec040b6742102399048a0a48411980244f2d26d5153b55108a"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "v4-p39-b10-fig1.jpeg 左侧 Design documentation 框与橙色父框有独立间隙，节点以紧凑标签填充，框上方净空容纳斜向箭头。",
+      "candidate_observation": "本图父框距左侧 3 mm，子卡距父框左右内沿各 3 mm，三卡之间各 5 mm；卡底至父框底 3 mm，父框底至 Joint review 5 mm，均用于分组或穿线。顶端 3 mm、底排 1 mm。床面长标签的实际字形距左右框边约 1.2 mm；反馈竖线距模块右边 9 mm，竖排字形距画布右侧约 4 mm。",
+      "difference": "需改底边残余 1 mm 与床面标签局部拥挤。右边余量、证据框上方和底排中部均能对应走线或读序；版心外边距的独立期刊标准未见。",
+      "test": "依据 spacing.png 及整图测量可见字形和框边，按 1359 px 对应 150 mm 折算。缩短床面标签，利用处置框与底排之间的 5 mm 通道微调底排以平衡上下边距，再核对巡检箭头、底排横线及右侧回线。",
+      "id": "spacing",
+      "reference": "v4-p39-b10-fig1.jpeg",
+      "comparison_file": "spacing.png",
+      "candidate_box": [
+        0.0,
+        0.176113,
+        0.335541,
+        0.55668
+      ],
+      "reference_box": [
+        0.0,
+        0.052632,
+        0.365455,
+        0.30622
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "v4-p39-b10-fig1.jpeg 橙线由初始来源同一出口分配到各子框，中心段指向 In-situ inspections；父框底至 RDB 的垂直入口独立可辨。",
+      "candidate_observation": "洪水时窗和墩号经中心端口进入 Align and flag，再由 y=29.4 mm 的横干线下接三卡中心。三卡底各沿原轴通过父框的独立开口进入 Joint review。三个处置出口各在标签左侧直落目标框；巡检请求的底部中轴直连 Field findings。现场发现沿底排向右进入同墩证据档案，后者从右中点起线，经右侧两个折点返回 Joint review 右中点。继续监测框与旁侧反馈通道有净空。",
+      "difference": "位置和端口通过。主样图从父框单独引到 RDB，本图依据正文使用三入口，三处 2 mm 开口将边框和竖线分离。处置箭身中心距条件文字框起点 2.5 mm；反馈通道与其他模块分开。缩印箭尖和线型见 arrow_flow。",
+      "test": "从 module_connections.png 的中列起逐路回看完整图和 draw.py，追踪全部 13 个方向端点；在任何字号、模块或通道调整后重查三处父框开口、三条处置线和右侧反馈净空。",
+      "id": "module_connections",
+      "reference": "v4-p39-b10-fig1.jpeg",
+      "comparison_file": "module_connections.png",
+      "candidate_box": [
+        0.287712,
+        0.022267,
+        0.637233,
+        0.593117
+      ],
+      "reference_box": [
+        0.338182,
+        0.0,
+        0.652727,
+        0.507177
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "v4-p80-c05-fig5.png 以实黑直角回线和清晰的开口箭尖经 Model updating 回到 FEM 节点；主样图 v4-p39-b10-fig1.jpeg 用彩色、较显著的实心尖区分方向，并用点线标辅助输入。",
+      "candidate_observation": "右侧蓝灰短划回路与黑色向下处置箭头区别明确。档案至 Joint review 有两折点并以左指实心尖入框。Field findings 向右入档案在整图可追，反馈和继续监测无交叉；主线三处边框开口也无交叉。回箭尖约 1.1×0.8 mm、线宽 0.55 pt；在同宽图中，贴 Joint review 灰框的左箭尖接近同色短划。",
+      "difference": "读序与终点正确，需改反馈箭尖的缩印辨识度。实心尖可沿用主样图，虚线可表达下一轮，现有箭尖与短划的画法差距仍影响方向识别。",
+      "test": "用 arrow_flow.png 对照辅助样图回接的方向清晰度，在完整版重查左起现场发现、向右入档案及右边折返的左向尖。增大最终箭尖并调整临近末段的短划后，按同宽复查能否一次辨出两个反馈箭头方向及三个处置方向。",
+      "id": "arrow_flow",
+      "reference": "v4-p80-c05-fig5.png",
+      "comparison_file": "arrow_flow.png",
+      "candidate_box": [
+        0.621781,
+        0.578947,
+        0.983812,
+        0.995951
+      ],
+      "reference_box": [
+        0.019274,
+        0.143531,
+        0.677539,
+        0.486118
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "d73d8ce4a1fb66dee49de9fd6797a91b115c7227caa4e7d4344c54893dc0a323"
+    },
+    {
+      "status": "pass",
+      "reference_observation": "v4-p39-b10-fig1.jpeg 的来源节点共用浅灰与橙色底缘，RDB、GIS、BIM 和 Digital Twin 用红、绿、黑、蓝底缘区分不同角色，标签保持近黑。",
+      "candidate_observation": "白底、浅灰卡、近黑文字；橙色用于证据组及其传递，深灰用于联合校核和即时处置，蓝灰虚线用于反馈。床面剖面用土色区分河床，水文蓝线、响应紫线是不同的示意信号；图中无色标、渐变或数值刻度。",
+      "difference": "颜色用量和语义通过。三证据均为同层，统一橙底缘有正文依据；其工程图形颜色承担不同物理对象的区分，和样图以底缘标示流程角色的手法相容。父节点与子卡的对比度问题另见 fill_hierarchy。",
+      "test": "在 color.png 核对床变和结构响应对象、父框与箭头的用色，回到整图核对处置及反馈；用源代码确认底色 #F1F0EE、文字 #222222 和各类线色。",
+      "id": "color",
+      "reference": "v4-p39-b10-fig1.jpeg",
+      "comparison_file": "color.png",
+      "candidate_box": [
+        0.328918,
+        0.263158,
+        0.891096,
+        0.593117
+      ],
+      "reference_box": [
+        0.16,
+        0.162679,
+        0.950909,
+        0.717703
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "v4-p39-b10-fig1.jpeg 把 Initial data sources 置于紧凑、圆角清晰的浅灰入口框，使用同级粗体无衬线字、醒目的红底缘和可分辨的实心箭尖。",
+      "candidate_observation": "相同位置的 Align and flag 是 51 mm 宽浅灰框，角半径约 0.575 mm，9 pt 粗体标题下有 7.5 pt 常规说明。连线、标题与说明可在局部读出。主框标题相较样图的单层标签更分散，弱圆角及细小箭尖在同宽图中辨识度较低。PPT 单页 XML 有 29 个组、67 个形状、13 个连接线，图片对象为零；三类示意与各自标签已有组，处置条件字与对应箭头在源件中分开。",
+      "difference": "字体同为近黑无衬线，但样图入口以紧凑单层粗体建立重心，本图额外的细字说明与长框使入口视觉语言有实质差距。保留品质筛查含义，缩短说明并收紧框体；箭头同步按 arrow_flow 改进。原生对象结构已核验，桌面 PowerPoint 手工编辑未实测。",
+      "test": "对照 style.png、完整图、150 mm PDF 尺寸、draw.py 的字号和 PPT XML。修订后用同一主样图复查入口框宽、圆角、主次字号、说明可读度和箭尖，并检查每条处置条件可随所属支线一起移动。",
+      "id": "style",
+      "reference": "v4-p39-b10-fig1.jpeg",
+      "comparison_file": "style.png",
+      "candidate_box": [
+        0.287712,
+        0.125506,
+        0.637233,
+        0.243927
+      ],
+      "reference_box": [
+        0.42,
+        0.0,
+        0.574545,
+        0.105263
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+    },
+    {
+      "status": "revise",
+      "reference_observation": "v4-p39-b10-fig1.jpeg 图内仅使用模块短名和缩写，释义移至左下图例，来源分组由框与箭头承担。",
+      "candidate_observation": "对时框下的 Missing, delayed or incompatible 是质量标记的展开。Joint review 下的 Agreement (timing, location and direction) and evidence sufficiency 是完整判据说明；三证据图已画出不同对象，但床面来源标签偏长。条件标签明确对应各自处置，Next review 区分下一轮，Same-pier 指出档案归属。",
+      "difference": "对时框可采用 Align & flag quality，将三类异常展开留在图注；Joint review 保留 Agreement & sufficiency，时空与方向分项移至图注。Repeated acoustic bed profiles 可缩为 Repeat acoustic profiles，由 Bed change 标题和床面示意承接 bed；中间支路可用 Missing / conflicting evidence，保持与前置质控的不同作用，另外两条条件也需保留其触发含义。洪水时窗、同墩标识、三证据的独立角色、联合校核的两个判据、三种条件与处置，以及现场发现写回同墩档案供下一轮复核均需保留。没有数值阈值；短标签不得让波形被读作实测或单路确诊，图注已有示意声明。",
+      "test": "逐句对照 text_economy.png、manuscript.txt 第 1–3 段与 theme-update.json 图注；精简后按整图读序复述全部条件及反馈，确认移出的说明仍在图注。",
+      "id": "text_economy",
+      "reference": "v4-p39-b10-fig1.jpeg",
+      "comparison_file": "text_economy.png",
+      "candidate_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+    },
+    {
+      "status": "revise",
+      "unsupported_difference": true,
+      "reference_observation": "v4-p39-b10-fig1.jpeg 白底，橙色圆角父框内留白，三张浅灰圆角子卡用统一橙底缘。压在框顶中轴的入口同为浅灰，靠显著红底缘、紧凑轮廓和较大的相对圆角独立成一级。未见另加标题条或套用深底。",
+      "candidate_observation": "本图同样采用白底、无底色的橙色圆角外框与一层浅灰子卡。框上缘由浅灰 Align and flag 占据中段，三卡各有浅橙底缘，节点之内是标题、技术示意和来源标签，床面浅褐填充对应剖面。Joint review 在父框之外，以浅灰和深灰底缘承担汇合。",
+      "difference": "子卡内容和三出口所需的开槽都有技术依据。对时框宽 51 mm，大于单张子卡的 39 mm，角部在同宽图下近直角，橙底缘与子卡底缘仍近色；与样图紧凑且强调色明确的入口相比，上一级读起来更接近横向说明条。完整的质量筛查需要保留，但样图与正文都没有要求以宽说明条和弱父子对比承载它，这一差异需改。",
+      "test": "按 fill_hierarchy.png 核对父框、父节点与子模块的三种视觉边界。先精简质控说明，再收紧入口轮廓并以同一主样图复核可辨的父子层级；同步确认橙框仍分组三路、开口仍对应各自出口、床面填色仍有技术含义。参照来源条目见 sources.json，样图作为审查参照；PPT 内嵌照片、标识和第三方数据均未见，原论文授权条款未独立复验。",
+      "model_status": "revise",
+      "id": "fill_hierarchy",
+      "reference": "v4-p39-b10-fig1.jpeg",
+      "comparison_file": "fill_hierarchy.png",
+      "candidate_box": [
+        0.013981,
+        0.121457,
+        0.912436,
+        0.551619
+      ],
+      "reference_box": [
+        0.0,
+        0.0,
+        1.0,
+        0.301435
+      ],
+      "candidate_sha256": "a06a73c56e49da9738e73680e91b46b40ec60a0a9277c2a5b12f5c70ffc233af",
+      "reference_sha256": "7ffd08c2ab2febd0d6e0603733837a0651bc06bc30de078e968f46bbb8b841e5"
+    }
+  ],
+  "overall_balance": "pass",
+  "whole_style": {
+    "reference": "v4-p39-b10-fig1.jpeg",
+    "verdict": "redesign",
+    "overall": "按 150 mm 成图宽度审阅 whole-style-1.png 的完整左右两幅。右图由细橙框、紧凑圆角短标签、局部高对比色缘及醒目定向箭头组成，顶部三路展开后，中轴的 RDB、BIM 与 Digital Twin 仍各有明确重心。左图沿用白底、暖色组框和三路布局，但从两级入口到联合校核，再到三处置和底排，阅读主要靠宽浅灰卡与大号粗体维持；主次流程则由细实线和小箭尖承担。框体、文字层级、色缘与箭头的差距在多排重复，改善间距、对齐或单个框尺寸后仍会存在，因此判整图视觉语言需重新设计。正文支持三张含工程示意的等权卡、三入口的跨列校核、条件邻接出口和分离的次轮回线。这些差异可以保留，紧凑标签、明确的父子层级和同一套按角色区分且缩印可辨的连线仍可贯穿全图；现稿尚未达到该标准。重设计可沿用已成立的串并行拓扑和功能走线空间，改后以同一主样图和同宽输出复验五项。",
+    "dimensions": {
+      "color": {
+        "candidate": "白底、浅灰节点、近黑文字。证据三卡同用浅橙底缘，围框和证据流为橙，联合校核及当前分流为深灰，回写和下一轮回读为蓝灰短划。床面浅褐填色承载工程语义。",
+        "reference": "顶部来源三卡同为浅灰加橙底缘，父级 Initial data sources 用鲜红底缘。中下部 RDB、GIS、BIM、Digital Twin 的红、绿、黑、蓝局部底缘和关系线使不同阶段在整图上清楚分开。",
+        "difference": "角色配色机制部分相符。成图质控与三卡底缘接近，且三个处置框和底部档案均缺少与关键角色对应的局部色缘，色彩重量集中于上半部。无需照搬红绿蓝类别，可以继续用橙色表示证据、蓝灰表示跨轮反馈，同时恢复父节点与档案的可辨强调。",
+        "status": "mismatch",
+        "implementation": "implemented",
+        "implementation_evidence": "已落实原定共同浅灰节点面、暖色围框、局部底缘及工程颜色：质控深橙、三子卡浅橙、校核深灰，档案通路为蓝灰虚线。灰度下可以用标签、各自图形和虚实线定位角色；当前色缘分配的差距仍见整图。"
+      },
+      "frames": {
+        "candidate": "橙色细组框内部为白底并设三个出口断口；Align and flag 压在上缘，宽 51 mm、圆角约 0.58 mm。三证据卡共享浅底与圆角，联合校核为跨三列的浅灰条，三个操作框与底排两框近直角且均为平灰面。",
+        "reference": "Initial data sources 在细橙框上缘形成紧凑圆角节点；组内 Design documentation、In-situ inspections、Digital survey 的宽度随短标签变化，节点有可见圆角与局部底缘。中轴与下方节点继续沿用这套框形。",
+        "difference": "父框留白和证据区分组相符，组底断口服务三条直接入线。整图差距在上部宽质控条及下部反复出现的平灰矩形，紧凑节点和可辨圆角的规则未贯通。联合校核横跨三列有独立端口依据，可保留其跨度并以一致框形突出汇合角色。",
+        "status": "mismatch",
+        "implementation": "missing",
+        "implementation_evidence": "橙组框、三处断口、薄色缘和跨列齐边可以直接定位；质控实际仍比单张证据卡宽 12 mm，处置及档案框仍呈近直角，原定紧凑圆角节点的画法只部分落实。"
+      },
+      "typography": {
+        "candidate": "顶部时窗和墩号是居中 9 pt 粗体；质控、三证据标题与处置名称也是 9 pt 粗体，联合校核为 10 pt 粗体。7.5 pt 常规字用于质控说明、来源、校核判据和支路条件，分别居中或在箭头右侧左对齐；Next review 沿外线竖排。按源件 150 mm 画布使用近黑 Arial。",
+        "reference": "顶部来源、三来源、RDB、BIM 和 Digital Twin 用居中近黑粗体短名；双行主要用于换行保持框紧凑。SQL 较小，左下图例以常规字重承担展开。样图栅格足以比较字形角色与相对大小，精确字体及源字号未知。",
+        "difference": "无衬线与粗体节点名一致，但成图在质控、证据、校核和分流多处都依靠粗体标题配常规说明，操作名称又与证据标题近等重，出版宽度下形成多排同权标题和说明层。保留必要来源及分支条件，把质控异常和校核维度的展开移至图注，用更紧凑的模块标签和位置恢复层级。",
+        "status": "mismatch",
+        "implementation": "implemented",
+        "implementation_evidence": "导出图中三证据标题、Joint review、三处置名称为居中粗体；来源、异常说明与三条件确实以较小常规字出现，校核较模块名大 1 pt。中央条件两行、巡检操作两行均可辨。原定字体角色已落实，说明密度仍高于主样图。"
+      },
+      "arrows": {
+        "candidate": "上部主线用 0.70–0.75 pt 暖色实线和实心三角，质控扇出经正交干线垂直进三子卡；三卡各穿父框断口垂直接 Joint review。下部次线 0.65 pt 深灰实线从校核底部进入处置框；只有巡检分支向下进 Field findings。两段反馈为 0.55 pt 蓝灰短划，分别向右进入档案及由右侧折返、向左进入校核侧边，尖约 1.1×0.8 mm。",
+        "reference": "橙色实线从 Initial data sources 以两斜一直进入三个来源节点，方向由较显眼的实心三角标明；父框底的中轴实线直入 RDB，红、蓝实线区分后段，Digital survey 和 Structural Monitoring 的点线在 BIM 下方接入中轴。栅格中可比较相对线宽与箭尖对比。",
+        "difference": "正交分流、穿框断口和回接校核侧边均服务实际端口，可保留；短划也能区别跨轮传递。主、次和反馈的箭尖普遍偏小，尤其反馈左尖接近末端短划，整图的方向和重心比样图更依赖观察者追线。应按统一图形规则增强各类箭头端部并保持反馈次级权重。",
+        "status": "mismatch",
+        "implementation": "missing",
+        "implementation_evidence": "三条证据进线和三条穿断口的出线、三个条件邻接出口、两段归档回线均可在成图定位，继续监测与右侧回线分离；归档回校核的最后一个小三角在同宽图中仍易与常规短划混读，原定两端清楚尚未完整落实。"
+      },
+      "internal_graphics": {
+        "candidate": "三证据卡内分别为蓝色双趋势、同墩重复床面剖面、紫色响应波形；绘图区约 29×10 mm，各自在列轴居中，上标题和下来源各共基线。无数值刻度和报警标记。",
+        "reference": "B10 顶部三来源以简洁短名形成同级占位，无卡内曲线；已选辅助样图 v4-p58-b37-fig1.png 右侧 Sensed structural response 用紧凑有规律的曲线区、细基线表达响应。",
+        "difference": "三张工程示意由正文第2段要求支持，用共用图域和较轻线条实现同层级；床面剖面有明确工程对象，图示增加的密度有依据。保留共基线、轻轴线及示意性质，可在重设计后继续满足该项。",
+        "status": "match",
+        "implementation": "implemented",
+        "implementation_evidence": "同宽图可辨蓝色实虚双趋势、跨同墩的两道床面轮廓和轻基线上的紫色波形。图域约 y=362–453 px 对齐。PPT XML 和绘图源确认曲线、剖面和文字是原生形状及文本对象；桌面 PowerPoint 逐项点选未实测。"
+      }
+    },
+    "model_verdict": "redesign",
+    "requirements_met": false
+  },
+  "accepted": false
+}

@@ -1,0 +1,22 @@
+        counter = 0
+        def receive():
+            line = process.stdout.readline()
+            if not line:
+                raise RuntimeError('App Server exited')
+            return json.loads(line)
+        def send(method, params, notification=False):
+            nonlocal counter
+            payload = {'method': method, 'params': params}
+            if not notification:
+                counter += 1
+                payload['id'] = counter
+            process.stdin.write(json.dumps(payload, ensure_ascii=False) + '\n')
+            process.stdin.flush()
+            if notification:
+                return
+            while True:
+                data = receive()
+                if data.get('id') == counter:
+                    if 'error' in data:
+                        raise RuntimeError(str(data['error']))
+                    return data['result']

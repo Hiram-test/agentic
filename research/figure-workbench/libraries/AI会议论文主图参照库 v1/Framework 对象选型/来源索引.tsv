@@ -1,0 +1,24 @@
+编号	论文	出处	图号	本图使用部位	本地原图	原文
+MAE	Masked Autoencoders Are Scalable Vision Learners	CVPR 2022	图 1	稀疏输入、灰色算子、彩色 token 与重建	来源图/mae.png	https://openaccess.thecvf.com/content/CVPR2022/papers/He_Masked_Autoencoders_Are_Scalable_Vision_Learners_CVPR_2022_paper.pdf#page=1
+BLIP	BLIP-2	ICML 2023	图 1	冻结图像编码器、Q-Former、生成文本样例	来源图/blip2.png	https://proceedings.mlr.press/v202/li23q.html
+CLIP	Learning Transferable Visual Models From Natural Language Supervision	ICML 2021	图 1	两个编码分支、样本图、匹配矩阵	来源图/clip.png	https://proceedings.mlr.press/v139/radford21a.html
+DETR	End-to-End Object Detection with Transformers	ECCV 2020	图 2	编码器和解码器文字块、彩色查询、定位框	来源图/detr.png	https://arxiv.org/pdf/2005.12872#page=7
+NeRF	NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis	ECCV 2020	图 2	相机视线、自绘空间边界、采样、渲染	来源图/nerf.png	https://arxiv.org/pdf/2003.08934#page=5
+PointNet	PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation	CVPR 2017	图 2	分类和分割两分区、点／特征维度、矩形算子	来源图/pointnet.png	https://openaccess.thecvf.com/content_cvpr_2017/html/Qi_PointNet_Deep_Learning_CVPR_2017_paper.html
+MGN	Learning Mesh-Based Simulation with Graph Networks	ICLR 2021	图 1	仿真状态帧、内部图节点、不同类型的边	来源图/meshgraphnets.png	https://arxiv.org/pdf/2010.03409#page=2
+GC	GraphCast: Learning skillful medium-range global weather forecasting	Science 2023	图 1	天气网格、地球范围、多尺度网格映射、短文字块	来源图/graphcast.png	https://doi.org/10.1126/science.adi2336
+ViT	An Image Is Worth 16×16 Words	ICLR 2021	图 1	输入切片、token 序列、编码器文字块及放大展开	来源图/vit.png	https://arxiv.org/pdf/2010.11929#page=3
+DINO	Emerging Properties in Self-Supervised Vision Transformers	ICCV 2021	图 2	圆形变量、灰色师生模块、合成损失关系	来源图/dino.png	https://arxiv.org/pdf/2104.14294#page=2
+DF	DreamFusion: Text-to-3D using 2D Diffusion	ICLR 2023	图 3	不同视图的渲染、三维界框、回路	来源图/dreamfusion.png	https://arxiv.org/pdf/2209.14988#page=5
+GD	Grounding DINO	ECCV 2024	图 3	主图加局部放大、文字和图像的不同特征形状	来源图/grounding-dino.png	https://arxiv.org/pdf/2303.05499#page=5
+SAM2	SAM 2: Segment Anything in Images and Videos	ICLR 2025	图 3	同场景时序叠片、编码楔形、记忆与分割节点	来源图/sam2.png	https://arxiv.org/pdf/2408.00714#page=5
+CN	Adding Conditional Control to Text-to-Image Diffusion Models	ICCV 2023	图 3	冻结分支与可训练分支用灰／浅蓝区分	来源图/controlnet.png	https://arxiv.org/pdf/2302.05543#page=4
+FL	Flamingo: a Visual Language Model for Few-Shot Learning	NeurIPS 2022	图 3	同类视觉编码形状、训练状态色、图文交错输入	来源图/flamingo.png	https://arxiv.org/pdf/2204.14198#page=4
+SAM	Segment Anything	ICCV 2023	图 1	照片与掩膜、普通矩形编码器、分区	../论文画法与配色/原图/sam.png	https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=1
+LDM	High-Resolution Image Synthesis with Latent Diffusion Models	CVPR 2022	图 3	楔形编解码、潜状态、分区色与条件端口	../论文画法与配色/原图/latent-diffusion.png	https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf#page=4
+BIM	Automating inspection data from bridge management system into bridge information model	Automation in Construction	图 3	真实桥资产、二维图纸、数字模型与流程	../论文画法与配色/原图/bridge-bim.png	https://www.sciencedirect.com/science/article/pii/S0926580525001682
+SYN	Unified data synthesis for automated 3D Visual Inspection and digital twinning of bridges	Automation in Construction	图 1	三维桥体、遮挡、点云与构件类别	../论文画法与配色/原图/bridge-synthesis.png	https://www.sciencedirect.com/science/article/pii/S0926580525007812
+SLAM	Crack assessment using multi-sensor fusion SLAM and image super-resolution for bridge inspection	Automation in Construction	图 1	仅以灰阶文字矩形交代病害处理阶段	../论文画法与配色/原图/bridge-crack-slam.png	https://www.sciencedirect.com/science/article/pii/S0926580523003072
+VQA	Visual question answering for bridge damage inspection using a multi-modal large language model	Automation in Construction	图 1	现场照片、定位输出、融合与解码	../论文画法与配色/原图/bridge-vqa.png	https://www.sciencedirect.com/science/article/pii/S0926580526003663
+AE	A joint deterministic and probabilistic wind power forecasting method integrating wide-area meteorological representation learning	Applied Energy	图 1	气象输入、编码分支、立体张量和训练目标	../论文画法与配色/原图/wind-energy-model.png	https://www.sciencedirect.com/science/article/pii/S0306261926004757
+RSER	Datasets for wind energy forecasting applications	Renewable and Sustainable Energy Reviews	图 1	气象数据路径和用于组级识别的图符	../论文画法与配色/原图/wind-energy-data.png	https://www.sciencedirect.com/science/article/pii/S1364032126002406

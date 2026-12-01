@@ -1,0 +1,16 @@
+{
+  "page_mm": [150, 85],
+  "margins_mm": [4, 4, 4, 4],
+  "mainline": "从左向右读 Engineering Inputs → Representations → Models & Computing → Engineering Checks，再向下读 Decision Support。Checks 汇合计算证据、可直接校核的表征指标和规范判据。上方 Requirements 分别约束建模和校核。候选回送和条件反馈按任务启用。四种范式作为相关功能的可选能力，设计、施工和养护在图注交代。",
+  "modules": [
+    {"label": "Engineering Inputs", "box_mm": [4, 32, 21, 28]},
+    {"label": "Representations", "box_mm": [31, 32, 32, 28]},
+    {"label": "Models & Computing", "box_mm": [69, 32, 36, 28]},
+    {"label": "Engineering Checks", "box_mm": [111, 32, 35, 28]},
+    {"label": "Decision Support", "box_mm": [111, 69, 35, 12]},
+    {"label": "Requirements", "box_mm": [82, 13, 50, 11]}
+  ],
+  "alignment": "左上为原点，全部坐标单位为毫米。版心 x=4–146、y=4–81。主排共上沿 y=32、下沿 y=60、中轴 y=46，框间净宽均为 6。主排左、右外边贴版心。校核和决策共左右边 x=111、146，共竖轴 x=128.5，决策下沿贴版心。版心上部留给直达指标和规范输入。中央表征与计算共占 68 mm 框宽，计算框略宽以容纳任务相关功能。",
+  "routes": "坐标按 (x,y) 列出，折点依次连接。主链沿 y=46，经 (25,46)→(31,46)、(63,46)→(69,46)、(105,46)→(111,46)，校核向下经 (128.5,60)→(128.5,69) 接决策。模型设置经 (89,24)→(89,32)，校核判据经 (124,24)→(124,32)，两线分别进入对应上边端口。直达指标经 (47,32)→(47,8)→(139,8)→(139,32)，从规范框上方和右侧绕过，水平线距规范框上沿 5 mm，竖线距其右边 7 mm，线以上可放短标签。候选几何或情景供后续分析时，经 (69,54)→(63,54) 回送，与主链相隔 8 mm。条件复算或另选工具经 (116,60)→(116,65)→(87,65)→(87,60)，条件修订经 (122,60)→(122,67)→(108,67)→(108,74)→(47,74)→(47,60)。两条虚线从校核底边分口引出，主要水平通道相差 9 mm。长回线在复算线下方转至决策框左侧，距框左边 3 mm。左下 y=77–81 预留线型图例位置。正文依据为第 10、15、19、23、31、39、41、43、45、48、50、55 段。",
+  "reference": "项目参照记录。依据随附 AI 会议论文主图参照库 v1 的样式说明及两张架构类实图，在 150 mm 等宽下对照现稿。Kirillov 等，Segment Anything，ICCV 2023，图 1(b) 中央模型以两个独立的竖向端口进入解码器，借用于校核的判据与直达指标分口；图 1(c) 上部模型与数据节点共用横向基准，往返线分置节点上下，借用于主排对齐和正向链、反馈的分层。核对图注及正文第 1、3、4 节相关说明。https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html 。Rombach 等，High-Resolution Image Synthesis with Latent Diffusion Models，CVPR 2022，图 3 中央潜空间沿处理轴布置端口，右侧 Conditioning 有独立边界，连接从下侧接入处理区；借用于主排轴线和独立规范框的定向出口。核对图注及正文第 3.2、3.3 节。https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html 。Depth Anything 图 1 属输入与结果配对，作为参照库中的不同图型辨识。4 mm 外边距取现稿等宽后约 4 mm 的边带为起点，结合样图主体贴近画面边缘的做法统一四侧；85 mm 图高为上部直达线和下部回线留位。框架阶段核对边界、端口和净空，框内丰满度与缩印可读性待成图核验。"
+}

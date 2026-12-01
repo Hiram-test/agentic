@@ -1,0 +1,77 @@
+{
+  "inputs": {
+    "SKILL.md": "bdb0d9f1220c02cb192d336771638f2006b8614ad7fd78ef39538fd8928b11f5",
+    "manuscript.txt": "c11b632055e5651a8fadce5c4c69914dc699eb0490795e39c1b07f775fa96729",
+    "figure-brief.txt": "d3d66eba7f49a8ccdcaa688f8e6bdf17097aa5b582a65a95bee41af6766fe8d6",
+    "references/样式说明.md": "eb20ec875bbdd40950560daecde1933c354f65923f943c0f6e84fb982b2138c5",
+    "references/selected.txt": "0a037ffc664582b8c7360be1d758e6b085e86c6db061e406ee7583d59e7b6a08",
+    "references/framework/01-Segment-Anything-ICCV2023-Fig1.png": "d8d555eb80e05939c83d9ca17e97a9bad55bbea8ad43d21142e502f0b56bd4be",
+    "references/framework/02-Latent-Diffusion-CVPR2022-Fig3.png": "9b5a30cbbbdf3e24cd30cca89fd200378eff4cb3dc2ad96c197767117f10c984"
+  },
+  "settings": {
+    "model": "gpt-6.2-sol",
+    "tier": "ultrafast",
+    "scan": "1",
+    "max_revisions": 1
+  },
+  "version": "draft-01",
+  "rendered": {
+    "draw.py": "f306bf1e7f4aa3fdd1f35e163954b2cb94ade3283bd20d8df0a7d2eb97933fe0",
+    "figure.pptx": "0599df91e9c621d7dd9a9ecfa910bdbd24164539d8b2f60a3c86c0f7ebb86e18",
+    "figure.pdf": "28f35fda040f329bc569c90689ce4d09001c14fcb2abdeacde8bd59bb968d564",
+    "figure.png": "5c1146a9c5aca7bf5a4d8785fe3ed866aca1faa70295725481dd561f285abe64"
+  },
+  "theme": {
+    "title": "Synthetic Figure",
+    "claim": "Two branches",
+    "paragraphs": [
+      1
+    ],
+    "alternatives": [
+      1,
+      2
+    ],
+    "layout": "layout",
+    "caption": "caption"
+  },
+  "recommendation": "\n【独立全稿审查建议，仅供比较；与明确用户要求冲突时，以用户要求为准】\n{\"after_paragraph\": 1, \"evidence_paragraphs\": [1], \"decision\": \"figure\", \"reader_question\": \"question\", \"gap\": \"gap\", \"what_to_show\": \"subject\", \"why_other_format\": \"why\", \"acceptance\": \"rule\"}",
+  "plan": {
+    "composition": "composition",
+    "technical_invariants": "invariants",
+    "verification": "test",
+    "dimensions": {
+      "color": {
+        "target": "target",
+        "action": "action",
+        "proof": "proof",
+        "mode": "change"
+      },
+      "frames": {
+        "target": "target",
+        "action": "action",
+        "proof": "proof",
+        "mode": "change"
+      },
+      "typography": {
+        "target": "target",
+        "action": "action",
+        "proof": "proof",
+        "mode": "change"
+      },
+      "arrows": {
+        "target": "target",
+        "action": "action",
+        "proof": "proof",
+        "mode": "change"
+      },
+      "internal_graphics": {
+        "target": "target",
+        "action": "action",
+        "proof": "proof",
+        "mode": "change"
+      }
+    },
+    "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+    "route": "redesign"
+  }
+}

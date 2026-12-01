@@ -1,0 +1,2 @@
+framework/01-Segment-Anything-ICCV2023-Fig1.png
+framework/02-Latent-Diffusion-CVPR2022-Fig3.png

@@ -1,0 +1,39 @@
+{
+  "composition": "composition",
+  "technical_invariants": "invariants",
+  "verification": "test",
+  "dimensions": {
+    "color": {
+      "target": "target",
+      "action": "action",
+      "proof": "proof",
+      "mode": "change"
+    },
+    "frames": {
+      "target": "target",
+      "action": "action",
+      "proof": "proof",
+      "mode": "change"
+    },
+    "typography": {
+      "target": "target",
+      "action": "action",
+      "proof": "proof",
+      "mode": "change"
+    },
+    "arrows": {
+      "target": "target",
+      "action": "action",
+      "proof": "proof",
+      "mode": "change"
+    },
+    "internal_graphics": {
+      "target": "target",
+      "action": "action",
+      "proof": "proof",
+      "mode": "change"
+    }
+  },
+  "reference": "01-Segment-Anything-ICCV2023-Fig1.png",
+  "route": "redesign"
+}

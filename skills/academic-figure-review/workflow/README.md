@@ -42,7 +42,7 @@ DSH 从 headless profile 加载本目录的插件，插件调用 Python 驱动�
 
 第二个路径的父目录须存在。每次使用新的输出目录。DSH 可执行文件不在 PATH 时，设置 DSH_BIN 为绝对路径。虚拟环境中的 Python 可通过 FIGURE_PYTHON 指定。FIGURE_SCAN=0 跳过独立全稿图件扫描。FIGURE_MAX_REVISIONS 默认 2，设为 0 则只生成和审查首稿。FIGURE_TIMEOUT_SECONDS 默认 900。日志为 dsh.out、dsh.stderr 与 events.jsonl。
 
-result.json 保存最终状态和产物目录。通过验收的文件放在 final/，未达标的放在 candidate/。审查目录保留报告、对照截图及改图方案，可查清哪些问题已落实。原始输入复制到单次运行目录。仓库中没有运行日志、论文原稿、私有参考图、账户凭据或成图数据。
+result.json 保存最终状态和产物目录。通过验收的文件放在 final/，未达标的放在 candidate/。审查目录保留报告、对照截图及改图方案，可查清哪些问题已落实。原始输入复制到单次运行目录。可发布的历史成图、结构化审查结果和代码快照见[科研作图工作档案](../../../research/figure-workbench/README.md)。原稿及私人会话保留在工作环境。
 
 ## 中断后续跑
 

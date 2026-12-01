@@ -1,0 +1,36 @@
+{
+  "baseline-clean": {
+    "turns": 1,
+    "steps": [
+      1
+    ],
+    "local_adapter_requests": [
+      {
+        "event": "local_adapter_request",
+        "purpose": null,
+        "hasControllerInput": false
+      }
+    ],
+    "nested_codex": false
+  },
+  "patched-clean": {
+    "turns": 1,
+    "steps": [
+      1,
+      2
+    ],
+    "local_adapter_requests": [
+      {
+        "event": "local_adapter_request",
+        "purpose": null,
+        "hasControllerInput": false
+      },
+      {
+        "event": "local_adapter_request",
+        "purpose": null,
+        "hasControllerInput": true
+      }
+    ],
+    "nested_codex": false
+  }
+}

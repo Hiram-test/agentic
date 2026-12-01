@@ -1,0 +1,59 @@
+{
+  "figure": 1,
+  "title": "A General Architecture for Bridge Engineering Intelligence",
+  "page_mm": [150, 77],
+  "margins_mm": [4, 4, 4, 4],
+  "layout_changes": [
+    {
+      "element": "Decision Support",
+      "before_mm": [114, 57, 32, 8],
+      "after_mm": [114, 62, 32, 11],
+      "reason": "下移并扩高，在标题下容纳行动输出；与校核同列等宽，底边落在版心边界。"
+    },
+    {
+      "element": "底部回线与图例",
+      "reason": "画布增高 8 mm。候选回送和复算的短横段仍在 y=54，修订横段从 y=56 移至 y=60.5，短横段和长横段之间净距约 6.3 mm，可放两个支路线标。修订线标置于长横段下方，左下图例沿版心左边分两行。"
+    },
+    {
+      "element": "顶部直达指标线标",
+      "before_mm": [56, 12, 18, 10],
+      "after_mm": [56, 4, 27, 4],
+      "reason": "将线标放在旁路起始横段上方，单行贴近所属连线，并为要求框及其端口留出清晰空间。"
+    }
+  ],
+  "engineering_content": [
+    {"module": "Bridge Inputs", "paragraphs": [7, 10, 18, 39, 48], "design": "以桥面、桥墩、荷载方向和测点示意观测对象，标签补充图纸和项目记录。"},
+    {"module": "Representations", "paragraphs": [15, 23, 31, 39, 41, 50], "design": "三行对齐的信号轨迹、构件几何、关联记录图。"},
+    {"module": "Models & Computation", "paragraphs": [15, 31, 36, 39, 45], "design": "网格、预测曲线和两种候选几何对应三类按任务选用的功能，组内采用并列排法。"},
+    {"module": "Objectives & Requirements", "paragraphs": [43, 45, 48, 50], "design": "单独输入框向模型设置和判据各引一条实线。"},
+    {"module": "Engineering Checks", "paragraphs": [19, 48, 50], "design": "用示意条和限值标记画出证据与判据的比较，输出合规或状态评估。"},
+    {"module": "Decision Support", "paragraphs": [10, 19, 50], "design": "以告警或行动为输出，置于校核正下方。"}
+  ],
+  "connection_semantics": {
+    "block_arrows": "总体正向信息流，从桥梁输入经表征和计算汇入校核，再出至决策。",
+    "solid_side_arrows": "直达指标绕过计算（第 19 段）；要求分别供模型设置和校核判据（第 45、48、50 段）；候选几何或工况回送表征，供后续分析（第 15、36、38、45 段）。",
+    "dashed_arrows": "校核结果可触发复算或模型修订（第 43、48 段）。",
+    "capability_labels": "用功能及可选支路表达四种能力；范式术语由图注承担，以保留 150 mm 下工程标签和端口的空间。"
+  },
+  "reference_comparison": [
+    {
+      "paper": "Kirillov et al., Segment Anything, ICCV 2023, Fig. 1",
+      "source": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html",
+      "reference_detail": "图 1(b) 的不同高度编码器共用下沿，(c) 上下分置并命名往返路径。图注和引言交代三组件及数据引擎的循环。",
+      "application_and_judgment": "主排四框共用 y=50 下沿。桥梁输入向上展开，表征、计算和校核同起于 y=25。上方直达指标和下方三条回送与反馈可以沿各自端口追读；回线标签及方向可辨。"
+    },
+    {
+      "paper": "Rombach et al., High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, Fig. 3",
+      "source": "https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html",
+      "reference_detail": "图 3 右侧 Conditioning 有独立边界、明确接入点，图注和 §3.3 解释接入机制。行内图例占据左中区域下沿。",
+      "application_and_judgment": "顶部要求框分别在 x=91、127 接入计算和校核。校核直达指标入口 x=140，与判据错开 13 mm。底带以左侧图例、中央线标和右侧决策分担空间，版面从框草案增高后仍连续。"
+    }
+  ],
+  "verification": {
+    "status": "可交付",
+    "visual": "查看了 150 mm 页面宽度的 PDF 渲染及等宽草案和架构样图。主排横向框间距均为 6 mm，主线前三段共用 y=37，表征和计算的图示列与文字列分开对齐。已缩短贴近边界的标签并复查。",
+    "native_objects": "单页，含 21 个原生组合、64 个形状或文本框、16 个原生连接线、0 张位图。折线为原生自由曲线，箭头可编辑。",
+    "material": "工程示意为自绘概念图，均无实测或仿真数据，论文图仅用于版式对照。",
+    "render_environment": "LibreOffice Impress PDF 渲染，PowerPoint 应用中的显示另行核验。"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Multi-evidence screening and inspection triage for bridge-pier scour during floods",
+  "claim": "A shared flood-event window and pier identifier support three independent evidence screens. A joint review checks agreement and observation sufficiency before triage, and field findings inform the next review through the same pier's evidence record.",
+  "paragraphs": [
+    1,
+    2,
+    3
+  ],
+  "caption": "Flood-event workflow for multi-evidence screening of potential bridge-pier scour and inspection triage. Observations for the same pier are aligned to a shared event window and flagged for data quality before hydraulic loading, bed change and structural response are screened in parallel. No single evidence stream confirms scour. Joint review checks agreement in timing, location and direction and assesses observation sufficiency. Supported concerns prompt a targeted inspection request, missing or conflicting evidence prompts analyst review, and evidence that does not support escalation leads to continued monitoring. Field inspection findings are added to the same pier’s evidence record for the next review. All engineering scenes and signals are schematic and convey neither measured outcomes nor numerical alarm thresholds."
+}
