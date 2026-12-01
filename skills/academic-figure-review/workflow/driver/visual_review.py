@@ -7,12 +7,13 @@ from PIL import Image, ImageDraw, ImageOps
 VISUAL_CHECKS = {
     'fullness': '首先独立判定整图主体分布、视觉重心及留白，再核对主体外缘与给定版心边界',
     'module_alignment': '同排同列主体模块彼此对齐、共同边线或轴线、模块整体居中',
-    'inside_alignment': '框内同级元素的边界对齐、图文组居中',
+    'inside_alignment': '框内及相邻模块间的对应内件上沿、下沿和基线，必要时共轴居中或以均衡留白解决',
     'spacing': '页边距、框内边距和组间距',
     'module_connections': '相连模块的相对位置与端口净空',
     'arrow_flow': '箭头读序、起终点、方向、跨线和折返',
     'color': '颜色用量、语义和视觉层级',
     'style': '样式、字号、边框及缩印可读性',
+    'text_economy': '整图必要标签与解释文字的比例，核对重复说明能否用同形分组、短标签或技术示意表达',
     'fill_hierarchy': '区域底色、框体层数及父子模块填充关系，与同类样图的对照',
 }
 
@@ -59,7 +60,7 @@ def prepare_comparisons(mapping, candidate, refs, directory):
             raise ValueError(f'{key}: 不存在的库内参考图 {name}')
         candidate_box = area.get('candidate_box')
         reference_box = area.get('reference_box')
-        if key == 'fullness':
+        if key in ('fullness', 'text_economy'):
             candidate_box = reference_box = [0, 0, 1, 1]
         try:
             left = crop(candidate_image, candidate_box)
@@ -117,9 +118,9 @@ def review_visual(turn, candidate, refs, directory, skill):
     locate = (
         '本轮先定位视觉证据，第一张是当轮已渲染成图，其余是样图库实图。'
         '参照图顺序：'+ '、'.join(p.name for p in refs)+'。逐项在当前图和最相关的真实样图上圈出可比较区域。'
-        '输出 visual-map.json，JSON 须以如下九项 ID 为键，每项为 '
+        '输出 visual-map.json，JSON 须以如下各项 ID 为键，每项为 '
         '{"reference":"库内图片完整文件名","candidate_box":[x0,y0,x1,y1],"reference_box":[x0,y0,x1,y1]}。'
-        '坐标相对于各自整图左上角，0–1 归一化，两个点为左上与右下。丰满度使用两张完整图，保留四周边界。'
+        '坐标相对于各自整图左上角，0–1 归一化，两个点为左上与右下。fullness 和 text_economy 使用两张完整图，保留四周边界。'
         '颜色、样式和箭头要定位具体对象。fill_hierarchy 同时选取可见的模块整体与内部层级，并圈出样图中的同类区域。'
         '带上目标附近框边或相邻对象。此步没有总通过结论。\n'+checks+'\n'+skill
     )
@@ -134,11 +135,13 @@ def review_visual(turn, candidate, refs, directory, skill):
                 raise
             locate += f'\n上一份不能生成有效的对照图。需要修正：{error}。请重写文件。'
     prompt = (
-        '本轮必须看整图以及随后九张实际同尺度局部对照图，每张左边是成图，右边是具名样图。'
+        '本轮必须看整图以及随后各张实际同尺度对照图，每张左边是成图，右边是具名样图。'
         '先在 fullness 的两张完整图上独立判整图空间分配，再验模块对齐和净空、箭头、颜色与样式。fullness 额外填写 overall_balance（pass、revise 或 unverified）与 overall_evidence（两图的整体主体分布、视觉重心、留白用途和差距）。允许功能留白。整体失衡时 overall_balance 为 revise，并把整图重排列为第一优先。module_alignment 在整图上列全同排同列主要模块，也列出跨排、跨列及关联上下游的框；逐组说明所覆盖模块、应对齐的边或轴，以及成图实际偏移。其余各项仍逐项记录。'
+        'inside_alignment 要同时查框内及跨相邻模块的对应内件，说明哪些组可同齐上、下沿，哪些该共轴居中或靠均衡留白。'
+        'text_economy 指出成图上具体的解释句、同义短词或重复标签，说明可省、可移到图注、可用图示或短标签替代的部分，同时指出必须保留的信息。'
         'fill_hierarchy 分别描述成图和样图的背景、填充、外框与内层分组，指出影响视觉层级的可见差异。'
         'fill_hierarchy 另填 unsupported_difference。存在影响层级且样图与任务均无依据的差异为 true，已核验没有为 false，看不清为 null。'
-        '图或差异看不清时填 unverified。输出 visual-review.json，以九个 ID 为键，每项含 '
+        '图或差异看不清时填 unverified。输出 visual-review.json，以所列 ID 为键，每项含 '
         'status（pass、revise 或 unverified）、reference_observation、candidate_observation、difference、test 四段文字。'
         'pass 也要具体写出对应位置和看到的证据。\n'+json.dumps(rows, ensure_ascii=False)+'\n'+skill
     )
