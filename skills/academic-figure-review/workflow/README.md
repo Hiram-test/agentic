@@ -4,12 +4,16 @@ DSH 从 headless profile 加载本目录的插件，插件调用 Python 驱动�
 
 ## 环境
 
-需要 Node、DeepSeek Harness、Codex CLI、Python 3、LibreOffice 的 soffice 和 Poppler 的 pdftoppm。安装 Python 依赖后，用 Codex CLI 正常登录当前账号。已有 DSH 配置时沿用其 DSH_HOME 和默认 provider 授权。App Server 复用现有 Codex 登录。需要指定独立登录目录时设置 FIGURE_CODEX_HOME。
+需要 Node、DeepSeek Harness、Codex CLI、Python 3、LibreOffice 的 soffice、Poppler 的 pdftoppm 和 flock。安装 Python 依赖后，用 Codex CLI 正常登录当前账号。已有 DSH 配置时沿用其 DSH_HOME 和默认 provider 授权。App Server 复用现有 Codex 登录。需要指定独立 Codex 登录目录时设置 FIGURE_CODEX_HOME。
 
     python3 -m pip install -r requirements.txt
     codex login status
 
 支持 App Server 的 thread/start.developerInstructions 以及线程和回合级档位设置。默认模型 gpt-6.2-sol，默认档位 ultrafast。模型或账户需要使用其他设置时，用 FIGURE_MODEL 和 FIGURE_SERVICE_TIER 指定已获支持的值。程序验证 App Server 是否接受所请求档位。
+
+默认 `FIGURE_CODEX_AUTH=codex`，使用 Codex CLI 的现有登录。若已经在 DSH 中登录了 OpenAI Codex provider，也可设置 `FIGURE_CODEX_AUTH=dsh`。驱动通过 App Server 的外部认证接口复用该 DSH 登录。按需用绝对路径设置 `DSH_HOME`。App Server 使用临时 Codex 目录，不会覆写默认 Codex 登录。登录失效时先在 DSH 中更新现有授权，再续跑。此方式已用 DSH 0.2.2-rc.5 的凭据存储验证。
+
+    FIGURE_CODEX_AUTH=dsh bash run.sh /absolute/path/to/input /absolute/path/to/new-run
 
 ## 准备输入
 
@@ -30,5 +34,16 @@ DSH 从 headless profile 加载本目录的插件，插件调用 Python 驱动�
 第二个路径的父目录须存在。每次使用新的输出目录。DSH 可执行文件不在 PATH 时，设置 DSH_BIN 为绝对路径。虚拟环境中的 Python 可通过 FIGURE_PYTHON 指定。FIGURE_SCAN=0 跳过独立全稿图件扫描。FIGURE_MAX_REVISIONS 默认 2，设为 0 则只生成和审查首稿。FIGURE_TIMEOUT_SECONDS 默认 900。日志为 dsh.out、dsh.stderr 与 events.jsonl。
 
 result.json 保存最终状态和产物目录。通过验收的文件放在 final/，未达标的放在 candidate/。审查目录保留报告、对照截图及改图方案，可查清哪些问题已落实。原始输入复制到单次运行目录。仓库中没有运行日志、论文原稿、私有参考图、账户凭据或成图数据。
+
+## 中断后续跑
+
+从最后一份完整渲染的草稿开始复验。上次未完成的审查目录留存在 `audit-*-interrupted-*/`。如在渲染首稿前中断，续跑从选题重新开始。输入、模型、档位、扫描与最大改稿轮数要与首次运行一致。可提高超时或切换有效的授权方式。
+
+    FIGURE_CODEX_AUTH=dsh FIGURE_MAX_REVISIONS=1 FIGURE_TIMEOUT_SECONDS=1200 \
+      bash run.sh --resume /absolute/path/to/new-run
+
+示例假定首跑选择了最多改稿一轮。完成包内的 `style-plan.json` 保留改稿实际使用的计划，方便与新会话的 `style-review.json` 对照。
+
+如需测试同一份 Skill 在标准 DSH 下的效果，见[原版对照说明](comparison/README.md)。
 
 [科研图审改 Skill](../SKILL.md) · [DSH 接入与原生循环实验](../DSH-CHANGES.md)

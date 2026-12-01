@@ -9,10 +9,12 @@
 | Headless profile | 用 `--patch` 配置 Codex provider 和本地凭据服务，通过 `insert` 装载本地插件。 | DSH headless 能启动任务。配置里的默认模型只用于 DSH 宿主，实际图稿模型由 App Server 配置。 |
 | DSH 生命周期 | 在 `agent/pre-step` 启动固定任务驱动，传递取消信号并限制等待时间。任务驱动生成结果文件后，`llm/stream` 将结果作为本轮输出，`agent/turn-stopping` 清除会话结果。 | 图稿审改由驱动程序执行，宿主无须再向模型请求一遍总结。 |
 | Codex App Server | 建立逐行 JSON-RPC 会话。线程和回合分别请求 `serviceTier: ultrafast` 与 `serviceTierForTurn: ultrafast`，记录实际线程 ID 和回合完成状态。 | 模型目录列出 `gpt-6.2-sol` 的 Ultrafast，App Server 接受会话设置，回合完成。完成事件没有报告后端实际档位。直接走 DSH provider 的另一项档位试验报告的是 `default`。 |
+| 登录接入 | 使用 Codex CLI 本地登录，或通过 DSH 已有的 OpenAI Codex provider 授权建立 App Server 会话。 | 两种授权入口共用同一套模型、指令和审改逻辑。 |
+| 中断恢复 | 记录输入和完整渲染的校验值、主题及上一轮改图计划。续跑从最后完成的渲染继续。 | 风致响应试验在改稿后超时，复用同一改稿完成了新会话复验。 |
 | 指令管理 | 在科研图审改线程启动时传入 App Server `developerInstructions`。样图实际画法优先于通用格式默认值，审查指出的偏差进入绘图计划。 | 指令覆盖指定审改线程。Codex 的内置系统提示词没有替换。 |
 | Planner 和审改交接 | 独立核对样图与成图的五项证据。逐项将差异转成 `target`、`action`、`proof`。整图重做从空白目录开始，审、规划、实改使用同一线程。 | 已确认的偏差被方案标成保留时，方案校验失败。改后另开线程，用原样图和原目标复验渲染，未落实或未核验的项目会拦下交付。 |
 
-[可运行工作流](workflow/README.md) 包含启动脚本、headless 配置、生命周期插件、图件 planner、视觉对照、样式审改模块和完整驱动。运行时提供带段号的正文和实际样图。App Server 使用环境中已获授权的本地登录。令牌、原始鉴权消息和任务文稿不进入运行结果或版本记录。
+[可运行工作流](workflow/README.md) 包含启动脚本、headless 配置、生命周期插件、图件 planner、视觉对照、样式审改模块和完整驱动。运行时提供带段号的正文和实际样图。App Server 使用环境中已获授权的本地登录。原版对照的配置和任务入口见 [工作流对照](workflow/comparison/README.md)。令牌、原始鉴权消息和任务文稿不进入运行结果或版本记录。
 
 ## 原生循环对照实验
 

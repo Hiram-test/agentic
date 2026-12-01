@@ -5,8 +5,10 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import tempfile
 from zipfile import ZipFile
 
 from PIL import Image
@@ -79,11 +81,40 @@ def render(directory):
             raise RuntimeError("Figure render is blank or too small")
 
 
+def dsh_login_parameters():
+    home = Path(os.getenv('DSH_HOME', str(Path.home() / '.dsh'))).expanduser()
+    try:
+        records = json.loads((home / '.credentials.yaml').read_text())['records']
+        grant = records['llm-pi-ai/openai-codex']['payload']
+        access_token, account_id = grant['access'], grant['accountId']
+        if not all(isinstance(value, str) and value.strip() for value in (access_token, account_id)):
+            raise ValueError('Missing credential fields')
+    except (OSError, ValueError, KeyError, TypeError):
+        raise RuntimeError('No usable OpenAI Codex sign-in is stored in the selected DSH home.') from None
+    return {'type': 'chatgptAuthTokens', 'accessToken': access_token, 'chatgptAccountId': account_id}
+
+
 @contextmanager
 def session(cwd, developer_instructions=None):
     env = dict(os.environ)
-    if login_home := os.getenv('FIGURE_CODEX_HOME'):
-        env['CODEX_HOME'] = str(Path(login_home).expanduser().resolve())
+    auth = os.getenv('FIGURE_CODEX_AUTH', 'codex')
+    if auth == 'dsh':
+        login = dsh_login_parameters()
+        with tempfile.TemporaryDirectory(prefix='dsh-figure-codex-') as login_home:
+            env['CODEX_HOME'] = login_home
+            with app_server(cwd, developer_instructions, env, login) as turn:
+                yield turn
+    elif auth == 'codex':
+        if login_home := os.getenv('FIGURE_CODEX_HOME'):
+            env['CODEX_HOME'] = str(Path(login_home).expanduser().resolve())
+        with app_server(cwd, developer_instructions, env, None) as turn:
+            yield turn
+    else:
+        raise ValueError('FIGURE_CODEX_AUTH must be codex or dsh')
+
+
+@contextmanager
+def app_server(cwd, developer_instructions, env, login):
     proc = subprocess.Popen(['codex','app-server'], cwd=cwd, env=env,
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                             stderr=subprocess.DEVNULL, text=True)
@@ -107,12 +138,16 @@ def session(cwd, developer_instructions=None):
             event=receive()
             if event.get('id')==sequence:
                 if 'error' in event:
+                    if method == 'account/login/start':
+                        raise RuntimeError('App Server rejected the stored DSH sign-in.')
                     raise RuntimeError(f'{method}: {event["error"]}')
                 return event['result']
 
     try:
         rpc('initialize',{'clientInfo':{'name':'dsh-figure-redesign','version':'1.0'},'capabilities':{'experimentalApi':True}})
         send({'method':'initialized','params':{}})
+        if login is not None:
+            rpc('account/login/start', login)
         account=rpc('account/read',{'refreshToken':False})
         if account.get('account') is None and account.get('requiresOpenaiAuth', True):
             raise RuntimeError('Codex is not signed in. Run codex login in the selected Codex home.')
@@ -193,8 +228,42 @@ def build(version):
     render(version)
     note(stage='render',version=version.name,pptx=digest(version/'figure.pptx'),png=digest(version/'figure.png'))
 
-def main():
-    hashes={str(p):digest(p) for p in INPUT.rglob('*') if p.is_file()}
+def write_json(path, payload):
+    with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, encoding='utf-8', delete=False) as handle:
+        pending = Path(handle.name)
+        try:
+            json.dump(payload, handle, ensure_ascii=False, indent=2)
+            handle.write('\n')
+            handle.flush()
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
+def archive_incomplete(path):
+    if path.exists():
+        archive = Path(tempfile.mkdtemp(prefix=f'{path.name}-interrupted-', dir=path.parent))
+        path.rename(archive / path.name)
+
+
+def start_directory(path):
+    archive_incomplete(path)
+    path.mkdir()
+
+
+def input_hashes():
+    return {str(path.relative_to(INPUT)): digest(path) for path in INPUT.rglob('*') if path.is_file()}
+
+
+def task_material(recommendation):
+    brief = INPUT/'figure-brief.txt'
+    direction = brief.read_text().strip() if brief.is_file() else ''
+    refs='；'.join(p.name for p in REFS)
+    material=f'【用户要求】\n{direction or "遵循全稿图件规划与正文依据。"}\n【科研作图 Skill 与样图索引】\n{GUIDE}\n【带段号正文】\n{TEXT}\n样图顺序：{refs}。{recommendation}'
+    return material
+
+
+def first_draft(available):
     if len(REFS)<2:
         raise RuntimeError('Missing reference images')
     brief = INPUT/'figure-brief.txt'
@@ -202,37 +271,74 @@ def main():
     recommendation = ''
     if os.environ.get('FIGURE_SCAN') == '1':
         from plan import make_plan
+        archive_incomplete(ROOT/'manuscript-plan')
         mapping = make_plan()
         if mapping['first_figure'] is None and not direction:
-            (ROOT/'result.json').write_text(json.dumps({'accepted':False,'status':'no_figure_needed','plan':str(ROOT/'manuscript-plan'/'figure-plan.json')},ensure_ascii=False))
-            return
+            write_json(ROOT/'result.json', {'accepted':False,'status':'no_figure_needed','plan':str(ROOT/'manuscript-plan'/'figure-plan.json')})
+            return None
         if mapping['first_figure'] is not None:
             selected = next(row for row in mapping['findings'] if row['after_paragraph']==mapping['first_figure'] and row['decision']=='figure')
             heading = '独立全稿审查建议，仅供比较；与明确用户要求冲突时，以用户要求为准' if direction else '全稿审查确定的首图职责'
             recommendation = f'\n【{heading}】\n'+json.dumps(selected,ensure_ascii=False)
-    refs='；'.join(p.name for p in REFS)
-    material=f'【用户要求】\n{direction or "遵循全稿图件规划与正文依据。"}\n【科研作图 Skill 与样图索引】\n{GUIDE}\n【带段号正文】\n{TEXT}\n样图顺序：{refs}。{recommendation}'
+    material = task_material(recommendation)
     concept=ROOT/'concept'
-    concept.mkdir()
+    start_directory(concept)
     with session(concept) as turn:
         turn('theme','你负责从正文定义首张图的主题，优先遵循收到的首图职责和本次图件要求。对比至少两个真正不同的主线，选择最有解释力且正文支持的一条，给出英文主题、对应正文段号、建议布局及图注。旧图和旧图注仅反映已有安排，布局与主题均可重定。不可把四种方法自动画成虚构的一条工程流水线。将结果写为 theme.json，包含 title、claim、paragraphs（正文段号整数数组）、alternatives、layout、caption。只写当前目录。\n'+material,REFS)
     theme=json.loads((concept/'theme.json').read_text())
-    available={int(x) for x in re.findall(r'(?m)^(\d+)\. ',TEXT)}
     if not theme.get('title') or not theme.get('claim') or len(theme.get('alternatives',[]))<2 or not set(theme.get('paragraphs',[])) or not set(theme['paragraphs'])<=available or not theme.get('caption'):
         raise RuntimeError('Theme lacks manuscript evidence or alternatives')
     note(stage='theme',title=theme['title'],paragraphs=theme['paragraphs'])
     version=ROOT/'draft-00'
-    version.mkdir()
+    start_directory(version)
     with session(version, developer_instructions=STYLE_STANCE) as turn:
         turn('draw','从空白画布实现下述选题。英文科研主图，单页约 150 mm 宽，交付本目录的 draw.py，独立运行时输出 figure.pptx。只用 python-pptx 原生可编辑对象画工程示意。先完成布局，再处理样式和内容。图内只保留必要英文标签。正文与样图如下。只写当前目录。\n【本轮主题】\n'+json.dumps(theme,ensure_ascii=False)+'\n'+material,REFS)
     build(version)
-    prior_plan = None
+    return version, theme, recommendation
+
+
+def checkpoint(path, hashes, settings, version, theme, recommendation, plan):
+    verified = {name: digest(version/name) for name in ('draw.py', 'figure.pptx', 'figure.pdf', 'figure.png')}
+    write_json(path, {'inputs': hashes, 'settings': settings, 'version': version.name,
+                      'rendered': verified, 'theme': theme, 'recommendation': recommendation, 'plan': plan})
+
+
+def main():
+    resume = os.getenv('FIGURE_RESUME') == '1'
+    if (ROOT/'result.json').is_file():
+        if resume:
+            return
+        raise RuntimeError('Run already completed')
+    hashes = input_hashes()
+    available = {int(x) for x in re.findall(r'(?m)^(\d+)\. ', TEXT)}
     max_revisions = int(os.getenv('FIGURE_MAX_REVISIONS', '2'))
     if max_revisions < 0:
         raise ValueError('FIGURE_MAX_REVISIONS must be nonnegative')
-    for revision in range(max_revisions+1):
+    settings = {'model': MODEL, 'tier': TIER, 'scan': os.getenv('FIGURE_SCAN'),
+                'max_revisions': max_revisions}
+    checkpoint_path = ROOT/'checkpoint.json'
+    prior_plan = None
+    if resume and checkpoint_path.is_file():
+        state = json.loads(checkpoint_path.read_text())
+        if state['inputs'] != hashes or state['settings'] != settings:
+            raise RuntimeError('Resume requires the original inputs, model, tier, scan and revision settings.')
+        revision_start = int(state['version'].removeprefix('draft-'))
+        version = ROOT/f'draft-{revision_start:02d}'
+        if any(digest(version/name) != checksum for name, checksum in state['rendered'].items()):
+            raise RuntimeError('Last completed render was modified after the checkpoint.')
+        theme, recommendation, prior_plan = state['theme'], state['recommendation'], state['plan']
+        note(stage='resume', version=version.name)
+    else:
+        revision_start = 0
+        first = first_draft(available)
+        if first is None:
+            return
+        version, theme, recommendation = first
+        checkpoint(checkpoint_path, hashes, settings, version, theme, recommendation, prior_plan)
+    material = task_material(recommendation)
+    for revision in range(revision_start, max_revisions+1):
         audit=ROOT/f'audit-{revision:02d}'
-        audit.mkdir()
+        start_directory(audit)
         with session(audit, developer_instructions=STYLE_STANCE) as turn:
             try:
                 visual=review_visual(turn, version/'figure.png', REFS, audit, skill_section('交付前验收'))
@@ -267,6 +373,7 @@ def main():
                  f'保留已核实的技术内容。必要时修正已经查明的主题偏移和图注，并写 {next_version}/theme-update.json，含 title、claim、paragraphs、caption。只写指定版本。\n'+
                  json.dumps(result,ensure_ascii=False)+'\n'+material,[version/'figure.png',*REFS])
         destination=ROOT/f'draft-{revision+1:02d}'
+        archive_incomplete(destination)
         next_version.rename(destination)
         next_version=destination
         update=next_version/'theme-update.json'
@@ -278,10 +385,11 @@ def main():
         build(next_version)
         version=next_version
         prior_plan = plan or prior_plan
-    if any(digest(Path(p))!=h for p,h in hashes.items()):
+        checkpoint(checkpoint_path, hashes, settings, version, theme, recommendation, prior_plan)
+    if input_hashes() != hashes:
         raise RuntimeError('Source inputs changed')
     package=ROOT/('final' if result['accepted'] else 'candidate')
-    package.mkdir()
+    start_directory(package)
     title=re.sub(r'[\\/:*?"<>|]',' ',theme['title']).strip()
     for suffix in ('pptx','pdf','png'):
         shutil.copyfile(version/f'figure.{suffix}',package/f'{title}.{suffix}')
@@ -297,8 +405,16 @@ def main():
         if (audit/report).is_file():
             shutil.copyfile(audit/report, package/report)
     (package/'review.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    (ROOT/'result.json').write_text(json.dumps({'accepted':result['accepted'],'title':theme['title'],'package':str(package),'version':version.name},ensure_ascii=False,indent=2))
+    if prior_plan is not None and not (package/'style-plan.json').exists():
+        write_json(package/'style-plan.json', prior_plan)
+    write_json(ROOT/'result.json', {'accepted':result['accepted'], 'title':theme['title'],
+                                   'package':str(package), 'version':version.name})
     note(stage='complete',accepted=result['accepted'],package=str(package),title=theme['title'])
 
+def stop_run(_signum, _frame):
+    raise SystemExit(143)
+
+
 if __name__=='__main__':
+    signal.signal(signal.SIGTERM, stop_run)
     main()
