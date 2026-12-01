@@ -17,7 +17,7 @@ export function apply(ctx) {
   ctx.on('agent/pre-step', async ({agent,signal},next) => {
     if (!receipts.has(agent.session.id)) {
       try {
-        await run('python',[driver],{timeout:690000,maxBuffer:524288,signal});
+        await run(process.env.FIGURE_PYTHON || 'python3',[driver],{timeout:Number(process.env.FIGURE_TIMEOUT_SECONDS || 900)*1000,maxBuffer:524288,signal});
         const result=JSON.parse(await readFile(new URL('../result.json',import.meta.url),'utf8'));
         receipts.set(agent.session.id,JSON.stringify(result));
       } catch (error) {

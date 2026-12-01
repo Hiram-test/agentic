@@ -1,0 +1,34 @@
+# 运行科研图仿图工作流
+
+DSH 从 headless profile 加载本目录的插件，插件调用 Python 驱动。驱动通过本机 Codex App Server 完成图件规划、初稿、样图对照、修改和复验。每轮审查与修改共用线程，下一轮另开线程。最终输出可编辑 PPTX、PDF、PNG 和证据报告。
+
+## 环境
+
+需要 Node、DeepSeek Harness、Codex CLI、Python 3、LibreOffice 的 soffice 和 Poppler 的 pdftoppm。安装 Python 依赖后，用 Codex CLI 正常登录当前账号。已有 DSH 配置时沿用其 DSH_HOME 和默认 provider 授权。App Server 复用现有 Codex 登录。需要指定独立登录目录时设置 FIGURE_CODEX_HOME。
+
+    python3 -m pip install -r requirements.txt
+    codex login status
+
+支持 App Server 的 thread/start.developerInstructions 以及线程和回合级档位设置。默认模型 gpt-6.2-sol，默认档位 ultrafast。模型或账户需要使用其他设置时，用 FIGURE_MODEL 和 FIGURE_SERVICE_TIER 指定已获支持的值。程序验证 App Server 是否接受所请求档位。
+
+## 准备输入
+
+在同一输入目录放置以下材料：
+
+- manuscript.txt。带段号的纯文本正文。编号样式为 «1. 段落»，供主题和图引引用。
+- figure-brief.txt。可选，记录图件职责和用户要求。
+- SKILL.md。可选。自定义版需包含「作图前」和「交付前验收」两节。缺省用随包的 figure-design-skill.md。
+- references/样式说明.md。写明每幅样图的用途及出处。
+- references/参考图/。存放至少两张可实际比较的 PNG。若使用嵌套知识库，可改用 references/selected.txt，每行写相对于 references 的一个图片路径，允许 # 注释。驱动会把明确选择的图片作为实际附件发给初稿和审查会话。
+
+初稿和审改线程都使用同一套样图风格指令。先按图件任务选样图，再把原图、颜色、字体、线型和框体的可见证据放进改图方案。对照时保留技术语义。样图需要由使用者提供并按其来源授权使用。
+
+## 运行与结果
+
+    bash run.sh /absolute/path/to/input /absolute/path/to/new-run
+
+第二个路径的父目录须存在。每次使用新的输出目录。DSH 可执行文件不在 PATH 时，设置 DSH_BIN 为绝对路径。虚拟环境中的 Python 可通过 FIGURE_PYTHON 指定。FIGURE_SCAN=0 跳过独立全稿图件扫描。FIGURE_MAX_REVISIONS 默认 2，设为 0 则只生成和审查首稿。FIGURE_TIMEOUT_SECONDS 默认 900。日志为 dsh.out、dsh.stderr 与 events.jsonl。
+
+result.json 保存最终状态和产物目录。通过验收的文件放在 final/，未达标的放在 candidate/。审查目录保留报告、对照截图及改图方案，可查清哪些问题已落实。原始输入复制到单次运行目录。仓库中没有运行日志、论文原稿、私有参考图、账户凭据或成图数据。
+
+[科研图审改 Skill](../SKILL.md) · [DSH 接入与原生循环实验](../DSH-CHANGES.md)
