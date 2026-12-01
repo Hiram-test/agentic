@@ -36,11 +36,15 @@ if len({p.name for p in REFS}) != len(REFS):
 TEXT=(INPUT/'manuscript.txt').read_text()
 SKILL=(INPUT/'SKILL.md').read_text()
 GUIDE=SKILL+'\n\n'+(INPUT/'references'/'样式说明.md').read_text()
+REFERENCE_DESIGN_SECTION = '按样图设计整图'
+REFERENCE_DESIGN_STAGES = {'draw', 'whole-style-plan', 'revise'}
 STAGE_SKILL_SECTIONS={'draw':'作图前','revise':'作图前','review':'交付前验收','visual-map':'交付前验收','visual-review':'交付前验收','whole-style-review':'交付前验收','whole-style-plan':'作图前'}
 
-def skill_section(title):
+def skill_section(title, optional=False):
     heading=f'## {title}'
     _, matched, tail=SKILL.partition(heading+'\n')
+    if optional and not matched:
+        return ''
     if not matched:
         raise ValueError(f'Skill section missing: {heading}')
     content=tail.split('\n## ',1)[0].strip()
@@ -160,11 +164,17 @@ def app_server(cwd, developer_instructions, env, login):
         thread_id=thread['thread']['id']
 
         def turn(stage,prompt,images=()):
-            section=STAGE_SKILL_SECTIONS.get(stage)
-            if section:
-                excerpt=skill_section(section)
-                prompt=f'【优先执行的 Skill 段落：{section}】\n{excerpt}\n\n{prompt}'
-                note(stage=stage,skill_section=section,skill_sha256=digest(INPUT/'SKILL.md'))
+            excerpts = []
+            if stage in REFERENCE_DESIGN_STAGES:
+                design = skill_section(REFERENCE_DESIGN_SECTION, optional=True)
+                if design:
+                    excerpts.append((REFERENCE_DESIGN_SECTION, design))
+            if section := STAGE_SKILL_SECTIONS.get(stage):
+                excerpts.append((section, skill_section(section)))
+            for section, _ in excerpts:
+                note(stage=stage, skill_section=section, skill_sha256=digest(INPUT/'SKILL.md'))
+            prompt = ''.join(f'【优先执行的 Skill 段落：{section}】\n{excerpt}\n\n'
+                             for section, excerpt in excerpts) + prompt
             note(stage=stage,status='started',model=MODEL,tier=TIER,thread=thread_id)
             items=[{'type':'text','text':prompt,'textElements':[]}]
             items.extend({'type':'localImage','path':str(image)} for image in images)
@@ -292,7 +302,7 @@ def first_draft(available):
     version=ROOT/'draft-00'
     start_directory(version)
     with session(version, developer_instructions=STYLE_STANCE) as turn:
-        turn('draw','从空白画布实现下述选题。英文科研主图，单页约 150 mm 宽，交付本目录的 draw.py，独立运行时输出 figure.pptx。只用 python-pptx 原生可编辑对象画工程示意。先完成布局，再处理样式和内容。图内只保留必要英文标签。正文与样图如下。只写当前目录。\n【本轮主题】\n'+json.dumps(theme,ensure_ascii=False)+'\n'+material,REFS)
+        turn('draw','从空白画布实现下述选题。英文科研主图，单页约 150 mm 宽，交付本目录的 draw.py，独立运行时输出 figure.pptx。只用 python-pptx 原生可编辑对象画工程示意。先从附带的主样图建立整图构图和视觉方案，按正文关系做布局小样，确认读序、主体占位和端口，再完成正式源件。图内只保留必要英文标签。正文与样图如下。只写当前目录。\n【本轮主题】\n'+json.dumps(theme,ensure_ascii=False)+'\n'+material,REFS)
     build(version)
     return version, theme, recommendation
 
@@ -368,7 +378,7 @@ def main():
                 'unverified': '本轮第一优先是对照完整实图补核整图空间分配，再确定整图重排还是局部调整。\n',
             }
             task = revision_instructions(plan, next_version)
-            turn('revise', ('' if plan else priorities.get(overall, ''))+
+            turn('revise', priorities.get(overall, '')+
                  '在同一审改会话中只改一轮。'+task+
                  f'保留已核实的技术内容。必要时修正已经查明的主题偏移和图注，并写 {next_version}/theme-update.json，含 title、claim、paragraphs、caption。只写指定版本。\n'+
                  json.dumps(result,ensure_ascii=False)+'\n'+material,[version/'figure.png',*REFS])
