@@ -1,5 +1,13 @@
+from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
+
+parser = ArgumentParser(description="Restore the V4 figure knowledge base.")
+parser.add_argument(
+    "--with-schematics", action="store_true",
+    help="also write a combined PDF containing the schematic supplement",
+)
+args = parser.parse_args()
 
 root = Path(__file__).resolve().parent
 pdf = root / "figure-knowledge-base-v4.pdf"
@@ -22,3 +30,24 @@ try:
     print(pdf)
 finally:
     tmp.unlink(missing_ok=True)
+
+if args.with_schematics:
+    import fitz
+
+    supplement = root / "figure-knowledge-base-v4-schematics.pdf"
+    combined = root / "figure-knowledge-base-v4-expanded.pdf"
+    combined_tmp = combined.with_suffix(".pdf.tmp")
+    try:
+        with fitz.open(pdf) as original, fitz.open(supplement) as extra:
+            contents = original.get_toc()
+            contents.extend(
+                [level, title, page + original.page_count]
+                for level, title, page in extra.get_toc()
+            )
+            original.insert_pdf(extra)
+            original.set_toc(contents)
+            original.save(combined_tmp)
+        combined_tmp.replace(combined)
+        print(combined)
+    finally:
+        combined_tmp.unlink(missing_ok=True)
