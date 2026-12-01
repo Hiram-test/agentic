@@ -29,6 +29,8 @@ DSH 从 headless profile 加载本目录的插件，插件调用 Python 驱动�
 
 ### 让 DSH 自主找样图
 
+使用完整 V4 时，按 [V4 发布说明](../../../release/figure-knowledge-base-v4/README.md)生成合并 PDF，将 PDF 放在 `FIGURE_REFERENCE_LIBRARY` 指向的知识库目录下。选样时先打开知识库相关章节和原图。
+
 将用户知识库和作图参照库置于 DSH 可读的本地目录，设置 `FIGURE_REFERENCE_LIBRARY`。输入仍需正文和样式说明，可以省去预选的图片和名单。DSH 先从正文提取框架结构，再让模型在挂载的知识库中查找并打开实图。会话有可用的论文搜索时也可补充。程序从运行目录的 `reference-discovery/` 读取模型写出的实图、名单、出处和结构匹配依据，随后锁定同一主样图贯穿首稿和审改。
 
     FIGURE_REFERENCE_LIBRARY=/absolute/path/to/knowledge-base \
