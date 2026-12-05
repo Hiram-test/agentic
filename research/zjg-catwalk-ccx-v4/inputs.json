@@ -1,0 +1,16 @@
+{
+  "bin/ccx_2.24_combined_guarded": "0dc08604f01e6a5cbd9c0dfca81a73d01f27de1498344a22cc892ce600109522",
+  "inputs/S10_model.inp": "3a147a085185407b3fa037f00e50f57fc77622fd7a3b9ae8e92ae85426cf2b24",
+  "inputs/S10_prestress.inp": "fb8e9d1c743cac5cc41aa0d3e01064012d2af2c2144550ec30c879ee185d6760",
+  "inputs/ZJG_CCX_NL_audit_sets.inp": "546c2459d3ff77119b707395df35973300e3d43828b9bb95c6f6fff183951a8a",
+  "inputs/ZJG_CCX_NL_loads.inp": "18a47abd35c9cff1cefe961e818a4384b098e45440b43a2f04b621261b0f8373",
+  "inputs/ZJG_CCX_NL_wind.inp": "ee4574954bd08d0eb04e699b2baa42574de6e5fdb1202e758cf61e39abbdb368",
+  "inputs/balance_s10.inp": "3b6daa64c819bf2a3abc90ebb176f65a3bb9c87da21f0096c9c464f523a4fda3",
+  "inputs/wind760.inp": "da75073e1478a18fa26feeb3bfb4bc3f624fbe56d7712226f4384bc61d04cb0f",
+  "reference/full_audit_data.npz": "753c95d0ea5baab032f20f50d94f25a20c6182ad427b2f91101b6289d54711d0",
+  "reference/s10_cable_transfer_candidate.npz": "cf001ecb822d5b160ad4ccf2c71b226f943ff2e3ec6f884da2e0d018f92d4eb8",
+  "reference/s10_ccx_candidate_map.npz": "547269ba29fc2cb0ad34d48abaaab69c5f8d7337bfe568c450472f984cdf0725",
+  "reference/s10_generated_geometry_candidate.npz": "15d860b1390cb48c8606527399d94d93847ddf1a2f2074a08b0fcd1b13537319",
+  "reference/s10_static_reactions.npz": "88dd757ed04a79e934de72d70316c4747ee34fb9e252d4ee9755264114db8dd0",
+  "reference/support_request_nodes.txt": "e96c0ee330a3d2955b5c997d90b63337816effb0569c5e172427fcbb9eb87c00"
+}

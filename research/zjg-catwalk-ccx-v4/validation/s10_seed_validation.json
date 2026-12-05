@@ -1,0 +1,48 @@
+{
+  "S10_reference": {
+    "reference_files_sha256": {
+      "full_audit_data.npz": "753c95d0ea5baab032f20f50d94f25a20c6182ad427b2f91101b6289d54711d0",
+      "s10_ccx_candidate_map.npz": "547269ba29fc2cb0ad34d48abaaab69c5f8d7337bfe568c450472f984cdf0725",
+      "s10_generated_geometry_candidate.npz": "15d860b1390cb48c8606527399d94d93847ddf1a2f2074a08b0fcd1b13537319",
+      "s10_cable_transfer_candidate.npz": "cf001ecb822d5b160ad4ccf2c71b226f943ff2e3ec6f884da2e0d018f92d4eb8",
+      "s10_static_reactions.npz": "88dd757ed04a79e934de72d70316c4747ee34fb9e252d4ee9755264114db8dd0"
+    },
+    "physical_nodes": 91407,
+    "all_mapped_nodes": 302902,
+    "cables": 73692,
+    "s10_source_translation_mm": {
+      "max_norm": 123.42232893404652,
+      "rms_norm": 35.55120488518391,
+      "ccx_node_at_max": 86737,
+      "s10_node_at_max": 2016010,
+      "vector_at_max": [
+        -0.03968495757352376,
+        0.14681603398498347,
+        -123.42223523198842
+      ]
+    },
+    "s10_vertical_support_reaction_N": 40287626.49717638,
+    "ccx_vertical_gravity_N": -40287626.495738976,
+    "s10_reactions_plus_ccx_vertical_gravity_N": 0.0014374032616615295,
+    "max_mapped_cable_length_difference_mm": 9.031282388605177e-10,
+    "seed_cable_constitutive_comparison": {
+      "reconstructed_axial_force_N": {
+        "minimum": 519002.6875,
+        "maximum": 1573314.125,
+        "rms": 653138.692132026
+      },
+      "difference_from_S10_N": {
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "rms": 0.0
+      },
+      "max_abs_difference_N": 0.0,
+      "source_element_at_max": 1,
+      "s10_force_at_max_N": 985336.3125,
+      "max_relative_difference": 0.0,
+      "out_of_table_count": 0,
+      "nonpositive_count": 0
+    }
+  },
+  "scope": "Mapped nodal and cable reference and, when supplied, four-stage output diagnostics. The run launcher binds the migrated input and material history. Source-to-CCX changes are reported in physical units without an invented acceptance threshold. A DAT RF sum cannot replace the condensed reaction hook."
+}

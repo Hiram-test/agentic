@@ -1,0 +1,9 @@
+{
+  "curves": 2550,
+  "samples": 38762550,
+  "samples_per_curve": 15201,
+  "unique_node_dof": 2550,
+  "first_wind_fluctuation_max_abs": 0.0,
+  "first_total_force_minus_static_mean_max_abs": 0.0,
+  "maximum_time_offset_s": 0.0
+}

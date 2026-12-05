@@ -1,0 +1,50 @@
+{
+  "nodes": 302902,
+  "original_cable_groups": 2505,
+  "shifted_cables": 73692,
+  "retained_cable_law_points": 14591016,
+  "stress": {
+    "beam_enf": {
+      "elements": 199024,
+      "points_per_element": 50,
+      "resultant_relative_error": [
+        3.6468000539269487e-13,
+        2.396152886416112e-11,
+        2.404600758538942e-11,
+        2.681053718573219e-11,
+        5.1664911518471836e-11,
+        7.244763076409256e-11
+      ]
+    },
+    "arm": {
+      "elements": 10156,
+      "points_per_element": 50,
+      "resultant_relative_error": [
+        5.291040769503745e-13,
+        2.3955194977115046e-11,
+        2.3916658961850463e-11,
+        2.392055705306437e-11,
+        4.8085145896221114e-11,
+        5.2270468423058916e-11
+      ]
+    }
+  },
+  "model_source_sha256": "1833131d04f547b65671eed247442f18025114fca78136292e7eddb491f98385",
+  "S10_transfer_member_sha256": {
+    "s10_generated_geometry_candidate.npz": "15d860b1390cb48c8606527399d94d93847ddf1a2f2074a08b0fcd1b13537319",
+    "s10_cable_transfer_candidate.npz": "cf001ecb822d5b160ad4ccf2c71b226f943ff2e3ec6f884da2e0d018f92d4eb8",
+    "s10_ccx_beam_enf_section_candidate.npz": "af289053d34299029645a8eb0484d0d1122287c57f7f28210fce76fba0b1d892",
+    "s10_ccx_arm_section_candidate.npz": "ff9b4c657f3cb0395267b50c8e1d7092d25abe3a4fe4c417f9f4da2d6924c16a",
+    "mini_ccx/kronrod50.json": "fee9849cbbbf2915eff027dbc8fcd0644f754a10d71fac5edfacc6781cee960f"
+  },
+  "output": {
+    "S10_model.inp": {
+      "size": 538722766,
+      "sha256": "3a147a085185407b3fa037f00e50f57fc77622fd7a3b9ae8e92ae85426cf2b24"
+    },
+    "S10_prestress.inp": {
+      "size": 1278442895,
+      "sha256": "fb8e9d1c743cac5cc41aa0d3e01064012d2af2c2144550ec30c879ee185d6760"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "case": "18 physical nodes, synthetic three-channel wind, nonlinear project local model",
+  "baseline_input_sha256": "28768dbab83da43cd219dbccd2293c38841fd1095c593dd00f278579f5d051da",
+  "project_solver_sha256": "0dc08604f01e6a5cbd9c0dfca81a73d01f27de1498344a22cc892ce600109522",
+  "procedures": {
+    "project/proxy_full": "v3 combined_guarded, all steps continuously, amplitudes in base deck",
+    "project/resume": "v3 combined_guarded, initial state already includes amplitudes",
+    "local/defer_wind": "v3 combined_guarded, initial state excludes the wind amplitudes, explicit STEP=4 restart appends wind amplitudes before the first wind STEP; time points are defined in initial deck",
+    "local/resume": "v2 frozen solver, initial state already includes amplitudes"
+  },
+  "wind_time_sec": [
+    0.001,
+    0.2
+  ],
+  "comparison": {
+    "project/resume": {
+      "time_count": 200,
+      "physical_nodes": 18,
+      "components_compared": 21600,
+      "max_abs": {
+        "displacements": 0.0,
+        "velocities": 0.0
+      },
+      "input_sha256": "ad1799e5d514add73dfcd44d73e35928d7db8401128c064c05e13f047da9e1b1",
+      "input_checkpoint_sha256": "566ccf0036eeed63396a4187d6126a6e2f955233f2bbe4f205b2f2b1465e7edc",
+      "last_sta_line": "6        111     1     2  0.340000E+01  0.100000E+00  0.100000E-02"
+    },
+    "local/defer_wind": {
+      "time_count": 200,
+      "physical_nodes": 18,
+      "components_compared": 21600,
+      "max_abs": {
+        "displacements": 0.0,
+        "velocities": 0.0
+      },
+      "input_sha256": "8dba9c23477110c858faffef7f83d6bda831fdd7980d4e1f1b048fc17a3a5938",
+      "input_checkpoint_sha256": "27625bc94fd15b2e6c598c95e2e4ca933eb9c61fe6e7bed2c94ff13a5e306050",
+      "last_sta_line": "6        111     1     2  0.340000E+01  0.100000E+00  0.100000E-02"
+    },
+    "local/resume": {
+      "time_count": 200,
+      "physical_nodes": 18,
+      "components_compared": 21600,
+      "max_abs": {
+        "displacements": 0.0,
+        "velocities": 0.0
+      },
+      "input_sha256": "ad1799e5d514add73dfcd44d73e35928d7db8401128c064c05e13f047da9e1b1",
+      "input_checkpoint_sha256": "e14b0f4ac1f704bfd4a16ee8f58868fb60918df0fa94dcd94138f2181f343da4",
+      "last_sta_line": "6        111     1     2  0.340000E+01  0.100000E+00  0.100000E-02"
+    }
+  }
+}
