@@ -42,9 +42,6 @@ jobs:
             jq -e --arg n "$NAME.zip" '[.assets[] | select(.state == "uploaded") | .name] | contains([$n, ($n + ".sha256")])' <<< "$release"
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            if [[ -n "$release" ]]; then
-              [[ "$(jq -r .target_commitish <<< "$release")" == "$GITHUB_SHA" ]]
-            fi
             existing="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" --jq ".[] | select(.ref == \"refs/tags/$TAG\") | .ref")"
             if [[ -n "$existing" ]]; then
               [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" == "$GITHUB_SHA" ]]
@@ -81,33 +78,40 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          release_id() {
-            gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
-              --jq ".[] | select(.tag_name == \"$TAG\") | .id"
-          }
-          id="$(release_id)"
-          if [[ -z "$id" ]]; then
-            gh release create "$TAG" --draft --target "$GITHUB_SHA" --latest=false \
-              --title '张靖皋猫道 S10 直接抖振计算 v1' \
-              --notes '下载 ZIP 并解压，在 Linux x86-64 或 WSL2 中进入解压目录，运行 bash run.sh。包内有 S10 迁移数据、760 秒风荷载、CalculiX 求解器和便携运行时。'
-            id="$(release_id)"
+          repo="repos/$GITHUB_REPOSITORY"
+          title='张靖皋猫道 S10 直接抖振计算 v1'
+          notes='下载 ZIP 并解压，在 Linux x86-64 或 WSL2 中进入解压目录，运行 bash run.sh。包内有 S10 迁移数据、760 秒风荷载、CalculiX 求解器和便携运行时。'
+          drafts="$(gh api --paginate "$repo/releases?per_page=100" --slurp)"
+          state="$(jq -c --arg tag "$TAG" --arg title "$title" '[.[][] | select(.draft and (.tag_name == $tag or (.name == $title and .author.login == "github-actions[bot]")))] | first // empty' <<< "$drafts")"
+          if [[ -z "$state" ]]; then
+            # Use the returned numeric ID. A new draft temporarily has an untagged URL.
+            state="$(gh api --method POST "$repo/releases" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" \
+              -f name="$title" -f body="$notes" -F draft=true -f make_latest=false)"
           fi
-          state="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id")"
-          [[ "$(jq -r .draft <<< "$state")" == true ]]
-          [[ "$(jq -r .target_commitish <<< "$state")" == "$GITHUB_SHA" ]]
+          id="$(jq -er '.id | numbers' <<< "$state")"
+          if [[ "$(jq -r .target_commitish <<< "$state")" != "$GITHUB_SHA" ]]; then
+            # Only an empty, unpublished draft can move to a new commit.
+            jq -e '.draft and (.assets | length == 0)' <<< "$state"
+            gh api --method PATCH "$repo/releases/$id" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" > /dev/null
+          fi
           cd "$RUNNER_TEMP/dist"
           for file in "$NAME.zip" "$NAME.zip.sha256"; do
-            asset_id="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets" --jq ".[] | select(.name == \"$file\") | .id")"
-            if [[ -z "$asset_id" ]]; then
-              gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"
+            assets="$(gh api "$repo/releases/$id/assets")"
+            asset="$(jq -c --arg name "$file" '[.[] | select(.name == $name)] | first // empty' <<< "$assets")"
+            if [[ -z "$asset" ]]; then
+              url="https://uploads.github.com/$repo/releases/$id/assets?name=$file"
+              asset="$(curl --silent --show-error --fail-with-body --request POST \
+                -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
+                --data-binary "@$file" "$url")"
             fi
-            asset="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets" --jq ".[] | select(.name == \"$file\")")"
             expected="$(sha256sum "$file" | cut -d' ' -f1)"
             actual="$(jq -r '.digest // ""' <<< "$asset")"
             if [[ -z "$actual" ]]; then
-              asset_id="$(jq -r .id <<< "$asset")"
-              actual="sha256:$(gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" | sha256sum | cut -d' ' -f1)"
+              asset_id="$(jq -er '.id | numbers' <<< "$asset")"
+              actual="sha256:$(gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$asset_id" | sha256sum | cut -d' ' -f1)"
             fi
-            [[ "$actual" == "sha256:$expected" ]]
+            [[ "$actual" == "sha256:$expected" ]] || { echo "Uploaded SHA-256 mismatch for $file" >&2; exit 1; }
           done
-          gh release edit "$TAG" --draft=false --latest=false --repo "$GITHUB_REPOSITORY"
+          public="$(gh api --method PATCH "$repo/releases/$id" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" -F draft=false -f make_latest=false)"
+          jq -e --arg tag "$TAG" '.draft == false and .tag_name == $tag' <<< "$public"
+          jq -r .html_url <<< "$public"
