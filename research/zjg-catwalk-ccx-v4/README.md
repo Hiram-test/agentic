@@ -17,7 +17,7 @@ python3 run_buffeting.py balance --work ccx_runs
 python3 run_buffeting.py wind --work ccx_runs
 ```
 
-平衡工况在 `ccx_runs/s10_balance/`。四步完成且全桥核验通过后，程序将 `balance.rout`、核验记录与输入文件指纹绑定。动力工况在 `ccx_runs/wind760/`。若要保留原风算例并重新起算，可指定新的 `--wind-dir`。求解记录在相应目录的 `solver.log`。工作站内存紧张时，两条命令均可追加 `--heap-dir /data/ccx_scratch`，指向一个已有、可写的本地临时目录。程序通过 v3 的分页分配器使用该盘，另一块本地 SSD 可将临时矩阵与结果文件分开。
+平衡工况在 `ccx_runs/s10_balance/`。四步完成且全桥核验通过后，程序将 `balance.rout`、核验记录与输入文件指纹绑定。动力工况在 `ccx_runs/wind760/`。若要保留原风算例并重新起算，可指定新的 `--wind-dir`。求解记录在相应目录的 `solver.log`。物理内存低于 32 GiB 时，程序默认在作业目录使用 v3 磁盘分页。两条命令均可追加 `--heap-dir /data/ccx_scratch`，指向一个已有、可写的本地临时目录。程序通过 v3 的分页分配器使用该盘，另一块本地 SSD 可将临时矩阵与结果文件分开。
 
 ## S10 如何进入 CCX
 

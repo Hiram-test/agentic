@@ -60,14 +60,18 @@ def solve(folder, name, args):
                CCX_MASTRUCT_CACHE_COMPRESSED_MAX_BYTES=str(1024**3),
                OMP_NUM_THREADS=str(min(threads, 2)), CCX_NPROC_RESULTS=str(min(threads, 2)),
                CCX_NPROC_STIFFNESS=str(threads), CCX_NPROC_EQUATION_SOLVER="1",
-               OPENBLAS_NUM_THREADS="1", MALLOC_MMAP_THRESHOLD_="131072")
+               OPENBLAS_NUM_THREADS="1", MALLOC_MMAP_THRESHOLD_="131072",
+               GFORTRAN_UNBUFFERED_PRECONNECTED="y")
     if name == "balance":
         env.update(CCX_REACTION_REQUEST=str(REFERENCE / "support_request_nodes.txt"),
                    CCX_REACTION_OUTPUT=str(folder / "condensed_reactions.csv"))
     else:
         env.pop("CCX_REACTION_REQUEST", None)
         env.pop("CCX_REACTION_OUTPUT", None)
-    with tempfile.TemporaryDirectory(dir=args.heap_dir, prefix="ccx_heap_") if args.heap_dir else null_dir() as heap:
+    heap_parent = args.heap_dir
+    if heap_parent is None and os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") < 32 * 1024**3:
+        heap_parent = folder
+    with tempfile.TemporaryDirectory(dir=heap_parent, prefix="ccx_heap_") if heap_parent else null_dir() as heap:
         if heap:
             env.update(LD_PRELOAD=str(ROOT / "bin/libccx_paged_alloc_hybrid.so"),
                        CCX_PAGED_DIR=heap, CCX_PAGED_MIN_BYTES=str(2**20),
