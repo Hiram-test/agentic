@@ -1,0 +1,14 @@
+{
+  "channels": 2550,
+  "original_double_samples": 38762550,
+  "head_double_samples": 3062550,
+  "tail_double_samples": 35702550,
+  "shared_boundary_pairs": 2550,
+  "bitwise_wind_value_mismatches": 0,
+  "SHIFTY_mismatches": 0,
+  "clock_mismatches": 0,
+  "first_s": 0,
+  "join_s": 60,
+  "last_s": 760,
+  "source_total_time_shift_s": -3.2
+}

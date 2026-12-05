@@ -1,0 +1,46 @@
+{
+  "source_wind_sha256": "ee4574954bd08d0eb04e699b2baa42574de6e5fdb1202e758cf61e39abbdb368",
+  "wind_channels": 2550,
+  "samples_per_channel": 15201,
+  "head_samples_per_channel": 1201,
+  "tail_samples_per_channel": 14001,
+  "shared_sample_time_s": 60.0,
+  "monitor_clock_s": {
+    "first": 0.025,
+    "interval": 0.025,
+    "last": 760.0,
+    "count": 30400
+  },
+  "steps": {
+    "initial_job": [
+      1,
+      1
+    ],
+    "restart_job": [
+      2,
+      13
+    ]
+  },
+  "files": {
+    "direct_head.inp": {
+      "bytes": 110167,
+      "sha256": "8d754b6a9c8a0e6cf4d3709cb2e771d7c0c91e4af51c7a634e46f52cf32e232c"
+    },
+    "direct_head_amplitudes.inp": {
+      "bytes": 78670469,
+      "sha256": "c8dd78c8771ebfee7fcce5446272a6899ceb3a943288f20044cd5abc30f8eac6"
+    },
+    "direct_loads.inp": {
+      "bytes": 12235385,
+      "sha256": "a99094d8805eb8922059f3947be1ccf42329dc84f840033a9289012d06926a25"
+    },
+    "direct_tail.inp": {
+      "bytes": 112749,
+      "sha256": "532cd3b31600740c5f2b420a77bc31132ee9991a810574b59f2c1dcf4786994f"
+    },
+    "direct_tail_amplitudes.inp": {
+      "bytes": 955173759,
+      "sha256": "0fdabfb39c106f68152bae3358ff81dc909e5762e411d7f5d4907b0c4537a5c1"
+    }
+  }
+}

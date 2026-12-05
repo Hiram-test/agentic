@@ -1,0 +1,40 @@
+{
+  "solver_SHA256": "0dc08604f01e6a5cbd9c0dfca81a73d01f27de1498344a22cc892ce600109522",
+  "initial": "NLGEOM direct implicit dynamics from 8 initial stress records, full gravity and nonzero mean-wind, no static/hold steps",
+  "sample_time": 0.05,
+  "max_dt": 0.025,
+  "result": [
+    {
+      "restart_time": 0.025,
+      "end_time": 0.2,
+      "nodal_outputs": 4,
+      "clock_points": 8,
+      "scalar_values": 192,
+      "same_two_step_history_max_abs": {
+        "displacements": 0.0,
+        "velocities": 0.0
+      },
+      "first_step_U_mm_node_3": [
+        -0.004915277,
+        0.0003161615,
+        -0.002402125
+      ]
+    },
+    {
+      "restart_time": 0.1,
+      "end_time": 0.2,
+      "nodal_outputs": 4,
+      "clock_points": 8,
+      "scalar_values": 192,
+      "same_two_step_history_max_abs": {
+        "displacements": 0.0,
+        "velocities": 0.0
+      },
+      "first_step_U_mm_node_3": [
+        -0.004915277,
+        0.0003161615,
+        -0.002402125
+      ]
+    }
+  ]
+}

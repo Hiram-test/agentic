@@ -1,0 +1,113 @@
+name: Publish ZJG S10 direct wind v1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zjg-direct-wind.yml'
+      - 'research/zjg-catwalk-ccx-direct/build_release.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zjg-ccx-direct-wind-v1-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: zjg-ccx-direct-wind-v1
+      PACKAGE: research/zjg-catwalk-ccx-direct
+      NAME: ZJG_CCX_Direct_Wind_v1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/zjg-catwalk-ccx-direct/
+          persist-credentials: false
+      - name: Check this release tag
+        id: status
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq ".[] | select(.tag_name == \"$TAG\") | {id,draft,target_commitish,assets}")"
+          if [[ -n "$release" ]] && [[ "$(jq -r .draft <<< "$release")" == false ]]; then
+            jq -e --arg n "$NAME.zip" '[.assets[] | select(.state == "uploaded") | .name] | contains([$n, ($n + ".sha256")])' <<< "$release"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            if [[ -n "$release" ]]; then
+              [[ "$(jq -r .target_commitish <<< "$release")" == "$GITHUB_SHA" ]]
+            fi
+            existing="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" --jq ".[] | select(.ref == \"refs/tags/$TAG\") | .ref")"
+            if [[ -n "$existing" ]]; then
+              [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" == "$GITHUB_SHA" ]]
+            fi
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.status.outputs.ready == 'false'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build, verify and extract offline package
+        if: steps.status.outputs.ready == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$PACKAGE/build_release.py" --output "$RUNNER_TEMP/dist"
+          cd "$RUNNER_TEMP/dist"
+          sha256sum -c "$NAME.zip.sha256"
+          unzip -q "$NAME.zip" -d "$RUNNER_TEMP/check"
+      - name: Prepare the full S10 and wind inputs from the released ZIP offline
+        if: steps.status.outputs.ready == 'false'
+        shell: bash
+        env:
+          HTTPS_PROXY: http://127.0.0.1:9
+          HTTP_PROXY: http://127.0.0.1:9
+          ALL_PROXY: http://127.0.0.1:9
+          NO_PROXY: ''
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/check/$NAME"
+          bash run.sh prepare --work-dir "$RUNNER_TEMP/direct-check"
+      - name: Publish the dedicated release without replacing existing assets
+        if: steps.status.outputs.ready == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          release_id() {
+            gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+              --jq ".[] | select(.tag_name == \"$TAG\") | .id"
+          }
+          id="$(release_id)"
+          if [[ -z "$id" ]]; then
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" --latest=false \
+              --title '张靖皋猫道 S10 直接抖振计算 v1' \
+              --notes '下载 ZIP 并解压，在 Linux x86-64 或 WSL2 中进入解压目录，运行 bash run.sh。包内有 S10 迁移数据、760 秒风荷载、CalculiX 求解器和便携运行时。'
+            id="$(release_id)"
+          fi
+          state="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id")"
+          [[ "$(jq -r .draft <<< "$state")" == true ]]
+          [[ "$(jq -r .target_commitish <<< "$state")" == "$GITHUB_SHA" ]]
+          cd "$RUNNER_TEMP/dist"
+          for file in "$NAME.zip" "$NAME.zip.sha256"; do
+            asset_id="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets" --jq ".[] | select(.name == \"$file\") | .id")"
+            if [[ -z "$asset_id" ]]; then
+              gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"
+            fi
+            asset="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets" --jq ".[] | select(.name == \"$file\")")"
+            expected="$(sha256sum "$file" | cut -d' ' -f1)"
+            actual="$(jq -r '.digest // ""' <<< "$asset")"
+            if [[ -z "$actual" ]]; then
+              asset_id="$(jq -r .id <<< "$asset")"
+              actual="sha256:$(gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" | sha256sum | cut -d' ' -f1)"
+            fi
+            [[ "$actual" == "sha256:$expected" ]]
+          done
+          gh release edit "$TAG" --draft=false --latest=false --repo "$GITHUB_REPOSITORY"
