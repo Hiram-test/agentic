@@ -24,49 +24,10 @@ jobs:
           from paper_ai_detector.engine import scan
           from paper_ai_detector.ingest import read_document
           from pathlib import Path
-          poems = {
-              "Drinking Alone by Moonlight I": """A cup of wine, under the flowering trees;
-          I drink alone, for no friend is near.
-          Raising my cup I beckon the bright moon,
-          For he, with my shadow, will make three men.
-          The moon, alas, is no drinker of wine;
-          Listless, my shadow creeps about at my side.
-          Yet with the moon as friend and the shadow as slave
-          I must make merry before the Spring is spent.
-          To the songs I sing the moon flickers her beams;
-          In the dance I weave my shadow tangles and breaks.
-          While we were sober, three shared the fun;
-          Now we are drunk, each goes his way.
-          May we long share our odd, inanimate feast,
-          And meet at last on the Cloudy River of the sky.""",
-              "Drinking Alone by Moonlight II": """In the third month the town of Hsien-yang
-          Is thick-spread with a carpet of fallen flowers.
-          Who in Spring can bear to grieve alone?
-          Who, sober, look on sights like these?
-          Riches and Poverty, long or short life,
-          By the Maker of Things are portioned and disposed;
-          But a cup of wine levels life and death
-          And a thousand things obstinately hard to prove.
-          When I am drunk, I lose Heaven and Earth.
-          Motionless—I cleave to my lonely bed.
-          At last I forget that I exist at all,
-          And at that moment my joy is great indeed.""",
-              "Waking from Drunkenness on a Spring Day": """“Life in the World is but a big dream;
-          I will not spoil it by any labour or care.”
-          So saying, I was drunk all the day,
-          Lying helpless at the porch in front of my door.
-          When I woke up, I blinked at the garden-lawn;
-          A lonely bird was singing amid the flowers.
-          I asked myself, had the day been wet or fine?
-          The Spring wind was telling the mango-bird.
-          Moved by its song I soon began to sigh,
-          And as wine was there I filled my own cup.
-          Wildly singing I waited for the moon to rise;
-          When my song was over, all my senses had gone."""
-          }
-          for title,text in list(poems.items())+[("Combined poems","\n\n".join(poems.values()))]:
-              Path("sample.txt").write_text(" ".join(text.split()),encoding="utf8")
+          passages = {"Genesis 1:1–8 (KJV)": """In the beginning God created the heaven and the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters. And God said, Let there be light: and there was light. And God saw the light, that it was good: and God divided the light from the darkness. And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day. And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters. And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so. And God called the firmament Heaven. And the evening and the morning were the second day.""", "Psalm 23 (KJV)": """The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me. Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over. Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."""}
+          for title,text in passages.items():
+              Path("sample.txt").write_text(text,encoding="utf8")
               result=scan(read_document(Path("sample.txt")),discipline="PhysEng",window_mode="floor")
               d=result["document_level"]
-              print("POEM_RESULT",json.dumps(dict(title=title,n=result["n_sentences"],risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"])),flush=True)
+              print("BIBLE_RESULT",json.dumps(dict(title=title,n=result["n_sentences"],risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"])),flush=True)
           PY
