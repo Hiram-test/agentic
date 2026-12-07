@@ -24,54 +24,24 @@ jobs:
           from paper_ai_detector.engine import scan
           from paper_ai_detector.ingest import read_document
           from pathlib import Path
-          papers = [
-              ("1995","10.1016/0045-7949(94)00377-F"),
-              ("2001","10.1016/S0168-874X(00)00071-8"),
-              ("2004","10.1016/j.jsv.2003.10.041"),
-              ("2004","10.1016/S0168-874X(02)00227-5"),
-              ("2005","10.1016/j.engstruct.2005.04.018"),
-              ("2007","10.1016/j.compstruc.2006.08.071"),
-              ("2009","10.1007/s10518-008-9067-4")
-          ]
-          for year, doi in papers:
+          import xml.etree.ElementTree as ET
+          url="https://export.arxiv.org/api/query"
+          params={"search_query":"(ti:beam OR ti:elasticity OR ti:fracture OR ti:finite-element) AND submittedDate:[199001010000 TO 200912312359]","start":0,"max_results":15,"sortBy":"submittedDate","sortOrder":"ascending"}
+          response=requests.get(url,params=params,timeout=60)
+          response.raise_for_status()
+          ns={"a":"http://www.w3.org/2005/Atom"}
+          entries=ET.fromstring(response.content).findall("a:entry",ns)
+          print("FOUND",len(entries),flush=True)
+          for entry in entries:
               try:
-                  text = None
-                  source = None
-                  try:
-                      c=requests.get("https://api.crossref.org/works/"+doi,timeout=30)
-                      c.raise_for_status()
-                      a=c.json()["message"].get("abstract")
-                      if a:
-                          text=BeautifulSoup(a,"html.parser").get_text(" ",strip=True)
-                          source="Crossref"
-                  except Exception as e:
-                      print("Crossref:",str(e))
-                  if not text:
-                      try:
-                          o=requests.get("https://api.openalex.org/works/https://doi.org/"+doi,timeout=30)
-                          o.raise_for_status()
-                          inv=o.json().get("abstract_inverted_index")
-                          if inv:
-                              words={i:w for w,positions in inv.items() for i in positions}
-                              text=" ".join(words[i] for i in sorted(words))
-                              source="OpenAlex abstract index"
-                      except Exception as e:
-                          print("OpenAlex:",str(e))
-                  if not text:
-                      p=requests.get("https://doi.org/"+doi,timeout=30,headers={"User-Agent":"Mozilla/5.0"})
-                      soup=BeautifulSoup(p.text,"html.parser")
-                      node=soup.select_one("div.abstract.author, section.abstract, #abstract, div.abstract")
-                      if node:
-                          text=node.get_text(" ",strip=True)
-                          source="Publisher"
-                  if not text:
-                      print("UNAVAILABLE",doi)
-                      continue
-                  text=re.sub(r"^abstract\s*[:.]?\s*","",text,flags=re.I)
-                  Path("sample.txt").write_text(text,encoding="utf8")
+                  title=entry.findtext("a:title",namespaces=ns)
+                  date=entry.findtext("a:published",namespaces=ns)
+                  ident=entry.findtext("a:id",namespaces=ns)
+                  text=entry.findtext("a:summary",namespaces=ns)
+                  Path("sample.txt").write_text(" ".join(text.split()),encoding="utf8")
                   result=scan(read_document(Path("sample.txt")),discipline="PhysEng",window_mode="floor")
                   d=result["document_level"]
-                  print("PAPER_RESULT",json.dumps(dict(year=year,doi=doi,source=source,n=result["n_sentences"],words=len(text.split()),risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"])),flush=True)
+                  print("PAPER_RESULT",json.dumps(dict(title=title,date=date,url=ident,n=result["n_sentences"],risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"])),flush=True)
               except Exception as e:
-                  print("PAPER_ERROR",doi,repr(e),flush=True)
+                  print("PAPER_ERROR",repr(e),flush=True)
           PY
