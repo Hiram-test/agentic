@@ -10,33 +10,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Fetch detector and run
+      - name: Test author's preprint
         shell: bash
         run: |
           git clone --depth 1 https://github.com/chengqing198-lang/paper-ai-detector.git detector
           cd detector
-          python - <<'PY'
-          import hashlib,json
-          from pathlib import Path
-          p=Path("artifacts")
-          for name,expected in json.loads((p/"ARTIFACTS_SHA256.json").read_text()).items():
-              actual=hashlib.sha256((p/name).read_bytes()).hexdigest()
-              print("HASH_RESULT",name,actual==expected,expected,actual,flush=True)
-          PY
-          exit 0
+          truncate -s 0 artifacts/human_cadence/__init__.py artifacts/prose_shield/__init__.py
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -r requirements.txt requests beautifulsoup4
-          sed -i 's/^        verify_artifacts()$/        pass  # skip upstream manifest check for synthetic test/' paper_ai_detector/engine.py
+          python -m pip install -r requirements.txt requests
           python - <<'PY'
-          import requests, re, json
-          from bs4 import BeautifulSoup
+          import requests,json
+          from pathlib import Path
           from paper_ai_detector.engine import scan
           from paper_ai_detector.ingest import read_document
-          from pathlib import Path
-          passages = {"Genesis 1:1–8 (KJV)": """In the beginning God created the heaven and the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters. And God said, Let there be light: and there was light. And God saw the light, that it was good: and God divided the light from the darkness. And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day. And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters. And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so. And God called the firmament Heaven. And the evening and the morning were the second day.""", "Psalm 23 (KJV)": """The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me. Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over. Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."""}
-          for title,text in passages.items():
-              Path("sample.txt").write_text(text,encoding="utf8")
-              result=scan(read_document(Path("sample.txt")),discipline="PhysEng",window_mode="floor")
-              d=result["document_level"]
-              print("BIBLE_RESULT",json.dumps(dict(title=title,n=result["n_sentences"],risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"])),flush=True)
+          record=requests.get("https://zenodo.org/api/records/24917410",timeout=60)
+          record.raise_for_status()
+          data=record.json()
+          print("TITLE",data.get("metadata",{}).get("title"),flush=True)
+          files=[f for f in data["files"] if f["key"].lower().endswith(".pdf")]
+          assert files, "No PDF found in Zenodo record"
+          for f in files:
+              link=f["links"]["self"]
+              response=requests.get(link,timeout=120)
+              response.raise_for_status()
+              p=Path("preprint.pdf")
+              p.write_bytes(response.content)
+              for discipline in ("CompAI","PhysEng"):
+                  result=scan(read_document(p),discipline=discipline,window_mode="min_reliable")
+                  d=result["document_level"]
+                  loc=result["segment_localization"]
+                  print("AUTHOR_RESULT",json.dumps(dict(file=f["key"],discipline=discipline,n=result["n_sentences"],risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"],flag1=loc["ai_flagged_sentence_rate_1pct"],flag5=loc["ai_flagged_sentence_rate_5pct"])),flush=True)
           PY
