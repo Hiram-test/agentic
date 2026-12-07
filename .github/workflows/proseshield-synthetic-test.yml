@@ -16,42 +16,62 @@ jobs:
           git clone --depth 1 https://github.com/chengqing198-lang/paper-ai-detector.git detector
           cd detector
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -r requirements.txt
-          python - <<'PY'
-          import re
-          sentences = ["这个skill必须根据文本来、不能按照我的对话吗？","你把我的话堆进去看他的llm混合。","连文字都没改吗？","按skill重新查一遍看看。","修改一次提交。","随便写点文章用skill 马上去测啊。","不会上传吗？","怎么说？"]
-          lexicon = {
-              "这个":"this", "skill":"skill", "必须":"must", "根据":"according to",
-              "文本":"text", "来":"", "不能":"cannot", "按照":"according to",
-              "我的":"my", "对话":"conversation", "吗":"",
-              "你":"you", "把":"", "话":"words", "堆":"pile", "进去":"in",
-              "看":"see", "他的":"its", "llm":"LLM", "混合":"mixture",
-              "连":"even", "文字":"wording", "都":"", "没":"not", "改":"change",
-              "按":"according to", "重新":"again", "查":"check", "一遍":"once", "看看":"look",
-              "修改":"revise", "一次":"once", "提交":"submit",
-              "随便":"casually", "写":"write", "点":"some", "文章":"article", "用":"use",
-              "马上":"immediately", "去":"go", "测":"test", "啊":"",
-              "不会":"cannot", "上传":"upload", "怎么":"how", "说":"say",
-              "、":",", "？":"?", "。":"."
-          }
-          pattern = re.compile("|".join(re.escape(k) for k in sorted(lexicon,key=len,reverse=True)))
-          def translate(s):
-              # Deterministic longest-match lexical substitution and fixed grammar rules.
-              tokens = [lexicon[m.group()] for m in pattern.finditer(s)]
-              out = " ".join(t for t in tokens if t)
-              out = re.sub(r"\\s+([,.?])", r"\\1", out)
-              out = re.sub(r"^this skill must according to", "must this skill follow", out)
-              out = re.sub(r", cannot according to my conversation", ", not my conversation", out)
-              out = re.sub(r"^you my words pile in", "pile my words in", out)
-              out = re.sub(r"^even wording not change", "not even change wording", out)
-              out = re.sub(r"^according to skill again check once look", "check once again according to skill", out)
-              out = re.sub(r"^cannot upload", "cannot you upload", out)
-              return out[:1].upper()+out[1:]
-          translated = [translate(s) for s in sentences]
-          print("RULE_TRANSLATION:", translated)
-          with open("sample.txt","w",encoding="utf8") as f:
-              f.write(" ".join(translated))
-          PY
+          python -m pip install -r requirements.txt requests beautifulsoup4
           sed -i 's/^        verify_artifacts()$/        pass  # skip upstream manifest check for synthetic test/' paper_ai_detector/engine.py
-          python -m paper_ai_detector scan sample.txt --discipline PhysEng --window-mode floor --json-out result.json
-          cat result.json
+          python - <<'PY'
+          import requests, re, json
+          from bs4 import BeautifulSoup
+          from paper_ai_detector.engine import scan
+          from paper_ai_detector.ingest import read_document
+          from pathlib import Path
+          papers = [
+              ("1995","10.1016/0045-7949(94)00377-F"),
+              ("2001","10.1016/S0168-874X(00)00071-8"),
+              ("2004","10.1016/j.jsv.2003.10.041"),
+              ("2004","10.1016/S0168-874X(02)00227-5"),
+              ("2005","10.1016/j.engstruct.2005.04.018"),
+              ("2007","10.1016/j.compstruc.2006.08.071"),
+              ("2009","10.1007/s10518-008-9067-4")
+          ]
+          for year, doi in papers:
+              try:
+                  text = None
+                  source = None
+                  try:
+                      c=requests.get("https://api.crossref.org/works/"+doi,timeout=30)
+                      c.raise_for_status()
+                      a=c.json()["message"].get("abstract")
+                      if a:
+                          text=BeautifulSoup(a,"html.parser").get_text(" ",strip=True)
+                          source="Crossref"
+                  except Exception as e:
+                      print("Crossref:",str(e))
+                  if not text:
+                      try:
+                          o=requests.get("https://api.openalex.org/works/https://doi.org/"+doi,timeout=30)
+                          o.raise_for_status()
+                          inv=o.json().get("abstract_inverted_index")
+                          if inv:
+                              words={i:w for w,positions in inv.items() for i in positions}
+                              text=" ".join(words[i] for i in sorted(words))
+                              source="OpenAlex abstract index"
+                      except Exception as e:
+                          print("OpenAlex:",str(e))
+                  if not text:
+                      p=requests.get("https://doi.org/"+doi,timeout=30,headers={"User-Agent":"Mozilla/5.0"})
+                      soup=BeautifulSoup(p.text,"html.parser")
+                      node=soup.select_one("div.abstract.author, section.abstract, #abstract, div.abstract")
+                      if node:
+                          text=node.get_text(" ",strip=True)
+                          source="Publisher"
+                  if not text:
+                      print("UNAVAILABLE",doi)
+                      continue
+                  text=re.sub(r"^abstract\s*[:.]?\s*","",text,flags=re.I)
+                  Path("sample.txt").write_text(text,encoding="utf8")
+                  result=scan(read_document(Path("sample.txt")),discipline="PhysEng",window_mode="floor")
+                  d=result["document_level"]
+                  print("PAPER_RESULT",json.dumps(dict(year=year,doi=doi,source=source,n=result["n_sentences"],words=len(text.split()),risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"])),flush=True)
+              except Exception as e:
+                  print("PAPER_ERROR",doi,repr(e),flush=True)
+          PY
