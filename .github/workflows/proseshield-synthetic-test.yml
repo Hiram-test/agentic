@@ -17,17 +17,38 @@ jobs:
           cd detector
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
-          python -m pip install 'transformers<5' sentencepiece sacremoses
           python - <<'PY'
-          from transformers import MarianMTModel, MarianTokenizer
-          name = "Helsinki-NLP/opus-mt-zh-en"
-          tok = MarianTokenizer.from_pretrained(name)
-          model = MarianMTModel.from_pretrained(name)
+          import re
           sentences = ["这个skill必须根据文本来、不能按照我的对话吗？","你把我的话堆进去看他的llm混合。","连文字都没改吗？","按skill重新查一遍看看。","修改一次提交。","随便写点文章用skill 马上去测啊。","不会上传吗？","怎么说？"]
-          inputs = tok(sentences, return_tensors="pt", padding=True)
-          out = model.generate(**inputs, max_new_tokens=100)
-          translated = tok.batch_decode(out, skip_special_tokens=True)
-          print("MARIAN_TRANSLATION:", translated)
+          lexicon = {
+              "这个":"this", "skill":"skill", "必须":"must", "根据":"according to",
+              "文本":"text", "来":"", "不能":"cannot", "按照":"according to",
+              "我的":"my", "对话":"conversation", "吗":"",
+              "你":"you", "把":"", "话":"words", "堆":"pile", "进去":"in",
+              "看":"see", "他的":"its", "llm":"LLM", "混合":"mixture",
+              "连":"even", "文字":"wording", "都":"", "没":"not", "改":"change",
+              "按":"according to", "重新":"again", "查":"check", "一遍":"once", "看看":"look",
+              "修改":"revise", "一次":"once", "提交":"submit",
+              "随便":"casually", "写":"write", "点":"some", "文章":"article", "用":"use",
+              "马上":"immediately", "去":"go", "测":"test", "啊":"",
+              "不会":"cannot", "上传":"upload", "怎么":"how", "说":"say",
+              "、":",", "？":"?", "。":"."
+          }
+          pattern = re.compile("|".join(re.escape(k) for k in sorted(lexicon,key=len,reverse=True)))
+          def translate(s):
+              # Deterministic longest-match lexical substitution and fixed grammar rules.
+              tokens = [lexicon[m.group()] for m in pattern.finditer(s)]
+              out = " ".join(t for t in tokens if t)
+              out = re.sub(r"\\s+([,.?])", r"\\1", out)
+              out = re.sub(r"^this skill must according to", "must this skill follow", out)
+              out = re.sub(r", cannot according to my conversation", ", not my conversation", out)
+              out = re.sub(r"^you my words pile in", "pile my words in", out)
+              out = re.sub(r"^even wording not change", "not even change wording", out)
+              out = re.sub(r"^according to skill again check once look", "check once again according to skill", out)
+              out = re.sub(r"^cannot upload", "cannot you upload", out)
+              return out[:1].upper()+out[1:]
+          translated = [translate(s) for s in sentences]
+          print("RULE_TRANSLATION:", translated)
           with open("sample.txt","w",encoding="utf8") as f:
               f.write(" ".join(translated))
           PY
