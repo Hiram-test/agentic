@@ -35,8 +35,14 @@ jobs:
               response.raise_for_status()
               p=Path("preprint.pdf")
               p.write_bytes(response.content)
+              paper=read_document(p)
+              abstracts=[sec for sec in paper.sections if sec.name.strip().lower()=="abstract"]
+              assert abstracts, "Abstract section not found"
+              from paper_ai_detector.ingest import Manuscript
+              abstract=Manuscript("Author abstract",abstracts)
+              print("ABSTRACT_TEXT",json.dumps([sec.paragraphs for sec in abstracts],ensure_ascii=False),flush=True)
               for discipline in ("CompAI","PhysEng"):
-                  result=scan(read_document(p),discipline=discipline,window_mode="min_reliable")
+                  result=scan(abstract,discipline=discipline,window_mode="floor")
                   d=result["document_level"]
                   loc=result["segment_localization"]
                   print("AUTHOR_RESULT",json.dumps(dict(file=f["key"],discipline=discipline,n=result["n_sentences"],risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"],flag1=loc["ai_flagged_sentence_rate_1pct"],flag5=loc["ai_flagged_sentence_rate_5pct"])),flush=True)
