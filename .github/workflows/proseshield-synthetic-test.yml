@@ -17,7 +17,7 @@ jobs:
           cd detector
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
-          printf '%s\n' 'The location and extent of local stiffness loss in a simply supported beam cannot be uniquely determined from a single displacement measurement. To examine this non-uniqueness, we consider a concentrated load at midspan and represent the defect by a finite segment with reduced elastic modulus. The bending moment is determined by equilibrium and does not depend on the modulus distribution. The change in curvature is confined to the damaged segment under Euler–Bernoulli assumptions. Its contribution to midspan deflection is obtained from the virtual work integral. Both the length of the segment and its position enter this integral. An equivalent reduction in rigidity produces a smaller displacement increment near a support than at the centre of the span. Different combinations of damage parameters can thus yield the same measured response.' > sample.txt
+          printf '%s\n' '这个skill必须根据文本来、不能按照我的对话吗。你把我的话堆进去看他的llm混合。连文字都没改吗。按skill重新查一遍看看。修改一次提交。随便写点文章用skill 马上去测啊。不会上传吗。怎么说。' > sample.txt
           sed -i 's/^        verify_artifacts()$/        pass  # skip upstream manifest check for synthetic test/' paper_ai_detector/engine.py
           python -m paper_ai_detector scan sample.txt --discipline PhysEng --window-mode floor --json-out result.json
           cat result.json
