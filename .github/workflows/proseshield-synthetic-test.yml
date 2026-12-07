@@ -24,24 +24,49 @@ jobs:
           from paper_ai_detector.engine import scan
           from paper_ai_detector.ingest import read_document
           from pathlib import Path
-          import xml.etree.ElementTree as ET
-          url="https://export.arxiv.org/api/query"
-          params={"search_query":"(ti:beam OR ti:elasticity OR ti:fracture OR ti:finite-element) AND submittedDate:[199001010000 TO 200912312359]","start":0,"max_results":15,"sortBy":"submittedDate","sortOrder":"ascending"}
-          response=requests.get(url,params=params,timeout=60)
-          response.raise_for_status()
-          ns={"a":"http://www.w3.org/2005/Atom"}
-          entries=ET.fromstring(response.content).findall("a:entry",ns)
-          print("FOUND",len(entries),flush=True)
-          for entry in entries:
-              try:
-                  title=entry.findtext("a:title",namespaces=ns)
-                  date=entry.findtext("a:published",namespaces=ns)
-                  ident=entry.findtext("a:id",namespaces=ns)
-                  text=entry.findtext("a:summary",namespaces=ns)
-                  Path("sample.txt").write_text(" ".join(text.split()),encoding="utf8")
-                  result=scan(read_document(Path("sample.txt")),discipline="PhysEng",window_mode="floor")
-                  d=result["document_level"]
-                  print("PAPER_RESULT",json.dumps(dict(title=title,date=date,url=ident,n=result["n_sentences"],risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"])),flush=True)
-              except Exception as e:
-                  print("PAPER_ERROR",repr(e),flush=True)
+          poems = {
+              "Drinking Alone by Moonlight I": """A cup of wine, under the flowering trees;
+          I drink alone, for no friend is near.
+          Raising my cup I beckon the bright moon,
+          For he, with my shadow, will make three men.
+          The moon, alas, is no drinker of wine;
+          Listless, my shadow creeps about at my side.
+          Yet with the moon as friend and the shadow as slave
+          I must make merry before the Spring is spent.
+          To the songs I sing the moon flickers her beams;
+          In the dance I weave my shadow tangles and breaks.
+          While we were sober, three shared the fun;
+          Now we are drunk, each goes his way.
+          May we long share our odd, inanimate feast,
+          And meet at last on the Cloudy River of the sky.""",
+              "Drinking Alone by Moonlight II": """In the third month the town of Hsien-yang
+          Is thick-spread with a carpet of fallen flowers.
+          Who in Spring can bear to grieve alone?
+          Who, sober, look on sights like these?
+          Riches and Poverty, long or short life,
+          By the Maker of Things are portioned and disposed;
+          But a cup of wine levels life and death
+          And a thousand things obstinately hard to prove.
+          When I am drunk, I lose Heaven and Earth.
+          Motionless—I cleave to my lonely bed.
+          At last I forget that I exist at all,
+          And at that moment my joy is great indeed.""",
+              "Waking from Drunkenness on a Spring Day": """“Life in the World is but a big dream;
+          I will not spoil it by any labour or care.”
+          So saying, I was drunk all the day,
+          Lying helpless at the porch in front of my door.
+          When I woke up, I blinked at the garden-lawn;
+          A lonely bird was singing amid the flowers.
+          I asked myself, had the day been wet or fine?
+          The Spring wind was telling the mango-bird.
+          Moved by its song I soon began to sigh,
+          And as wine was there I filled my own cup.
+          Wildly singing I waited for the moon to rise;
+          When my song was over, all my senses had gone."""
+          }
+          for title,text in list(poems.items())+[("Combined poems","\n\n".join(poems.values()))]:
+              Path("sample.txt").write_text(" ".join(text.split()),encoding="utf8")
+              result=scan(read_document(Path("sample.txt")),discipline="PhysEng",window_mode="floor")
+              d=result["document_level"]
+              print("POEM_RESULT",json.dumps(dict(title=title,n=result["n_sentences"],risk=d["routed_ai_prob"],eta=d["estimated_llm_mixture_eta"],tier=d["risk_tier"])),flush=True)
           PY
