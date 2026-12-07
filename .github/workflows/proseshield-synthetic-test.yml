@@ -17,7 +17,20 @@ jobs:
           cd detector
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
-          printf '%s\n' 'Does this skill have to rely on written texts rather than my conversations? Put my own words together and see what LLM mixture ratio it gives. Did you not even change the wording? Check it again according to the skill. Revise it once and submit it. Just write a short article using the skill and test it right away. Can you not upload it? How did it go?' > sample.txt
+          python -m pip install 'transformers<5' sentencepiece sacremoses
+          python - <<'PY'
+          from transformers import MarianMTModel, MarianTokenizer
+          name = "Helsinki-NLP/opus-mt-zh-en"
+          tok = MarianTokenizer.from_pretrained(name)
+          model = MarianMTModel.from_pretrained(name)
+          sentences = ["这个skill必须根据文本来、不能按照我的对话吗？","你把我的话堆进去看他的llm混合。","连文字都没改吗？","按skill重新查一遍看看。","修改一次提交。","随便写点文章用skill 马上去测啊。","不会上传吗？","怎么说？"]
+          inputs = tok(sentences, return_tensors="pt", padding=True)
+          out = model.generate(**inputs, max_new_tokens=100)
+          translated = tok.batch_decode(out, skip_special_tokens=True)
+          print("MARIAN_TRANSLATION:", translated)
+          with open("sample.txt","w",encoding="utf8") as f:
+              f.write(" ".join(translated))
+          PY
           sed -i 's/^        verify_artifacts()$/        pass  # skip upstream manifest check for synthetic test/' paper_ai_detector/engine.py
           python -m paper_ai_detector scan sample.txt --discipline PhysEng --window-mode floor --json-out result.json
           cat result.json
