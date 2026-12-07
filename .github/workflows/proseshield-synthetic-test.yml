@@ -1,0 +1,22 @@
+name: ProseShield synthetic sample test
+on:
+  push:
+    paths:
+      - '.github/workflows/proseshield-synthetic-test.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch detector and run
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/chengqing198-lang/paper-ai-detector.git detector
+          cd detector
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+          printf '%s\n' 'A simply supported beam provides a reference problem for examining the influence of local stiffness loss on flexural response. A vertical force is applied at midspan, and the damaged region is represented by a reduction in the elastic modulus over a finite length. The governing equations follow from Euler–Bernoulli beam theory. Under force control, the bending moment distribution is independent of the prescribed modulus. Curvature nevertheless increases within the weakened segment, with its magnitude inversely proportional to the residual flexural rigidity. The midspan deflection can be obtained by integrating the product of the actual and virtual moment fields divided by the sectional rigidity. For a given reduction in stiffness, the additional displacement depends on the position and extent of the affected region. A defect near a support contributes less to this increment than an equivalent defect near the point of load application. The example illustrates why displacement measurements alone cannot uniquely determine the location and severity of distributed damage.' > sample.txt
+          python -m paper_ai_detector scan sample.txt --discipline PhysEng --window-mode floor --json-out result.json
+          cat result.json
